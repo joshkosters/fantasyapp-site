@@ -1,0 +1,73 @@
+"""Builds site/mybudget/ (Josh's solo budget, NASA-core look) from site/budget/index.html.
+Rerun after changing the shared budget app so both stay in sync: python3 tools/make_mybudget.py"""
+import json, pathlib, re
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent / 'site'
+src = (ROOT / 'budget/index.html').read_text()
+out_dir = ROOT / 'mybudget'
+out_dir.mkdir(exist_ok=True)
+
+
+def sub(old, new, s, count=1):
+    assert old in s, f'not found: {old[:60]}'
+    return s.replace(old, new) if count == 0 else s.replace(old, new, count)
+
+
+h = src
+# --- solo: own data subtree, only Josh, no grocery list, no "who is it for" ---
+h = sub("const ALLOWED = { 'joshkosters@gmail.com': 'Josh', 'tlturner9@gmail.com': 'T' };",
+        "const ALLOWED = { 'joshkosters@gmail.com': 'Josh' };", h)
+h = sub("const FOR_OPTS = () => [['shared', 'Shared'], ...Object.keys(ALLOWED).map(em => [em, firstName(em)])];",
+        "const FOR_OPTS = () => [];", h)
+h = sub("<div class=\"field\"><span>Who is it for?</span>${forChips(exp ? forOf(exp) : 'shared', 'data-for')}</div>", "", h)
+h = sub("${forChips((S.ibFor || {})[it.id] || 'shared', 'data-ibfor')}", "", h)
+h = sub("${esc(e.note ? ln + ' \\u00b7 ' + p.name : p.name)}", "${esc(e.note ? ln : '')}", h)
+h = sub(", ['list', 'List', 'cart']", "", h)
+h = sub("  if (location.hash === '#list') S.tab = 'list';\n", "", h)
+h = re.sub(r"  db\.collection\('grocery'\)\.onSnapshot.*\n  db\.doc\('meta/grocery'\)\.onSnapshot.*\n", "", h)
+# Every read/write goes under mybudget/josh/ so it never mixes with the shared budget.
+h = sub("const db = firebase.firestore(); S.db = db;",
+        "const rawDb = firebase.firestore(); const P = 'mybudget/josh/';\n"
+        "  const db = { collection: c => rawDb.collection(P + c), doc: p => rawDb.doc(P + p), batch: () => rawDb.batch() }; S.db = db;", h)
+h = sub("db.enablePersistence && db.enablePersistence(", "rawDb.enablePersistence && rawDb.enablePersistence(", h)
+h = h.replace('Our Budget', 'My Budget')
+h = sub('<meta name="apple-mobile-web-app-title" content="Budget">', '<meta name="apple-mobile-web-app-title" content="My Budget">', h)
+
+# --- NASA-core palette for colors hard-coded in JS/SVG ---
+COLORS = {
+    '#1f4d22': '#151515', '#163817': '#141414', '#2e6b2f': '#ff4f12', '#5fa463': '#ff4f12',
+    '#a8e063': '#8c8c86', '#eef8e0': '#e6e6e2', '#eaf7d8': '#ffe2d4', '#e4e9e0': '#cfcfca',
+    '#eef1ea': '#e2e2de', '#edf1ea': '#e2e2de', '#d6dfd0': '#bdbdb7', '#c9d3c4': '#bdbdb7',
+    '#6f7d71': '#77776f', '#e5484d': '#d7261e', '#5b4bd6': '#141414', '#e5e1ff': '#dcdcd7',
+    '#f2b84b': '#ffb000', '#c47f00': '#b87800', '#fdecc8': '#f6e7c4',
+}
+css_end = h.index('</style>')
+js = h[css_end:]
+for a, b in COLORS.items():
+    js = js.replace(a, b)
+js = re.sub(r"const PAL = \[.*?\];",
+            "const PAL = ['#ff4f12','#1a1a1a','#9a9a94','#ff9a5c','#4a4a46','#c9c9c3','#3b6fd6','#ffb000',"
+            "'#6b6b66','#c9401a','#7a8b99','#b5b5ae','#333330','#ffc7a8','#5c5c57'];", js, count=1)
+h = h[:css_end] + js
+h = sub('content="#1f4d22"', 'content="#151515"', h)
+
+# --- fonts + theme layer on top of the original stylesheet ---
+h = re.sub(r'<link href="https://fonts.googleapis.com/css2\?family=Plus\+Jakarta\+Sans[^"]*" rel="stylesheet">',
+           '<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700'
+           '&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">', h)
+THEME = (pathlib.Path(__file__).parent / 'mybudget_theme.css').read_text()
+h = sub('</style>', THEME + '\n</style>', h)
+
+(out_dir / 'index.html').write_text(h)
+
+man = json.loads((ROOT / 'budget/manifest.webmanifest').read_text())
+man.update(name='My Budget', short_name='My Budget', start_url='/mybudget/', scope='/mybudget/',
+           background_color='#151515', theme_color='#151515')
+man.pop('shortcuts', None)
+(out_dir / 'manifest.webmanifest').write_text(json.dumps(man, indent=2))
+
+# self-check: nothing left that reaches the shared budget's data or the partner account
+assert 'tlturner9' not in h.split('async function importData')[0]
+assert "firebase.firestore();" in h and "rawDb.collection(P + c)" in h
+assert not re.search(r"\brawDb\.(collection|doc)\('", h)
+print('wrote', out_dir / 'index.html', len(h))

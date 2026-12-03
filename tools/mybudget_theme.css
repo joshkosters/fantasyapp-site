@@ -1,0 +1,77 @@
+/* ===== NASA core: warm gray hardware, black displays, safety orange ===== */
+:root{
+  --forest:#151515; --green:#ff4f12; --green2:#1a1a1a; --ink:#141414; --text:#2a2a28; --muted:#77776f;
+  --lime:#ff4f12; --lime2:#ff9a5c; --lime-soft:#ffe2d4; --bg:#d8d8d4; --card:#ecece9; --line:#cfcfca;
+  --red:#d7261e; --red-soft:#f8dcd8; --amber:#b87800; --amber-soft:#f6e7c4;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --shadow:inset 0 1px 0 rgba(255,255,255,.8),0 1px 0 rgba(0,0,0,.06),0 6px 16px rgba(0,0,0,.08);
+}
+body{font-family:"Space Grotesk",system-ui,-apple-system,sans-serif}
+.num,.stat .v,.eamt,.mini .r,.lsum b,.kpis b,.line-top .left,.icard .t .amt,.amtbig input{font-family:var(--mono);letter-spacing:-.02em}
+
+/* small stamped labels, like panel silkscreen */
+.ghead,.dayhead,.field>span,.psec h3,.stat .k,.chead .meta,.lsum div,.kpis,.tag,.gname,.dock button,.syncbar{font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+.stat .k{color:var(--muted);font-weight:500}
+.chead h3,.titlerow h1,.sheet h2,.empty h3{letter-spacing:-.02em;font-weight:700}
+.titlerow h1{font-size:26px}
+
+/* hero = the device's black display */
+.hero{background:#151515;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.3px);background-size:7px 7px}
+.logo{background:var(--green);color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.mpill{background:#0b0b0b;border-radius:10px;border:1px solid #2c2c2c;box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
+.mpill .label{font-family:var(--mono);font-weight:500;text-transform:uppercase;letter-spacing:.14em;font-size:13px;color:#f1f1ee}
+.mpill button{background:#262626;border-radius:8px}
+.hbtn{background:#d8d8d4;color:#151515;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.panel{border-radius:18px 18px 0 0}
+
+/* panels: machined, tighter radii */
+.stat,.card,.icard,.search,.notice{border-radius:14px}
+.stat{background:var(--card)}
+.stat .v{font-weight:700;font-size:24px}
+.stat .ic{border-radius:8px}
+.chip{border-radius:4px;font-family:var(--mono);font-weight:500;text-transform:uppercase;letter-spacing:.04em;font-size:11px}
+.cav{border-radius:50%}
+.line-top .left{color:var(--ink)}
+.lbar,.gbar,.pva .track{height:6px;border-radius:2px;background:#cfcfca;box-shadow:inset 0 1px 1px rgba(0,0,0,.12)}
+.lbar i,.gbar i,.pva .track i{border-radius:2px;background:var(--ink)}
+.lbar i.warn{background:var(--green)}
+.line-sub .roll{color:var(--ink)}
+.tag{border-radius:3px}
+.eamt.refund,.icard .t .amt.in{color:var(--ink)}
+.eamt.refund::before{content:"+"}
+
+/* buttons = hardware keys */
+.cta,.btn{border-radius:10px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.cta{box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 6px 14px rgba(255,79,18,.25)}
+.btn.sec{background:var(--card)}
+.btn.lime{color:#fff}
+.seg button,.chips button,.chips select,.syncbar button{background:var(--card);border-radius:8px;font-family:var(--mono);font-weight:500;text-transform:uppercase;letter-spacing:.06em;font-size:11px}
+.seg button.on,.chips button.on,.toggle button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.toggle{border-radius:10px;background:#cfcfca}
+.toggle button{border-radius:7px}
+.ck.on,.sw input:checked{background:var(--green);border-color:var(--green)}
+.notice{background:#151515}
+.notice .ico,.notice .go{background:var(--green);color:#fff}
+.banner.info{background:var(--lime-soft);color:#8a2a05}
+.linkbtn,.addl{color:#c9400e}
+
+/* dock = row of round keys on a dark strip */
+.dock{background:#1c1c1c;border-radius:16px;padding:7px;gap:6px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.dock button{background:#2c2c2c;color:#cfcfca;border-radius:12px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.35)}
+.dock button.on{background:var(--green);color:#fff}
+
+/* sheets and inputs */
+.sheet{background:var(--card);border-radius:18px 18px 0 0}
+.field input,.field select,.amtbig,.prow input,.icard select,.pmore,.lsum div,.lnote,.acct{border-radius:10px;background:#e0e0dc}
+.amtbig{background:#151515;border-color:#151515}
+.amtbig span{color:#77776f}
+.amtbig input{color:#ff7a45}
+.savebar .in{border-radius:14px;background:#151515}
+.toast{border-radius:10px;font-family:var(--mono);font-size:13px;background:#151515}
+.who{display:none}
+
+/* sign-in */
+.gate{background:#151515;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.3px);background-size:7px 7px}
+.gate h1{font-family:var(--mono);text-transform:uppercase;letter-spacing:.12em;font-weight:700;font-size:22px}
+.gate .gbtn{border-radius:12px;background:#ecece9}
+.gate .lk{color:var(--green)}
