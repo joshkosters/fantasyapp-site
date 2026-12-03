@@ -440,6 +440,7 @@ const rolls = l => l.rollover === true || (l.rollover !== false && !l.fixed);
 /* ---------- state ---------- */
 const SETTINGS_DEFAULT = { rollover: true, carryOver: true, autoFile: true, alerts: true, bills: true, income: true, goals: true };
 const S = {
+  rawMonths: {},
   db: null, user: null, me: null, canWrite: true,
   months: {}, monthsLoaded: false, stale: false, fatal: null,
   cur: monthOf(todayISO()),
@@ -489,6 +490,15 @@ function carries() {
     out[m] = c; prevCarry = c; prev = m;
   }
   return out;
+}
+const isMisc = l => (l.group || '').trim().toLowerCase() === 'misc' && (l.name || '').trim().toLowerCase() === 'misc';
+const MISC_LINE = () => ({ id: 'misc', group: 'Misc', name: 'Misc', planned: 0 });
+function withMisc(md) {
+  const lines = (md.lines || []).map(l => ({ ...l }));
+  let misc = lines.find(isMisc); if (!misc) lines.push(misc = MISC_LINE());
+  const left = sumC(md.income || [], x => x.planned) - sumC(lines, x => x.planned);
+  if (left > 0) { misc.planned = (cents(misc.planned) + left) / 100; misc.autoAdd = left / 100; }
+  return { ...md, lines };
 }
 function monthNumbers(m = S.cur, upToDay = null) {
   const md = S.months[m]; if (!md) return null;
@@ -669,7 +679,7 @@ function renderMain() {
   else if (S.tab === 'expenses') main.innerHTML = expensesHTML();
   else if (S.tab === 'report') main.innerHTML = reportHTML();
   else {
-    if (!S.draft) { S.draft = { income: clone(md.income || []), lines: clone(md.lines || []) }; S.draftDirty = false; }
+    if (!S.draft) { const raw = S.rawMonths[S.cur] || md; S.draft = { income: clone(raw.income || []), lines: clone(raw.lines || []) }; if (!S.draft.lines.some(isMisc)) S.draft.lines.push(MISC_LINE()); S.draftDirty = false; }
     main.innerHTML = planHTML();
   }
 }
@@ -822,7 +832,7 @@ function lineHTML(l, sp, car, col) {
   const roll = car ? ` · <span class="roll ${car < 0 ? 'neg' : ''}">${car > 0 ? '+' : '−'}${fmt(Math.abs(car))} rolled over</span>` : '';
   return `<button class="line" data-action="line" data-id="${esc(l.id)}">
     <span class="cav" style="background:${col}22;color:${col}">${esc((l.name || '?').trim()[0] || '?').toUpperCase()}</span>
-    <span class="lmain"><span class="line-top"><span>${esc(l.name)}${l.fixed ? '<i class="tag" style="background:#e2e2de;color:var(--muted)">BILL</i>' : ''}</span><span class="left num ${cls}">${label}</span></span>
+    <span class="lmain"><span class="line-top"><span>${esc(l.name)}${l.fixed ? '<i class="tag" style="background:#e2e2de;color:var(--muted)">BILL</i>' : ''}${l.autoAdd ? `<i class="tag" style="background:var(--green)">+${fmt0(l.autoAdd * 100)} AUTO</i>` : ''}</span><span class="left num ${cls}">${label}</span></span>
     <span class="lbar" style="display:block"><i class="${cls}" style="width:${pct}%"></i></span>
     <span class="line-sub num">${fmt(sp)} of ${fmt(avail)}${roll}</span></span>
   </button>`;
@@ -1274,7 +1284,7 @@ function handleWriteError(e, errEl) {
 
 /* ---------- actions ---------- */
 async function createMonth(from) {
-  const src = from ? S.months[from] : null;
+  const src = from ? S.rawMonths[from] : null;
   const body = src ? { income: clone(src.income || []), lines: clone(src.lines || []), createdAt: Date.now(), copiedFrom: from } : {
     income: [{ id: uid(), name: 'Paycheck 1', planned: 0 }, { id: uid(), name: 'Paycheck 2', planned: 0 }],
     lines: [{ id: uid(), group: 'Savings', name: 'Emergency Fund', planned: 0 }, { id: uid(), group: 'Housing', name: 'Mortgage/Rent', planned: 0, fixed: true }, { id: uid(), group: 'Food', name: 'Food', planned: 0 }],
@@ -1616,7 +1626,7 @@ function start(u, em) {
   const fail = err => { if (err && err.code === 'permission-denied') { S.fatal = 'Your account doesn\u2019t have access to this budget yet.'; render(); } };
   db.collection('months').onSnapshot(snap => {
     const next = {}; snap.docs.forEach(d => { next[d.id] = d.data(); });
-    S.months = next; S.monthsLoaded = true;
+    S.rawMonths = next; S.months = Object.fromEntries(Object.entries(next).map(([k, v]) => [k, withMisc(v)])); S.monthsLoaded = true;
     if (!snap.metadata.fromCache) { clearTimeout(timer); S.stale = false; }
     renderSoft();
   }, err => { clearTimeout(timer); S.monthsLoaded = true; fail(err); if (!S.fatal) S.fatal = 'Couldn\u2019t load your budget. Reload to try again.'; render(); });

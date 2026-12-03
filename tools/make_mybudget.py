@@ -32,6 +32,27 @@ h = sub("const db = firebase.firestore(); S.db = db;",
         "const rawDb = firebase.firestore(); const P = 'mybudget/josh/';\n"
         "  const db = { collection: c => rawDb.collection(P + c), doc: p => rawDb.doc(P + p), batch: () => rawDb.batch() }; S.db = db;", h)
 h = sub("db.enablePersistence && db.enablePersistence(", "rawDb.enablePersistence && rawDb.enablePersistence(", h)
+# Solo-only rule: income that isn't budgeted lands in the Misc > Misc line automatically.
+# S.months gets the topped-up plan (what every screen reads); the plan editor and
+# "copy last month" read S.rawMonths so the top-up is never saved into the plan itself.
+h = sub("    S.months = next; S.monthsLoaded = true;",
+        "    S.rawMonths = next; S.months = Object.fromEntries(Object.entries(next).map(([k, v]) => [k, withMisc(v)])); S.monthsLoaded = true;", h)
+h = sub("function monthNumbers(", """const isMisc = l => (l.group || '').trim().toLowerCase() === 'misc' && (l.name || '').trim().toLowerCase() === 'misc';
+const MISC_LINE = () => ({ id: 'misc', group: 'Misc', name: 'Misc', planned: 0 });
+function withMisc(md) {
+  const lines = (md.lines || []).map(l => ({ ...l }));
+  let misc = lines.find(isMisc); if (!misc) lines.push(misc = MISC_LINE());
+  const left = sumC(md.income || [], x => x.planned) - sumC(lines, x => x.planned);
+  if (left > 0) { misc.planned = (cents(misc.planned) + left) / 100; misc.autoAdd = left / 100; }
+  return { ...md, lines };
+}
+function monthNumbers(""", h)
+h = sub("if (!S.draft) { S.draft = { income: clone(md.income || []), lines: clone(md.lines || []) };",
+        "if (!S.draft) { const raw = S.rawMonths[S.cur] || md; S.draft = { income: clone(raw.income || []), lines: clone(raw.lines || []) }; if (!S.draft.lines.some(isMisc)) S.draft.lines.push(MISC_LINE());", h)
+h = sub("const src = from ? S.months[from] : null;", "const src = from ? S.rawMonths[from] : null;", h)
+h = sub("const S = {\n", "const S = {\n  rawMonths: {},\n", h)
+h = sub("${l.fixed ? '<i class=\"tag\" style=\"background:#eef1ea;color:var(--muted)\">BILL</i>' : ''}",
+        "${l.fixed ? '<i class=\"tag\" style=\"background:#eef1ea;color:var(--muted)\">BILL</i>' : ''}${l.autoAdd ? `<i class=\"tag\" style=\"background:var(--green)\">+${fmt0(l.autoAdd * 100)} AUTO</i>` : ''}", h)
 h = h.replace('Our Budget', 'My Budget')
 h = sub('<meta name="apple-mobile-web-app-title" content="Budget">', '<meta name="apple-mobile-web-app-title" content="My Budget">', h)
 
