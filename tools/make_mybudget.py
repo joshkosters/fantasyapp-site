@@ -22,6 +22,8 @@ h = sub("const FOR_OPTS = () => [['shared', 'Shared'], ...Object.keys(ALLOWED).m
 h = sub("<div class=\"field\"><span>Who is it for?</span>${forChips(exp ? forOf(exp) : 'shared', 'data-for')}</div>", "", h)
 h = sub("${forChips((S.ibFor || {})[it.id] || 'shared', 'data-ibfor')}", "", h)
 h = sub("${esc(e.note ? ln + ' \\u00b7 ' + p.name : p.name)}", "${esc(e.note ? ln : '')}", h)
+h = sub("${S.isOwner ? `<button class=\"btn ${src ? 'sec' : ''} block\" data-action=\"settings\">Import from the claude.ai version</button>` : ''}", "", h)
+h = h.replace("${S.isOwner ? `<div style=\"margin-top:14px;padding:14px;background:var(--bg);border-radius:16px\"><b style=\"color:var(--ink)\">Import from claude.ai</b>", "${false ? `<div><b>Import from claude.ai</b>", 1)
 h = sub(", ['list', 'List', 'cart']", "", h)
 h = sub("  if (location.hash === '#list') S.tab = 'list';\n", "", h)
 h = re.sub(r"  db\.collection\('grocery'\)\.onSnapshot.*\n  db\.doc\('meta/grocery'\)\.onSnapshot.*\n", "", h)
