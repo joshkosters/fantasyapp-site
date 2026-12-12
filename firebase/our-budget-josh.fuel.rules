@@ -1,0 +1,12 @@
+// Paste inside `match /databases/{database}/documents { ... }` in the our-budget-josh Firestore rules.
+// Fuel (fantasyapp.io/fuel): T's own budget, meals and health data.
+match /fuel/t/{doc=**} {
+  allow read, write: if request.auth != null && request.auth.token.email_verified == true
+    && request.auth.token.email == 'tlturner9@gmail.com';
+}
+// Apple Watch Shortcut (via /api/fuel-watch) may only ADD a day's totals, and only with T's private key.
+match /fuel/t/watch/{id} {
+  allow create: if request.resource.data.keys().hasOnly(['key', 'date', 'at', 'steps', 'activeKcal', 'exerciseMin', 'weight'])
+    && request.resource.data.key is string
+    && request.resource.data.key == get(/databases/$(database)/documents/fuel/t/meta/watch).data.key;
+}
