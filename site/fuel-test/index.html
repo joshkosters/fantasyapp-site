@@ -912,7 +912,7 @@ function expenseRowHTML(e) {
   const c = cents(e.amount);
   return `<button class="erow" data-action="edit" data-id="${esc(e.id)}">
     <span class="cav" style="background:${col}22;color:${col}">${esc(ln.trim()[0] || '?').toUpperCase()}</span>
-    <span class="emain"><b>${esc(e.note || ln)}</b><span><i class="who ${p.cls}" title="For ${esc(p.name)}">${esc(p.initial)}</i>${esc(e.note ? ln + ' \u00b7 ' + p.name : p.name)}${e.merchant && e.merchant !== e.note ? ' · ' + esc(e.merchant) : ''}${e.source === 'lmcu' ? '<i class="tag">BANK</i>' : ''}</span></span>
+    <span class="emain"><b>${esc(e.note || ln)}</b><span>${esc(e.note ? ln : '')}${e.merchant && e.merchant !== e.note ? (e.note ? ' · ' : '') + esc(e.merchant) : ''}${e.source === 'lmcu' ? '<i class="tag">BANK</i>' : ''}</span></span>
     <span class="eamt num ${c < 0 ? 'refund' : ''}">${c < 0 ? '+' + fmt(-c) : fmt(c)}</span>
   </button>`;
 }
@@ -944,7 +944,7 @@ function expensesHTML() {
   const catOpts = `<option value="">All categories</option>` + groupsOf(md.lines).map(g => `<optgroup label="${esc(g.name)}">${g.lines.map(l => `<option value="${esc(l.id)}" ${S.efCat === l.id ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}</optgroup>`).join('');
   return `<label class="search">${ic('search')}<input id="q" placeholder="Search spending…" value="${esc(S.q)}" autocomplete="off"></label>
     <div class="chips">
-      ${[['all', 'All'], ...FOR_OPTS(), ['bank', 'Bank']].map(([v, l]) => `<button data-action="ef" data-v="${v}" class="${S.ef === v ? 'on' : ''}">${l}</button>`).join('')}
+      ${[['all', 'All'], ['bank', 'Bank']].map(([v, l]) => `<button data-action="ef" data-v="${v}" class="${S.ef === v ? 'on' : ''}">${l}</button>`).join('')}
       <button data-action="efall" class="${S.efAll ? 'on' : ''}">All months</button>
       <select id="efCat" aria-label="Category">${catOpts}</select>
     </div>
@@ -1140,7 +1140,6 @@ function openExpense(exp, presetLine) {
       <label class="field"><div class="amtbig"><span>$</span><input id="fAmt" class="num" inputmode="decimal" placeholder="0.00" value="${esc(amtVal)}" aria-label="Amount"></div></label>
       <label class="field"><span>Category</span><select id="fLine">${opts}</select></label>
       <label class="field"><span>What was it? (optional)</span><input id="fNote" maxlength="120" placeholder="e.g. Meijer groceries" value="${esc(exp?.note || '')}"></label>
-      <div class="field"><span>Who is it for?</span>${forChips(exp ? forOf(exp) : 'shared', 'data-for')}</div>
       <label class="field"><span>Date</span><input id="fDate" type="date" min="${m}-01" max="${m}-${pad(daysIn(m))}" value="${esc(date)}"></label>
       <div class="err" id="fErr"></div>
       <button class="btn block" id="fSave" type="submit">${exp ? 'Save changes' : 'Add expense'}</button>
@@ -1259,7 +1258,7 @@ function gRow(it) {
   const p = personLabel(it.by), stl = (G_STORES.find(x => x[0] === it.store) || [, 'Any'])[1];
   return `<div class="grow ${it.checked ? 'done' : ''}"><button class="gchk" data-action="g-check" data-id="${esc(it.id)}" aria-label="${it.checked ? 'Uncheck' : 'Check off'} ${esc(it.name)}">${it.checked ? ic('check') : ''}</button>
     <button class="gmain" data-action="g-edit" data-id="${esc(it.id)}"><b>${esc(it.name)}${it.qty ? ` <span class="gq">${esc(it.qty)}</span>` : ''}</b>${it.note ? `<small>${esc(it.note)}</small>` : ''}</button>
-    ${S.gStore === 'all' ? `<span class="gst">${esc(stl)}</span>` : ''}<i class="who ${p.cls}" title="Added by ${esc(p.name)}">${esc(p.initial)}</i></div>`;
+    ${S.gStore === 'all' ? `<span class="gst">${esc(stl)}</span>` : ''}</div>`;
 }
 function listHTML() {
   const inStore = it => S.gStore === 'all' || it.store === S.gStore || it.store === 'any';
@@ -1535,7 +1534,7 @@ function inboxHTML() {
     else if (S.canWrite) {
       const cats = groupsOf(md.lines).map(g => `<optgroup label="${esc(it.deposit ? 'Refund to ' + g.name : g.name)}">${g.lines.map(l => `<option value="${esc(l.id)}" ${l.id === sug ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}</optgroup>`).join('');
       const incs = it.deposit && ST().income ? `<optgroup label="Income received">${(md.income || []).map(i => `<option value="inc:${esc(i.id)}" ${'inc:' + i.id === sug ? 'selected' : ''}>${esc(i.name)}</option>`).join('')}</optgroup>` : '';
-      ctl = `<div class="a"><select class="${sug ? 'sug' : ''}" aria-label="Category"><option value="">${it.deposit ? 'Income or refund…' : 'Choose category'}</option>${incs}${cats}</select><button class="add" data-action="ib-add">Add</button><button class="skip" data-action="ib-skip">Skip</button>${forChips((S.ibFor || {})[it.id] || 'shared', 'data-ibfor')}<input class="ib-note" maxlength="80" enterkeyhint="done" placeholder="Add a note, like \u201cpre workout\u201d (optional)" value="${esc(S.ibNotes[it.id] || '')}"></div>`;
+      ctl = `<div class="a"><select class="${sug ? 'sug' : ''}" aria-label="Category"><option value="">${it.deposit ? 'Income or refund…' : 'Choose category'}</option>${incs}${cats}</select><button class="add" data-action="ib-add">Add</button><button class="skip" data-action="ib-skip">Skip</button><input class="ib-note" maxlength="80" enterkeyhint="done" placeholder="Add a note, like \u201cpre workout\u201d (optional)" value="${esc(S.ibNotes[it.id] || '')}"></div>`;
     }
     h += `<div class="icard" data-id="${esc(it.id)}">
       <div class="t"><span>${esc(it.label)}</span><span class="amt num ${it.deposit ? 'in' : ''}">${it.deposit ? '+' : ''}${fmt(cents(it.amount))}</span></div>
