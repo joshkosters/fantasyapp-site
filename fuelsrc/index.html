@@ -94,6 +94,7 @@ i.star{font-style:normal;color:#c98a12}
 .exrow input,.setrow input{width:100%;min-width:0;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 6px;font:inherit;font-size:16px;text-align:center}.exrow .exn{text-align:left;padding-left:10px}
 .setrow{display:grid;grid-template-columns:34px 1fr 1fr 44px;gap:8px;align-items:center;padding:4px 0}.setrow.sethead{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase}
 .setchk{width:40px;height:40px;border-radius:12px;border:2px solid var(--line);background:#fff;color:transparent;display:grid;place-items:center}.setrow.done .setchk{background:var(--green);border-color:var(--green);color:#fff}.setrow.done input{background:var(--lime-soft)}
+.impbox{background:var(--lime-soft);box-shadow:none}.impbox b{display:block;color:var(--ink);margin-bottom:8px}.impbox textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:10px;font:inherit;font-size:16px;margin-bottom:8px;resize:vertical}
 .rstart{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
 /* hero */
 .hero{background:var(--forest);padding:calc(env(safe-area-inset-top) + 14px) calc(env(safe-area-inset-right) + 16px) 44px calc(env(safe-area-inset-left) + 16px)}
@@ -1751,8 +1752,11 @@ function parseQty(s) {
   if ((m = s.match(/^\d*\.?\d+/))) return [+m[0], m[0].length];
   return [null, 0];
 }
+const FRAC = { '½': '1/2', '¼': '1/4', '¾': '3/4', '⅓': '1/3', '⅔': '2/3', '⅛': '1/8', '⅜': '3/8', '⅝': '5/8', '⅞': '7/8' };
+const normFrac = s => String(s).replace(/(\d)?[ \t]*([½¼¾⅓⅔⅛⅜⅝⅞])/g, (m, d, f) => (d ? d + ' ' : '') + FRAC[f]).replace(/(\d)\u2044(\d)/g, '$1/$2');
 function parseAmount(str) {
-  const s = String(str || '').trim(), [q, n] = parseQty(s); let rest = s.slice(n).trim();
+  const s = normFrac(String(str || '').trim()), [q, n] = parseQty(s);
+  let rest = s.slice(n).trim().replace(/^(?:-|–|to)\s*\d+(?:\s+\d+\/\d+|\/\d+|\.\d+)?\s*/, '');
   const w = (rest.match(/^[a-zA-Z]+\.?/) || [''])[0], u = UNITS[w.toLowerCase().replace('.', '')];
   if (u && q !== null) rest = rest.slice(w.length).trim();
   return { q, u: q === null ? null : (u || 'each'), rest };
@@ -1790,7 +1794,7 @@ const INGR = {
   'black bean': [132, 8.9, 23.7, .5, { cup: 172, can: 255 }], 'kidney bean': [127, 8.7, 22.8, .5, { cup: 177, can: 255 }], 'chickpea': [164, 8.9, 27.4, 2.6, { cup: 164, can: 255 }],
   'lentil': [352, 24.6, 63, 1.1, { cup: 192 }], 'tofu': [94, 9.4, 2.4, 5.3, { cup: 250, block: 397 }], 'tempeh': [192, 20, 7.6, 10.8, { cup: 166 }],
   'edamame': [121, 11.9, 8.9, 5.2, { cup: 155 }], 'seitan': [129, 24.7, 4.7, 1.8, { cup: 140 }], 'crumble': [164, 23.6, 7, 5, { cup: 83 }],
-  'quinoa': [120, 4.4, 21.3, 1.9, { cup: 185 }], 'rice': [112, 2.3, 23.5, .8, { cup: 195 }], 'pasta': [317, 23, 60, 2.6, { cup: 100 }],
+  'quinoa': [120, 4.4, 21.3, 1.9, { cup: 185 }], 'rice': [112, 2.3, 23.5, .8, { cup: 195 }], 'pasta': [371, 13, 75, 1.5, { cup: 100 }], 'lentil pasta': [317, 23, 60, 2.6, { cup: 100 }], 'chickpea pasta': [357, 20, 57, 6, { cup: 100 }], 'protein pasta': [350, 25, 60, 2, { cup: 100 }], 'noodle': [371, 13, 75, 1.5, { cup: 100 }],
   'bread': [247, 13, 41, 3.4, { slice: 32, each: 32 }], 'light bread': [196, 13, 39, 2, { slice: 23, each: 23 }], 'tortilla': [155, 11, 42, 6.7, { each: 45 }],
   'salsa': [36, 1.5, 7, .2, { cup: 260 }], 'marinara': [50, 1.6, 8, 1.5, { cup: 250 }], 'marinara sauce': [50, 1.6, 8, 1.5, { cup: 250 }], 'hummus': [166, 7.9, 14.3, 9.6, { cup: 246 }],
   'feta': [200, 20, 3, 12, { cup: 150 }], 'cheese': [250, 25, 3.5, 16, { cup: 113, slice: 21 }], 'parmesan': [420, 29, 14, 28, { cup: 80 }],
@@ -1798,9 +1802,16 @@ const INGR = {
   'chia seed': [486, 16.5, 42, 30.7, { cup: 192 }], 'peanut butter': [588, 25, 20, 50, { cup: 256 }], 'almond': [579, 21, 22, 50, { cup: 143 }],
   'honey': [304, .3, 82, 0, { cup: 340 }], 'oil': [884, 0, 0, 100, { cup: 216 }], 'soy sauce': [53, 8, 5, .1, { cup: 255 }],
   'cocoa powder': [228, 19.6, 58, 13.7, { cup: 86 }], 'broth': [5, .2, 1, 0, { cup: 240 }], 'pickle': [12, .3, 2.3, .2, { each: 65 }],
-  'sugar': [387, 0, 100, 0, { cup: 200 }], 'flour': [364, 10, 76, 1, { cup: 125 }],
+  'sugar': [387, 0, 100, 0, { cup: 200 }], 'brown sugar': [380, 0, 98, 0, { cup: 220 }], 'flour': [364, 10, 76, 1, { cup: 125 }], 'cornstarch': [381, .3, 91, .1, { cup: 128 }],
+  'maple syrup': [260, 0, 67, 0, { cup: 315 }], 'corn': [86, 3.3, 19, 1.4, { cup: 145, each: 90 }], 'kale': [35, 2.9, 4.4, 1.5, { cup: 21 }], 'arugula': [25, 2.6, 3.7, .7, { cup: 20 }],
+  'green onion': [32, 1.8, 7.3, .2, { each: 15, cup: 100 }], 'scallion': [32, 1.8, 7.3, .2, { each: 15, cup: 100 }], 'tomato paste': [82, 4.3, 19, .5, { cup: 262, can: 170 }], 'tomato sauce': [24, 1.2, 5.3, .3, { cup: 245, can: 425 }],
+  'mozzarella': [280, 28, 3, 17, { cup: 112 }], 'heavy cream': [340, 2.8, 2.7, 36, { cup: 238 }], 'bean': [130, 8.5, 23, .5, { cup: 175, can: 255 }], 'pinto bean': [143, 9, 26, .6, { cup: 171, can: 255 }],
+  'pea': [81, 5.4, 14.5, .4, { cup: 145 }], 'green bean': [31, 1.8, 7, .2, { cup: 110 }], 'cabbage': [25, 1.3, 5.8, .1, { cup: 89 }], 'squash': [45, 1, 12, .1, { cup: 140 }], 'eggplant': [25, 1, 6, .2, { cup: 82, each: 458 }],
+  'coconut milk': [230, 2.3, 6, 24, { cup: 240, can: 400 }], 'peanut': [567, 26, 16, 49, { cup: 146 }], 'walnut': [654, 15, 14, 65, { cup: 117 }], 'cashew': [553, 18, 30, 44, { cup: 137 }], 'sesame seed': [573, 18, 23, 50, { cup: 144 }],
+  'bread crumb': [395, 13, 72, 5.3, { cup: 108 }], 'panko': [395, 13, 72, 5.3, { cup: 60 }], 'nutritional yeast': [380, 50, 36, 5, { cup: 80 }], 'tahini': [595, 17, 21, 54, { cup: 240 }], 'miso': [198, 12, 26, 6, { cup: 275 }],
+  'powdered peanut butter': [417, 50, 33, 12.5, { cup: 96 }], 'ricotta': [138, 11, 5, 8, { cup: 246 }],
 };
-for (const k of ['chili powder', 'cumin', 'ranch seasoning', 'taco seasoning', 'seasoning', 'spice', 'buffalo sauce', 'hot sauce', 'vinegar', 'syrup', 'salt', 'black pepper', 'garlic powder', 'cinnamon', 'vanilla', 'mustard', 'lemon', 'lime', 'garlic', 'ginger', 'cilantro', 'parsley', 'basil', 'turmeric', 'paprika', 'oregano', 'water', 'ice', 'cooking spray']) INGR[k] = Z;
+for (const k of ['chili powder', 'cumin', 'ranch seasoning', 'taco seasoning', 'seasoning', 'spice', 'buffalo sauce', 'hot sauce', 'vinegar', 'syrup', 'salt', 'black pepper', 'garlic powder', 'cinnamon', 'vanilla', 'mustard', 'lemon', 'lime', 'garlic', 'ginger', 'cilantro', 'parsley', 'basil', 'turmeric', 'paprika', 'oregano', 'water', 'ice', 'cooking spray', 'pepper', 'lemon juice', 'lime juice', 'extract', 'baking powder', 'baking soda', 'sriracha', 'red pepper flake', 'thyme', 'rosemary', 'dill', 'chive', 'mint', 'bay leaf', 'nutmeg', 'curry powder', 'onion powder', 'italian seasoning', 'jalapeño', 'jalapeno']) INGR[k] = Z;
 const G_PER = { g: 1, kg: 1000, oz: 28.35, lb: 453.6, ml: 1, pinch: 0 };
 function gramsOf(e, a) {
   if (a.q === null) return null;
@@ -1813,6 +1824,7 @@ function estimate(ing, sv) {
   const tot = [0, 0, 0, 0], miss = [];
   for (const [name, amt] of ing) {
     const e = INGR[nutrKey(name)]; if (e === Z) continue;
+    if (parseAmount(amt).q === null && /taste|optional|garnish|serving|needed/i.test(name + ' ' + amt)) continue;
     const g = e ? gramsOf(e, parseAmount(amt)) : null;
     if (g == null) { miss.push(name); continue; }
     for (let i = 0; i < 4; i++) tot[i] += e[i] * g / 100;
@@ -1820,10 +1832,35 @@ function estimate(ing, sv) {
   return { m: tot.map(x => Math.round(x / (sv || 1))), miss };
 }
 // "1/2 cup nonfat Greek yogurt" -> ['Nonfat Greek yogurt', '1/2 cup']
+// "1 (15 oz) can black beans, drained" -> ['Black beans', '1 can, drained']; "Salt and pepper, to taste" -> ['Salt and pepper', 'to taste']
 function splitLine(line) {
-  const s = line.trim().replace(/^[-*•]\s*/, ''); if (!s) return null;
-  const a = parseAmount(s); if (a.q === null || !a.rest) return [title(s), ''];
-  return [title(a.rest), s.slice(0, s.length - a.rest.length).trim()];
+  let s = normFrac(line.trim().replace(/^[-*•▢□☐]\s*/, '')), note = ''; if (!s) return null;
+  const ci = s.indexOf(','); if (ci > 0) { note = s.slice(ci + 1).trim(); s = s.slice(0, ci).trim(); }
+  s = s.replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+  const a = parseAmount(s); if (a.q === null || !a.rest) return [title(s), note];
+  return [title(a.rest), [s.slice(0, s.length - a.rest.length).trim(), note].filter(Boolean).join(', ')];
+}
+function joinLine(g) {
+  const [a, ...n] = String(g[1] || '').split(', ');
+  if (!a || parseAmount(a).q === null) return g[0] + (g[1] ? ', ' + g[1] : '');
+  return a + ' ' + g[0] + (n.length ? ', ' + n.join(', ') : '');
+}
+// A whole recipe pasted as text: title, servings/time lines, Ingredients/Directions headings if present.
+function parseRecipeText(text) {
+  const lines = normFrac(text).split(/\r?\n/).map(l => l.trim()).filter(Boolean), r = { n: '', sv: null, min: null, ing: [], st: [] };
+  const ingHead = l => /^(ingredients?|you('ll)? need)\s*:?$/i.test(l), stHead = l => /^(instructions?|directions?|method|steps|preparation|how to make( it)?)\s*:?$/i.test(l);
+  const heads = lines.some(ingHead), stepText = l => l.replace(/^(?:step\s*)?\d+\s*[.):]\s*/i, '').replace(/^[-*•]\s*/, '');
+  let mode = null;
+  for (const l of lines) {
+    if (ingHead(l)) { mode = 'i'; continue; } if (stHead(l)) { mode = 's'; continue; }
+    const sv = l.length < 50 && l.match(/\b(?:serves|servings|yield|makes)\b\D{0,12}(\d+)/i); if (sv) { r.sv = +sv[1]; continue; }
+    const tm = l.length < 50 && l.match(/\b(total|prep|cook)?\s*time\b\D{0,12}(?:(\d+)\s*h(?:ours?|rs?)?)?\s*(?:(\d+)\s*m(?:in(?:ute)?s?)?)?/i);
+    if (tm && (tm[2] || tm[3])) { const v = (+tm[2] || 0) * 60 + (+tm[3] || 0); if (/total/i.test(tm[1] || '') || !r.min) r.min = v; continue; }
+    if (!r.n && !mode) { r.n = l.replace(/^#+\s*/, ''); continue; }
+    if (heads) { if (mode === 'i') r.ing.push(l.replace(/^[-*•▢□☐]\s*/, '')); else if (mode === 's') r.st.push(stepText(l)); continue; }
+    if (/^[\d-*•▢□☐]/.test(l) && !/^\d+\s*[.)]\s/.test(l) && l.length < 90) r.ing.push(l.replace(/^[-*•▢□☐]\s*/, '')); else r.st.push(stepText(l));
+  }
+  return r;
 }
 
 /* ---------- groceries: bought, cost, use soon, running out ---------- */
@@ -2007,6 +2044,7 @@ function mealSheetHTML(m) {
   h += `<div class="two"><button class="btn sec" data-action="meal-ate" data-id="${m.id}">${m.sv > 1 ? 'Cooked it, ate one' : 'I ate this today'}</button><button class="btn sec" data-action="prep-start" data-id="${m.id}">${ic('play')} Start cooking</button></div>`;
   if (sw.length) h += `<div class="dayhead"><span>Swap ideas</span></div><div class="card ings">${sw.map(([n, t]) => `<div class="ing"><span><b>${esc(n)}</b><small class="onl" style="font-weight:500">${esc(t)}</small></span></div>`).join('')}</div>`;
   h += `<div class="dayhead"><span>How to make it</span></div><ol class="steps">${m.st.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`;
+  if (m.src && /^https?:\/\//.test(m.src)) h += `<p class="msub">From <a href="${esc(m.src)}" target="_blank" rel="noopener">${esc(new URL(m.src).hostname.replace(/^www\./, ''))}</a></p>`;
   h += `<div class="two">${m.custom ? `<button class="btn sec" data-action="r-edit" data-id="${m.id}">Edit</button>` : ''}<button class="btn sec" data-action="meal-hide" data-id="${m.id}">${S.prefs.hidden[m.id] ? 'Show this recipe again' : 'Hide this recipe'}</button></div>`;
   return h;
 }
@@ -2016,14 +2054,23 @@ function logFood(d, item) { return dayRef(d).set({ meals: FV().arrayUnion({ ...i
 const mealItem = m => ({ id: m.id, n: m.n, cal: m.m[0], p: m.m[1], c: m.m[2], f: m.m[3] });
 
 /* custom recipes */
+function runEstimate() {
+  const ing = $('#rIng').value.split('\n').map(splitLine).filter(Boolean), sv = Math.max(1, parseInt($('#rSv').value, 10) || 1), est = estimate(ing, sv);
+  est.m.forEach((v, i) => { $('#rM' + i).value = v; });
+  const sw = swapsFor({ ing });
+  $('#rEstMsg').innerHTML = (est.miss.length ? `Couldn\u2019t estimate: <b>${esc(est.miss.join(', '))}</b>. Add those numbers yourself.` : 'Estimated per serving from all ingredients.') + (sw.length ? `<br>Swap ideas: ${sw.map(([n, x]) => `<b>${esc(n)}</b> → ${esc(x)}`).join(' ')}` : '');
+}
 function openRecipeEditor(m) {
   S.openMeal = null;
   const r = m || { n: '', t: 'm', sv: 1, min: '', m: ['', '', '', ''], ing: [], st: [] };
-  openSheet(`<h2>${m ? 'Edit recipe' : 'New recipe'}</h2><form id="rForm" autocomplete="off">
+  S.rSrc = m ? m.src || null : null;
+  openSheet(`<h2>${m ? 'Edit recipe' : 'New recipe'}</h2>${m ? '' : `<div class="card impbox"><b>Fill in from a link or a copied recipe</b>
+    <textarea id="rImp" rows="3" placeholder="Paste a recipe link, or copy the whole recipe from anywhere and paste it here"></textarea>
+    <button type="button" class="btn block" data-action="r-import">Fill in</button><p class="msub" id="rImpMsg"></p></div>`}<form id="rForm" autocomplete="off">
     <label class="field"><span>Name</span><input id="rName" maxlength="60" value="${esc(r.n)}" placeholder="Spicy tofu tacos"></label>
     <div class="field"><span>Type</span><div class="forchips" id="rType">${[['b', 'Breakfast'], ['m', 'Lunch & dinner'], ['s', 'Snack']].map(([k, l]) => `<button type="button" data-v="${k}" class="${r.t === k ? 'on' : ''}">${l}</button>`).join('')}</div></div>
     <div class="two"><label class="field"><span>Servings</span><input id="rSv" inputmode="numeric" value="${r.sv}"></label><label class="field"><span>Minutes</span><input id="rMin" inputmode="numeric" value="${esc(r.min)}"></label></div>
-    <label class="field"><span>Ingredients, one per line</span><textarea id="rIng" rows="6" placeholder="1 cup nonfat Greek yogurt\n2 tbsp salsa\n1/2 can black beans">${esc(r.ing.map(g => (g[1] ? g[1] + ' ' : '') + g[0]).join('\n'))}</textarea></label>
+    <label class="field"><span>Ingredients, one per line</span><textarea id="rIng" rows="6" placeholder="1 cup nonfat Greek yogurt\n2 tbsp salsa\n1/2 can black beans">${esc(r.ing.map(joinLine).join('\n'))}</textarea></label>
     <button type="button" class="btn sec block" data-action="r-est" style="margin-bottom:6px">Estimate macros from ingredients</button><p class="msub" id="rEstMsg"></p>
     <div class="four">${['Calories', 'Protein g', 'Carbs g', 'Fat g'].map((l, i) => `<label class="field"><span>${l}</span><input id="rM${i}" inputmode="numeric" value="${r.m[i]}"></label>`).join('')}</div>
     <p class="msub" style="margin-top:-4px">Per serving. Estimates use typical label values, so tweak them if your package says otherwise.</p>
@@ -2039,7 +2086,7 @@ function openRecipeEditor(m) {
     const sv = Math.max(1, parseInt($('#rSv').value, 10) || 1);
     let mm = [0, 1, 2, 3].map(i => Math.max(0, Math.round(+$('#rM' + i).value || 0)));
     if (!mm[0]) mm = estimate(ing, sv).m;
-    const doc = { n, t: type, sv, min: parseInt($('#rMin').value, 10) || null, m: mm, ing, st: $('#rSt').value.split('\n').map(s => s.trim()).filter(Boolean), at: Date.now() };
+    const doc = { n, t: type, sv, min: parseInt($('#rMin').value, 10) || null, m: mm, ing, st: $('#rSt').value.split('\n').map(s => s.trim()).filter(Boolean), src: S.rSrc || null, at: Date.now() };
     const id = m ? m.id : 'r_' + uid();
     S.db.doc('recipes/' + id).set(doc).then(() => { closeSheet(); toast('Recipe saved'); }).catch(hErr);
   };
@@ -2328,12 +2375,22 @@ document.addEventListener('click', ev => {
   if (a === 'over-close') closeOver();
   if (a === 'r-new') openRecipeEditor(null);
   if (a === 'r-edit') { const m = mealById(t.dataset.id); swapSheet(() => openRecipeEditor(m)); }
-  if (a === 'r-est') {
-    const ing = $('#rIng').value.split('\n').map(splitLine).filter(Boolean), sv = Math.max(1, parseInt($('#rSv').value, 10) || 1), est = estimate(ing, sv);
-    est.m.forEach((v, i) => { $('#rM' + i).value = v; });
-    const sw = swapsFor({ ing });
-    $('#rEstMsg').innerHTML = (est.miss.length ? `Couldn’t estimate: <b>${esc(est.miss.join(', '))}</b>. Add those numbers yourself.` : 'Estimated per serving from all ingredients.') + (sw.length ? `<br>Swap ideas: ${sw.map(([n, x]) => `<b>${esc(n)}</b> → ${esc(x)}`).join(' ')}` : '');
+  if (a === 'r-est') runEstimate();
+  if (a === 'r-import') {
+    const txt = $('#rImp').value.trim(), msg = $('#rImpMsg'); if (!txt) { msg.textContent = 'Paste a link or a recipe first.'; return; }
+    const url = /^https?:\/\/\S+$/i.test(txt) ? txt : null;
+    msg.textContent = url ? 'Reading the recipe from that page…' : '';
+    (url ? fetch('/api/recipe-import?url=' + encodeURIComponent(url)).then(r => r.json()).then(j => { if (!j.ok) throw new Error(j.error); return j.recipe; })
+      : Promise.resolve(parseRecipeText(txt))).then(r => {
+      if (!$('#rForm')) return;
+      if (!r.ing.length) { msg.textContent = 'Couldn\u2019t find an ingredient list. Make sure it\u2019s one ingredient per line.'; return; }
+      if (r.n) $('#rName').value = r.n; if (r.sv) $('#rSv').value = r.sv; if (r.min) $('#rMin').value = r.min;
+      $('#rIng').value = r.ing.join('\n'); $('#rSt').value = r.st.join('\n'); S.rSrc = r.src || null;
+      if (r.m) { r.m.forEach((v, i) => { $('#rM' + i).value = v; }); $('#rEstMsg').textContent = 'Macros are from the recipe site, per serving.'; } else runEstimate();
+      msg.textContent = `Filled in ${r.ing.length} ingredients and ${r.st.length} steps. Check it over, pick a type, then save.`;
+    }).catch(e => { msg.textContent = (e && e.message && !/fetch|json|network/i.test(e.message)) ? e.message : 'Couldn\u2019t read that link. Try copying the recipe text instead.'; });
   }
+
   if (a === 'r-del') { if (confirm('Delete this recipe?')) S.db.doc('recipes/' + t.dataset.id).delete().then(() => { closeSheet(); toast('Deleted'); }).catch(hErr); }
   // barcode + quick add
   if (a === 'food-scan') openScan(S.tab === 'food' ? S.hDate : today);

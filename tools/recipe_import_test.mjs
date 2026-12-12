@@ -1,0 +1,13 @@
+import { parseRecipe, clean } from '../functions/api/recipe-import.js';
+import assert from 'node:assert';
+const page = `<html><head><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"x"},{"@type":["Recipe","NewsArticle"],"name":"Smoky Black Bean &amp; Corn Tacos","recipeYield":["4","4 servings"],"prepTime":"PT10M","cookTime":"PT20M","recipeIngredient":["1 (15 ounce) can black beans, drained and rinsed","&frac12; cup salsa","Salt and pepper, to taste"],"recipeInstructions":[{"@type":"HowToSection","name":"Beans","itemListElement":[{"@type":"HowToStep","text":"Warm the <b>beans</b>."}]},{"@type":"HowToStep","text":"Fill tortillas."}],"nutrition":{"@type":"NutritionInformation","calories":"312 kcal","proteinContent":"14 g","carbohydrateContent":"48g","fatContent":"7.4 g"}}]}</script></head></html>`;
+const r = parseRecipe(page);
+assert.equal(r.n, 'Smoky Black Bean & Corn Tacos'); assert.equal(r.sv, 4); assert.equal(r.min, 30);
+assert.deepEqual(r.ing, ['1 (15 ounce) can black beans, drained and rinsed', '½ cup salsa', 'Salt and pepper, to taste']);
+assert.deepEqual(r.st, ['Warm the beans.', 'Fill tortillas.']);
+assert.deepEqual(r.m, [312, 14, 48, 7]);
+const r2 = parseRecipe(`<script type="application/ld+json">[{"@type":"Recipe","name":"A","recipeIngredient":["1 egg"],"recipeInstructions":"Beat it. Cook it.","totalTime":"PT1H5M"}]</script>`);
+assert.deepEqual(r2.st, ['Beat it.', 'Cook it.']); assert.equal(r2.min, 65); assert.equal(r2.m, null);
+assert.equal(parseRecipe('<html>no recipe</html>'), null);
+assert.equal(clean('Tom&#39;s &#x2013; &nbsp;pie'), "Tom's – pie");
+console.log('recipe-import ok');

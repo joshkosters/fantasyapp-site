@@ -19,6 +19,19 @@ CHECKS = r"""() => {
   eq(combineAmounts(['1 cup', '1/2 cup', '2 tbsp']), '1 2/3 cup', 'cups + tbsp');
   eq(combineAmounts(['1 tbsp', '1 tsp']), '1 1/3 tbsp', 'spoons');
   eq(splitLine('1/2 cup nonfat Greek yogurt'), ['Nonfat Greek yogurt', '1/2 cup'], 'split');
+  eq(splitLine('1 (15 ounce) can black beans, drained and rinsed'), ['Black beans', '1 can, drained and rinsed'], 'site ingredient');
+  eq(splitLine('½ cup salsa'), ['Salsa', '1/2 cup'], 'unicode fraction');
+  eq(splitLine('1 ½ cups oats'), ['Oats', '1 1/2 cup'.replace('cup', 'cups')], 'mixed unicode');
+  eq(splitLine('2-3 cloves garlic, minced'), ['Garlic', '2-3 cloves, minced'], 'range');
+  eq(splitLine('Salt and pepper, to taste'), ['Salt and pepper', 'to taste'], 'to taste');
+  eq(joinLine(['Black beans', '1 can, drained']), '1 can Black beans, drained', 'join back');
+  eq(joinLine(['Salt and pepper', 'to taste']), 'Salt and pepper, to taste', 'join no qty');
+  eq(estimate([['Black beans', '1 can, drained'], ['Salt and pepper', 'to taste'], ['Red lentil pasta', '2 oz']], 1).miss, [], 'estimate skips to-taste');
+  const pr = parseRecipeText('Spicy Peanut Noodles\nServes 4\nTotal time: 25 minutes\n\nIngredients\n8 oz noodles\n- 2 tbsp powdered peanut butter\n1 cup shelled edamame\n\nInstructions\n1. Boil noodles.\n2) Whisk sauce.\nToss together.');
+  eq([pr.n, pr.sv, pr.min, pr.ing, pr.st], ['Spicy Peanut Noodles', 4, 25, ['8 oz noodles', '2 tbsp powdered peanut butter', '1 cup shelled edamame'], ['Boil noodles.', 'Whisk sauce.', 'Toss together.']], 'paste with headings');
+  const pr2 = parseRecipeText('Quick Oats\n1/2 cup oats\n1 cup almond milk\nSimmer 5 min, stirring.\nTop with berries.');
+  eq([pr2.n, pr2.ing.length, pr2.st.length], ['Quick Oats', 2, 2], 'paste without headings');
+  eq(parseRecipeText('X\nIngredients\n2 cups spinach\n½ cup feta').ing, ['2 cups spinach', '1/2 cup feta'], 'fraction keeps line break');
   eq(matches('Large eggs', 'egg'), true, 'eggs'); eq(matches('Liquid egg whites', 'egg'), false, 'whites are not eggs');
   // The estimator should land near the hand-checked macros of the built-in recipes.
   const off = MEALS.map(m => { const e = estimate(m.ing, m.sv); return [m.n, Math.abs(e.m[0] - m.m[0]) / m.m[0], e.miss]; });
@@ -49,7 +62,9 @@ with sync_playwright() as p:
     n0 = pg.evaluate('S.groc.length'); pg.click('[data-action="shop-add"]'); pg.wait_for_timeout(400)
     assert pg.evaluate('S.groc.length') > n0, 'shopping list added nothing'
     pg.click('#dock [data-tab="meals"]'); pg.wait_for_timeout(200); pg.click('[data-action="r-new"]'); pg.wait_for_timeout(300)
-    pg.fill('#rName', 'Test bowl'); pg.fill('#rIng', '1 cup nonfat Greek yogurt\n1/2 cup blueberries\n2 tbsp mystery sauce'); pg.click('[data-action="r-est"]'); pg.wait_for_timeout(200); shot('recipe_editor')
+    pg.fill('#rImp', 'Peanut Tofu Bowl\nServes 2\nIngredients\n8 oz extra-firm tofu\n1 cup brown rice, cooked\n2 tbsp powdered peanut butter\nDirections\nBake tofu 20 min.\nServe over rice.'); pg.click('[data-action="r-import"]'); pg.wait_for_timeout(200)
+    assert pg.evaluate("[$('#rName').value, $('#rSv').value, $('#rIng').value.split('\\n').length, +$('#rM1').value > 10]") == ['Peanut Tofu Bowl', '2', 3, True], 'paste fills the form'
+    pg.fill('#rName', 'Test bowl'); pg.fill('#rSv', '1'); pg.fill('#rIng', '1 cup nonfat Greek yogurt\n1/2 cup blueberries\n2 tbsp mystery sauce'); pg.click('[data-action="r-est"]'); pg.wait_for_timeout(200); shot('recipe_editor')
     assert pg.evaluate("+$('#rM1').value") >= 25, 'protein estimate'
     pg.click('#rForm button[type="submit"]'); pg.wait_for_timeout(300)
     assert pg.evaluate("S.recipes.some(r => r.n === 'Test bowl')")
