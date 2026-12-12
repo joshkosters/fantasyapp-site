@@ -2125,7 +2125,7 @@ async function lookupCode(code) {
 
 /* ---------- meal planner ---------- */
 function planItems(ws) { return ((S.plans[ws] || {}).items || []).slice(); }
-function savePlan(ws, items) { return S.db.doc('plans/' + ws).set({ items }).catch(hErr); }
+function saveWeekPlan(ws, items) { return S.db.doc('plans/' + ws).set({ items }).catch(hErr); }
 function mplanHTML() {
   const ws = weekStart(S.wkOff), items = planItems(ws);
   let h = `<div class="dnav"><button data-action="wk" data-k="-1" aria-label="Previous week">${ic('left')}</button><b>${S.wkOff === 0 ? 'This week' : S.wkOff === 1 ? 'Next week' : 'Week of ' + shortDate(new Date(ws + 'T12:00:00'))}</b><button data-action="wk" data-k="1" aria-label="Next week">${ic('right')}</button></div>`;
@@ -2407,8 +2407,8 @@ document.addEventListener('click', ev => {
   // planner
   if (a === 'wk') { S.wkOff = Math.max(-8, Math.min(8, S.wkOff + +t.dataset.k)); render(); }
   if (a === 'plan-add') openPlanPicker(t.dataset.d);
-  if (a === 'plan-pick') { const ws = weekStart(S.wkOff), items = planItems(ws); items.push({ d: S.pickDay, id: t.dataset.id }); savePlan(ws, items); closeSheet(); }
-  if (a === 'plan-rm') { const ws = weekStart(S.wkOff), items = planItems(ws); items.splice(+t.dataset.j, 1); savePlan(ws, items); }
+  if (a === 'plan-pick') { const ws = weekStart(S.wkOff), items = planItems(ws); items.push({ d: S.pickDay, id: t.dataset.id }); saveWeekPlan(ws, items); closeSheet(); }
+  if (a === 'plan-rm') { const ws = weekStart(S.wkOff), items = planItems(ws); items.splice(+t.dataset.j, 1); saveWeekPlan(ws, items); }
   if (a === 'plan-shop') openShop();
   if (a === 'shop-add') {
     const pick = [...document.querySelectorAll('[data-shop]')].filter(x => x.checked).map(x => S.shopRows[+x.dataset.shop]);

@@ -51,6 +51,11 @@ with sync_playwright() as p:
         pg.click(f'[data-sec="{sec}"]'); pg.wait_for_timeout(250)
         for t in tabs:
             pg.click(f'#dock [data-tab="{t}"]'); pg.wait_for_timeout(250); shot(f'{sec}_{t}')
+    # budget plan edits must save to the month (regression: a meal-planner function once shadowed savePlan)
+    pg.click('[data-sec="budget"]'); pg.click('[data-action="settings"]'); pg.wait_for_timeout(300); pg.click('[data-action="open-plan"]'); pg.wait_for_timeout(400)
+    pg.fill('.prow[data-kind="line"] .f-amt >> nth=0', '612'); pg.dispatch_event('.prow[data-kind="line"] .f-amt >> nth=0', 'input'); pg.wait_for_timeout(200)
+    pg.click('[data-action="plan-save"]'); pg.wait_for_timeout(400)
+    assert pg.evaluate("S.months[S.cur].lines[0].planned") == 612, 'budget plan did not save'
     # flows
     pg.click('[data-sec="meals"]'); pg.click('#dock [data-tab="meals"]'); pg.wait_for_timeout(200)
     pg.click('[data-action="meal-open"][data-id="r_demo"]'); pg.wait_for_timeout(400); shot('sheet_recipe')
