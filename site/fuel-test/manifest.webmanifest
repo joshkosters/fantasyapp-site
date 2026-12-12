@@ -1,0 +1,57 @@
+{
+  "name": "Fuel (test)",
+  "short_name": "Fuel test",
+  "start_url": "/fuel-test/",
+  "scope": "/fuel-test/",
+  "display": "standalone",
+  "background_color": "#1d1b3a",
+  "theme_color": "#1d1b3a",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Meals",
+      "short_name": "Meals",
+      "url": "/fuel-test/#meals",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Health",
+      "short_name": "Health",
+      "url": "/fuel-test/#health",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "List",
+      "short_name": "List",
+      "url": "/fuel-test/#list",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
