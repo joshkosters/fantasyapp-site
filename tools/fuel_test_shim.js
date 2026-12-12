@@ -16,7 +16,17 @@ store[P+'grocery/g2'] = {name:'Bananas',qty:'',aisle:'Produce',store:'aldi',chec
 store[P+'meta/bought'] = {'greek yogurt': now-10*day, 'blueberry': now-3*day, 'liquid egg white': now-20*day, 'salsa': now-250*day, 'oat': now-30*day, 'protein powder': now-40*day};
 store[P+'days/'+iso(now)] = {water:40, meals:[{id:'yog',n:'Greek Yogurt Protein Bowl',cal:290,p:37,c:27,f:5,at:now}], workouts:[{type:'Strength',min:35,kcal:210}], weight:148.2};
 for (let i=1;i<20;i+=3) store[P+'days/'+iso(now-i*day)] = {weight: 148.2 + i*0.12 + (i%2?0.3:-0.2)};
-store[P+'meta/health'] = {calGoal:1700, protGoal:120, waterGoal:80};
+store[P+'meta/health'] = {calGoal:1700, protGoal:120, waterGoal:80, wkGoal:4, minGoal:150};
+const dow = (new Date().getDay() + 6) % 7, wk = iso(now - dow*day);
+store[P+'plans/'+wk] = {items:[{d:iso(now), id:'yog'}, {d:iso(now), id:'chili'}, {d:iso(now+day), id:'oat'}, {d:iso(now+day), id:'bowl'}]};
+store[P+'leftovers/lo1'] = {mid:'chili', n:'Hearty Veggie Chili', m:[345,28,51,5], left:2, at:now-day};
+store[P+'recipes/r_demo'] = {n:'Tofu Taco Lettuce Cups', t:'m', sv:2, min:20, m:[260,24,14,12], ing:[['Extra-firm tofu','8 oz'],['Taco seasoning','1 tbsp'],['Romaine lettuce','6 leaves'],['Salsa','1/4 cup'],['Sour cream','2 tbsp']], st:['Crumble tofu and brown it with taco seasoning, 8 min.','Spoon into lettuce cups, top with salsa.'], at:now};
+store[P+'meta/prices'] = {'greek yogurt':{price:4.29,size:'32 oz',at:now}, 'rolled oat':{price:2.99,size:'42 oz',at:now}, 'vanilla protein powder':{price:24.99,size:'30 scoops',at:now}, 'strawberry':{price:2.49,size:'16 oz',at:now}, 'unsweetened almond milk':{price:2.79,size:'8 cups',at:now}};
+[27,18,9].forEach((k,i) => { store[P+'purchases/e'+i] = {k:'egg', n:'Eggs', at:now-k*day}; });
+[21,14,7].forEach((k,i) => { store[P+'purchases/m'+i] = {k:'almond milk', n:'Almond milk', at:now-k*day}; });
+store[P+'meta/bought'].spinach = now-4*day;
+store[P+'routines/rt1'] = {name:'Full body A', at:now, ex:[{n:'Goblet squat',sets:3,reps:10,wt:30},{n:'Dumbbell bench press',sets:3,reps:10,wt:20},{n:'Seated cable row',sets:3,reps:12,wt:50}]};
+[21,14,7,3].forEach((k,i) => { const d = P+'days/'+iso(now-k*day); store[d] = {...(store[d]||{}), workouts:[{type:'Strength', name:'Full body A', min:40, at:now-k*day, ex:[{n:'Goblet squat', sets:[{r:10,w:20+i*5},{r:10,w:20+i*5},{r:8,w:20+i*5}]},{n:'Dumbbell bench press', sets:[{r:10,w:15+i*2.5},{r:10,w:15+i*2.5}]}]}]}; });
 store[P+'meta/watch'] = {key:'a'.repeat(36)};
 store[P+'watch/w1'] = {date:iso(now),steps:8421,activeKcal:412,exerciseMin:38,at:now};
 persist();

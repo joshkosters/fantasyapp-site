@@ -4,8 +4,8 @@
   "start_url": "/fuel-test/",
   "scope": "/fuel-test/",
   "display": "standalone",
-  "background_color": "#1d1b3a",
-  "theme_color": "#1d1b3a",
+  "background_color": "#0f1a10",
+  "theme_color": "#0f1a10",
   "icons": [
     {
       "src": "icon-192.png",
@@ -21,8 +21,8 @@
   ],
   "shortcuts": [
     {
-      "name": "Meals",
-      "short_name": "Meals",
+      "name": "Recipes",
+      "short_name": "Recipes",
       "url": "/fuel-test/#meals",
       "icons": [
         {
@@ -32,9 +32,20 @@
       ]
     },
     {
-      "name": "Health",
-      "short_name": "Health",
-      "url": "/fuel-test/#health",
+      "name": "Food today",
+      "short_name": "Food today",
+      "url": "/fuel-test/#food",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Workout",
+      "short_name": "Workout",
+      "url": "/fuel-test/#workout",
       "icons": [
         {
           "src": "icon-192.png",
