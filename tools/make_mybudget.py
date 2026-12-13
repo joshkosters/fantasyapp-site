@@ -55,12 +55,12 @@ h = sub("${l.fixed ? '<i class=\"tag\" style=\"background:#eef1ea;color:var(--mu
         "${l.fixed ? '<i class=\"tag\" style=\"background:#eef1ea;color:var(--muted)\">BILL</i>' : ''}${l.autoAdd ? `<i class=\"tag\" style=\"background:var(--green)\">+${fmt0(l.autoAdd * 100)} AUTO</i>` : ''}", h)
 # --- Hub (phase 1): home screen + quick capture + tasks + bills calendar ---
 h = sub("const TABS = [['budget', 'Budget', 'grid'],", "const TABS = [['home', 'Hub', 'home'], ['budget', 'Budget', 'grid'],", h)
-h = sub("const TITLES = { budget: 'Budget',", "const TITLES = { home: 'Today', bills: 'Bills', move: 'Move', money: 'Money', budget: 'Budget',", h)
+h = sub("const TITLES = { budget: 'Budget',", "const TITLES = { home: 'Today', bills: 'Bills', move: 'Move', money: 'Money', city: 'City', budget: 'Budget',", h)
 h = sub("  tab: 'budget', draft:", "  tab: 'home', draft:", h)
 h = sub("  if (S.tab === 'inbox') { main.innerHTML = inboxHTML(); return; }",
-        "  if (S.tab === 'inbox') { main.innerHTML = inboxHTML(); return; }\n  if (S.tab === 'home') { main.innerHTML = hubHTML(); return; }\n  if (S.tab === 'bills') { main.innerHTML = billsHTML(); return; }\n  if (S.tab === 'move') { main.innerHTML = moveHTML(); return; }\n  if (S.tab === 'money') { main.innerHTML = moneyHTML(); return; }", h)
-h = sub("  db.doc('meta/rules').onSnapshot(", "  hubListen(db, fail); moveListen(db, fail); moneyListen(db, fail);\n  db.doc('meta/rules').onSnapshot(", h)
-HUB = (pathlib.Path(__file__).parent / 'mybudget_hub.js').read_text() + '\n' + (pathlib.Path(__file__).parent / 'mybudget_move.js').read_text() + '\n' + (pathlib.Path(__file__).parent / 'mybudget_money.js').read_text()
+        "  if (S.tab === 'inbox') { main.innerHTML = inboxHTML(); return; }\n  if (S.tab === 'home') { main.innerHTML = hubHTML(); return; }\n  if (S.tab === 'bills') { main.innerHTML = billsHTML(); return; }\n  if (S.tab === 'move') { main.innerHTML = moveHTML(); return; }\n  if (S.tab === 'money') { main.innerHTML = moneyHTML(); return; }\n  if (S.tab === 'city') { main.innerHTML = cityHTML(); return; }", h)
+h = sub("  db.doc('meta/rules').onSnapshot(", "  hubListen(db, fail); moveListen(db, fail); moneyListen(db, fail); cityListen(db, fail);\n  db.doc('meta/rules').onSnapshot(", h)
+HUB = (pathlib.Path(__file__).parent / 'mybudget_hub.js').read_text() + '\n' + (pathlib.Path(__file__).parent / 'mybudget_move.js').read_text() + '\n' + (pathlib.Path(__file__).parent / 'mybudget_money.js').read_text() + '\n' + (pathlib.Path(__file__).parent / 'mybudget_city.js').read_text()
 h = sub("\ninit();\n</script>", "\n" + HUB + "\ninit();\n</script>", h)
 h = h.replace('Our Budget', 'My Budget')
 h = sub('<meta name="apple-mobile-web-app-title" content="Budget">', '<meta name="apple-mobile-web-app-title" content="My Budget">', h)
