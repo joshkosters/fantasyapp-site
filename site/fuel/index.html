@@ -720,10 +720,10 @@ function budgetHTML(md) {
   // inbox + alerts
   if (S.inbox.length) {
     const c = S.inbox.length;
-    h += `<button class="notice" data-tab="inbox"><span class="ico">${ic('bank')}</span><span>${c} bank transaction${c > 1 ? 's' : ''}<small>From your LMCU alerts</small></span><span class="go">Review</span></button>`;
+    h += `<button class="notice" data-tab="inbox"><span class="ico">${ic('bank')}</span><span>${c} bank transaction${c > 1 ? 's' : ''}<small>From your bank alerts</small></span><span class="go">Review</span></button>`;
   }
   if (S.canSync && !gmailToken() && !S.syncing && Date.now() - S.lastSync > 3 * 3600000) {
-    h += `<button class="notice" data-action="sync"><span class="ico">${ic('sync')}</span><span>Check LMCU for new transactions<small>Last checked ${esc(agoText(S.lastSync))}</small></span><span class="go">Sync</span></button>`;
+    h += `<button class="notice" data-action="sync"><span class="ico">${ic('sync')}</span><span>Check for new bank transactions<small>Last checked ${esc(agoText(S.lastSync))}</small></span><span class="go">Sync</span></button>`;
   }
   // stats
   const prevM = shiftMonth(S.cur, -1);
@@ -1422,7 +1422,7 @@ document.addEventListener('click', ev => {
 
 /* ---------- bank inbox (LMCU alert emails via Gmail) ---------- */
 const LMCU_FROM = 'eAlert1@notifications.lmcu.org';
-const IMPORT_START = new Date(2026, 10, 1).getTime();
+const IMPORT_START = new Date(2026, 11, 1).getTime(); // T's budget starts in December
 const isoOfMs = ms => { const d = new Date(ms); return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); };
 const gmailDate = ms => { const d = new Date(ms); return d.getFullYear() + '/' + pad(d.getMonth()+1) + '/' + pad(d.getDate()); };
 const titleCase = s => s.toLowerCase().replace(/\b([a-z])/g, c => c.toUpperCase());
@@ -1439,6 +1439,15 @@ function parseAlert(snippet) {
   else if (/ACH/i.test(kind)) label = deposit ? 'ACH deposit' : 'ACH payment';
   else label = deposit ? 'Deposit' : 'Withdrawal';
   return { kind, amount, raw, label, deposit, posted: /posted/i.test(m[4]), account: m[5] + ' ' + m[6] };
+}
+// Capital One "360 Checking card transaction notice": subject is "$13.46--AMAZON MKTPLACE PMTS". It's sent when the card is used, with the final amount.
+function parseCapOne(subject, snippet) {
+  const sn = String(snippet || '').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+  if (!/transaction (?:notice|was made using)/i.test(sn)) return null;
+  const m = String(subject || '').replace(/&amp;/g, '&').trim().match(/^\$([\d,]+(?:\.\d{1,2})?)\s*-{1,2}\s*(.+)$/);
+  if (!m) return null;
+  const raw = m[2].trim(), acct = sn.match(/(360 \w+)(?: card account)?\s*\.{2,}\s*(\d{4})/i);
+  return { kind: 'Card purchase', amount: parseFloat(m[1].replace(/,/g, '')), raw, label: titleCase(raw.replace(/#\s*\d+/g, '').replace(/\s+\d[\d\s]*$/, '').trim() || raw), deposit: false, posted: true, account: acct ? `${acct[1]} …${acct[2]}` : 'Capital One' };
 }
 function merchantKey(p) {
   if (!p.raw) return (p.deposit ? 'IN|' : 'OUT|') + p.label.toUpperCase() + '|' + p.amount.toFixed(2);
@@ -1461,9 +1470,9 @@ function agoText(ms) {
   return new Date(ms).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 }
 function inboxHTML() {
-  let h = `<div class="syncbar"><span class="grow">${S.syncing ? 'Checking your LMCU alerts…' : 'LMCU alerts · checked ' + esc(agoText(S.lastSync))}</span></div>`;
+  let h = `<div class="syncbar"><span class="grow">${S.syncing ? 'Checking your bank alerts…' : 'Bank alerts · checked ' + esc(agoText(S.lastSync))}</span></div>`;
   if (S.syncErr) h += `<div class="banner">${esc(S.syncErr.msg)}${S.syncErr.retry ? ` <button class="btn sec" style="margin-left:6px;padding:6px 10px" data-action="sync">Try again</button>` : ''}</div>`;
-  if (!S.inbox.length) return h + `<div class="card empty"><h3>All caught up</h3>${S.canSync ? 'Tap Sync to pull new posted LMCU transactions.' : 'Bank transactions appear here after Josh syncs.'}</div>`;
+  if (!S.inbox.length) return h + `<div class="card empty"><h3>All caught up</h3>${S.canSync ? 'Tap Sync to pull new bank transactions.' : 'Bank transactions appear here after a sync.'}</div>`;
   const items = [...S.inbox].sort((a, b) => (b.ts || 0) - (a.ts || 0));
   const sugCount = items.filter(i => suggestionFor(i)).length;
   if (sugCount && S.canWrite) h += `<button class="btn block" style="margin-bottom:12px" data-action="ib-addall">Add ${sugCount} with suggested categories</button>`;
@@ -1504,7 +1513,7 @@ async function learnRules(pairs) {
 }
 async function syncBank(manual) {
   if (S.syncing || !S.canSync || !S.db) return;
-  if (!gmailToken()) { if (manual) { S.syncErr = { msg: 'Tap Sync to connect Gmail and check your LMCU alerts.', retry: true }; renderSoft(); } return; }
+  if (!gmailToken()) { if (manual) { S.syncErr = { msg: 'Tap Sync to connect Gmail and check your bank alerts.', retry: true }; renderSoft(); } return; }
   S.syncing = true; S.syncErr = null; if (S.tab === 'inbox') render();
   try {
     let last = 0;
@@ -1512,7 +1521,7 @@ async function syncBank(manual) {
     S.lastSync = last;
     if (!manual && last && Date.now() - last < 10 * 60000) return;
     const sinceMs = Math.max(IMPORT_START, last - 3 * 864e5);
-    const query = `from:${LMCU_FROM} after:${gmailDate(sinceMs - 864e5)}`;
+    const query = `{from:${LMCU_FROM} from:capitalone.com} after:${gmailDate(sinceMs - 864e5)}`;
     const ids = []; let pageToken;
     for (let page = 0; page < 10; page++) {
       const qs = new URLSearchParams({ q: query, maxResults: '100' }); if (pageToken) qs.set('pageToken', pageToken);
@@ -1526,10 +1535,11 @@ async function syncBank(manual) {
     const st = ST();
     for (const mid of ids) {
       if (known.has(mid)) continue;
-      const m = await gmail('messages/' + mid + '?format=minimal');
+      const m = await gmail('messages/' + mid + '?format=metadata&metadataHeaders=Subject');
       const ts = Number(m.internalDate);
       if (!isFinite(ts) || ts < sinceMs) continue;
-      const p = parseAlert(m.snippet);
+      const subj = ((m.payload && m.payload.headers) || []).find(h => /^subject$/i.test(h.name))?.value || '';
+      const p = parseAlert(m.snippet) || parseCapOne(subj, m.snippet);
       if (!p || !p.posted) continue;   // pending alerts are ignored; only the posted amount counts
       known.add(mid);
       const doc = { msgId: mid, ts, date: isoOfMs(ts), amount: p.amount, raw: p.raw, label: p.label, kind: p.kind, deposit: p.deposit, account: p.account, key: merchantKey(p), status: 'new', createdAt: Date.now() };
@@ -1542,7 +1552,7 @@ async function syncBank(manual) {
     }
     S.lastSync = Date.now();
     await S.db.doc('meta/sync').set({ lastSync: S.lastSync, by: S.me || null });
-    if (manual || added) toast(added ? `${added} new from LMCU${auto ? ` · ${auto} filed automatically` : ''}` : 'No new transactions');
+    if (manual || added) toast(added ? `${added} new from your bank${auto ? ` · ${auto} filed automatically` : ''}` : 'No new transactions');
   } catch (e) {
     S.syncErr = gmailErr(e);
   } finally { S.syncing = false; renderSoft(); }
@@ -1572,12 +1582,12 @@ async function gmail(path) {
 }
 function gmailErr(e) {
   const code = e && e.code;
-  if (code === 'needs_token' || code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') return { msg: 'Tap Sync to connect Gmail and check your LMCU alerts.', retry: true };
+  if (code === 'needs_token' || code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') return { msg: 'Tap Sync to connect Gmail and check your bank alerts.', retry: true };
   if (code === 'auth/popup-blocked') return { msg: 'Your browser blocked the Google window. Allow pop-ups for fantasyapp.io and tap Sync again.', retry: true };
   if (code === 'gmail_403') return { msg: /has not been used|disabled/i.test(e.message || '') ? 'The Gmail API still needs to be turned on for this project.' : 'Google didn\u2019t allow reading Gmail. Tap Sync and make sure the Gmail box is checked.', retry: true };
   if (code === 'permission-denied') return { msg: 'Your account can\u2019t write to this budget.' };
   if (code === 'resource-exhausted' || code === 'quota-exceeded') return { msg: 'The budget hit its free storage or usage limit for today.' };
-  return { msg: 'Couldn\u2019t check your LMCU alerts. Try again.', retry: true };
+  return { msg: 'Couldn\u2019t check your bank alerts. Try again.', retry: true };
 }
 
 /* ---------- sign-in ---------- */
