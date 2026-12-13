@@ -1,0 +1,10 @@
+name: My Budget reminders
+on:
+  schedule:
+    - cron: '3 * * * *'   # hourly; reminders are set for the top of the hour
+  workflow_dispatch:
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS https://fantasyapp.io/api/mybudget-push

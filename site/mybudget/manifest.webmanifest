@@ -51,6 +51,16 @@
       ]
     },
     {
+      "name": "Debrief",
+      "url": "/mybudget/?do=debrief",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
       "name": "Bills",
       "url": "/mybudget/?do=bills",
       "icons": [
