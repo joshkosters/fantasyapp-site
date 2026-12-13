@@ -174,3 +174,4 @@ body.status-mode .wrap{max-width:none;padding:0}
 @media (max-width:700px){.sts{grid-template-columns:1fr 1fr}}
 .bday{overflow:hidden}
 .sp b{font-size:clamp(28px,4.6vw,64px);white-space:nowrap}
+.wurl{font-size:12px;word-break:break-all;background:#151515;color:#ff7a45;border-radius:10px;padding:12px;margin-bottom:12px;user-select:all}

@@ -108,7 +108,7 @@ function hubHTML() {
   h += `</div>`;
   const want = S.places.filter(p => p.status === 'want');
   if (want.length) h += `<button class="ghead linkhead" data-tab="city">Places to try <span>${want.length} ›</span></button><div class="card">${want.slice(0, 5).map(p => `<div class="trow"><span class="pdot"></span><span>${esc(p.name)}</span><button class="tx" data-action="place-del" data-id="${esc(p.id)}" aria-label="Remove place">${ic('x')}</button></div>`).join('')}</div>`;
-  h += `<div class="ghead">Modules</div><div class="mods">${[['move', 'Move', 'truck'], ['budget', 'Budget', 'grid'], ['bills', 'Bills', 'cal'], ['money', 'Money', 'coin'], ['city', 'City', 'pin'], ['docs', 'Docs', 'doc'], ['debrief', 'Debrief', 'bolt'], ['expenses', 'Spending', 'receipt'], ['inbox', 'Bank inbox', 'bank'], ['report', 'Report', 'pie'], ['plan', 'Plan', 'sliders'], ['status', 'Status screen', 'flag']]
+  h += `<div class="ghead">Modules</div><div class="mods">${[['move', 'Move', 'truck'], ['budget', 'Budget', 'grid'], ['bills', 'Bills', 'cal'], ['money', 'Money', 'coin'], ['city', 'City', 'pin'], ['docs', 'Docs', 'doc'], ['debrief', 'Debrief', 'bolt'], ['expenses', 'Spending', 'receipt'], ['inbox', 'Bank inbox', 'bank'], ['report', 'Report', 'pie'], ['plan', 'Plan', 'sliders'], ['status', 'Status screen', 'flag'], ['widget', 'Widget', 'widget']]
     .map(([k, l, i]) => `<button class="mod" data-tab="${k}">${ic(i)}<span>${l}</span></button>`).join('')}</div>`;
   return h;
 }
@@ -135,7 +135,7 @@ function hubLaunch() {
   const act = q.get('do');
   history.replaceState(null, '', location.pathname);
   if (shared) { S.tab = 'home'; S.capText = shared; }
-  else if (['bills', 'move', 'money', 'city', 'docs', 'debrief'].includes(act)) S.tab = act;
+  else if (['bills', 'move', 'money', 'city', 'docs', 'debrief', 'widget'].includes(act)) S.tab = act;
   if (q.get('view') === 'status') S.tab = 'status';
   else if (act === 'expense') setTimeout(() => S.monthsLoaded && monthDoc() && openExpense(null, ''), 1200);
   else if (act === 'task') setTimeout(() => { const i = $('#capIn'); if (i) i.focus(); }, 600);
