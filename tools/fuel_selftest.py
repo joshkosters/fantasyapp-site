@@ -32,6 +32,11 @@ CHECKS = r"""() => {
   const pr2 = parseRecipeText('Quick Oats\n1/2 cup oats\n1 cup almond milk\nSimmer 5 min, stirring.\nTop with berries.');
   eq([pr2.n, pr2.ing.length, pr2.st.length], ['Quick Oats', 2, 2], 'paste without headings');
   eq(parseRecipeText('X\nIngredients\n2 cups spinach\n½ cup feta').ing, ['2 cups spinach', '1/2 cup feta'], 'fraction keeps line break');
+  const sn = '360 Checking...2573 360 Checking card transaction notice The following transaction was made using your 360 Checking card account...2573: Amount: $13.46 Date: December 13, 2026 Description: AMAZON MKTPLACE PMTS';
+  const co = parseCapOne('$13.46--AMAZON MKTPLACE PMTS', sn);
+  eq([co.amount, co.raw, co.label, co.deposit, co.posted, co.account], [13.46, 'AMAZON MKTPLACE PMTS', 'Amazon Mktplace Pmts', false, true, '360 Checking …2573'], 'capital one alert');
+  eq(parseCapOne('$1,204.50--MEIJER # 123', sn).amount, 1204.5, 'capital one thousands');
+  eq(parseCapOne('$13.46--AMAZON', 'Earn 2% cash back with Quicksilver'), null, 'capital one marketing ignored');
   eq(matches('Large eggs', 'egg'), true, 'eggs'); eq(matches('Liquid egg whites', 'egg'), false, 'whites are not eggs');
   // The estimator should land near the hand-checked macros of the built-in recipes.
   const off = MEALS.map(m => { const e = estimate(m.ing, m.sv); return [m.n, Math.abs(e.m[0] - m.m[0]) / m.m[0], e.miss]; });
