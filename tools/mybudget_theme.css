@@ -102,7 +102,8 @@ button.stat{text-align:left;border:0;cursor:pointer;font:inherit;color:inherit}
 .cd i{display:none}
 .trow{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
 .trow:last-child{border-bottom:0}
-.trow>span:not(.pdot){flex:1;min-width:0}
+.trow>span:not(.pdot):not(.bday):not(.muted){flex:1;min-width:0}
+.trow>span.muted{flex:none;width:44px;text-align:right}
 .tck{width:24px;height:24px;flex:none;border-radius:50%;border:2px solid var(--ink);background:none;cursor:pointer}
 .tck:active{background:var(--green);border-color:var(--green)}
 .tx{border:0;background:none;color:var(--muted);padding:4px;cursor:pointer}
@@ -124,3 +125,16 @@ button.stat{text-align:left;border:0;cursor:pointer;font:inherit;color:inherit}
 .addrow .btn{width:42px;height:42px;padding:0;display:grid;place-items:center}
 .bday.bdone{background:#cfcfca;color:var(--muted)}
 .seg button{flex:1}
+
+/* ===== Money ===== */
+.goal{display:block;width:100%;text-align:left;border:0;font:inherit;color:inherit;cursor:pointer}
+.goal .line-top b{font-size:16px}
+.hint{font-size:12px;color:var(--muted);margin:4px 2px 14px;line-height:1.45}
+.muted{color:var(--muted)}
+.trow .tag{flex:none}
+.ybars{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;height:120px;align-items:end}
+.yb{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.yb i{width:100%;min-height:2px;border-radius:3px 3px 0 0;background:var(--ink)}
+.yb:nth-child(odd) i{background:var(--green)}
+.yb span{font:500 10px var(--mono);color:var(--muted)}
+.seg{overflow-x:auto}

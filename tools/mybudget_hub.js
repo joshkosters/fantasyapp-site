@@ -107,7 +107,7 @@ function hubHTML() {
   h += `</div>`;
   const want = S.places.filter(p => p.status === 'want');
   if (want.length) h += `<div class="ghead">Places to try <span>${want.length}</span></div><div class="card">${want.slice(0, 5).map(p => `<div class="trow"><span class="pdot"></span><span>${esc(p.name)}</span><button class="tx" data-action="place-del" data-id="${esc(p.id)}" aria-label="Remove place">${ic('x')}</button></div>`).join('')}</div>`;
-  h += `<div class="ghead">Modules</div><div class="mods">${[['move', 'Move', 'truck'], ['budget', 'Budget', 'grid'], ['bills', 'Bills', 'cal'], ['expenses', 'Spending', 'receipt'], ['inbox', 'Bank inbox', 'bank'], ['report', 'Report', 'pie'], ['plan', 'Plan', 'sliders']]
+  h += `<div class="ghead">Modules</div><div class="mods">${[['move', 'Move', 'truck'], ['budget', 'Budget', 'grid'], ['bills', 'Bills', 'cal'], ['money', 'Money', 'coin'], ['expenses', 'Spending', 'receipt'], ['inbox', 'Bank inbox', 'bank'], ['report', 'Report', 'pie'], ['plan', 'Plan', 'sliders']]
     .map(([k, l, i]) => `<button class="mod" data-tab="${k}">${ic(i)}<span>${l}</span></button>`).join('')}</div>`;
   return h;
 }
@@ -134,7 +134,7 @@ function hubLaunch() {
   const act = q.get('do');
   history.replaceState(null, '', location.pathname);
   if (shared) { S.tab = 'home'; S.capText = shared; }
-  else if (act === 'bills' || act === 'move') S.tab = act;
+  else if (['bills', 'move', 'money'].includes(act)) S.tab = act;
   else if (act === 'expense') setTimeout(() => S.monthsLoaded && monthDoc() && openExpense(null, ''), 1200);
   else if (act === 'task') setTimeout(() => { const i = $('#capIn'); if (i) i.focus(); }, 600);
 }
