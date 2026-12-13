@@ -53,6 +53,15 @@ h = sub("const src = from ? S.months[from] : null;", "const src = from ? S.rawMo
 h = sub("const S = {\n", "const S = {\n  rawMonths: {},\n", h)
 h = sub("${l.fixed ? '<i class=\"tag\" style=\"background:#eef1ea;color:var(--muted)\">BILL</i>' : ''}",
         "${l.fixed ? '<i class=\"tag\" style=\"background:#eef1ea;color:var(--muted)\">BILL</i>' : ''}${l.autoAdd ? `<i class=\"tag\" style=\"background:var(--green)\">+${fmt0(l.autoAdd * 100)} AUTO</i>` : ''}", h)
+# --- Hub (phase 1): home screen + quick capture + tasks + bills calendar ---
+h = sub("const TABS = [['budget', 'Budget', 'grid'],", "const TABS = [['home', 'Hub', 'home'], ['budget', 'Budget', 'grid'],", h)
+h = sub("const TITLES = { budget: 'Budget',", "const TITLES = { home: 'Today', bills: 'Bills', budget: 'Budget',", h)
+h = sub("  tab: 'budget', draft:", "  tab: 'home', draft:", h)
+h = sub("  if (S.tab === 'inbox') { main.innerHTML = inboxHTML(); return; }",
+        "  if (S.tab === 'inbox') { main.innerHTML = inboxHTML(); return; }\n  if (S.tab === 'home') { main.innerHTML = hubHTML(); return; }\n  if (S.tab === 'bills') { main.innerHTML = billsHTML(); return; }", h)
+h = sub("  db.doc('meta/rules').onSnapshot(", "  hubListen(db, fail);\n  db.doc('meta/rules').onSnapshot(", h)
+HUB = (pathlib.Path(__file__).parent / 'mybudget_hub.js').read_text()
+h = sub("\ninit();\n</script>", "\n" + HUB + "\ninit();\n</script>", h)
 h = h.replace('Our Budget', 'My Budget')
 h = sub('<meta name="apple-mobile-web-app-title" content="Budget">', '<meta name="apple-mobile-web-app-title" content="My Budget">', h)
 
@@ -86,7 +95,11 @@ h = sub('</style>', THEME + '\n</style>', h)
 man = json.loads((ROOT / 'budget/manifest.webmanifest').read_text())
 man.update(name='My Budget', short_name='My Budget', start_url='/mybudget/', scope='/mybudget/',
            background_color='#151515', theme_color='#151515')
-man.pop('shortcuts', None)
+man['shortcuts'] = [
+    {'name': 'Add expense', 'url': '/mybudget/?do=expense', 'icons': [{'src': 'icon-192.png', 'sizes': '192x192'}]},
+    {'name': 'Add task', 'url': '/mybudget/?do=task', 'icons': [{'src': 'icon-192.png', 'sizes': '192x192'}]},
+    {'name': 'Bills', 'url': '/mybudget/?do=bills', 'icons': [{'src': 'icon-192.png', 'sizes': '192x192'}]}]
+man['share_target'] = {'action': '/mybudget/', 'method': 'GET', 'params': {'title': 'title', 'text': 'text', 'url': 'url'}}
 (out_dir / 'manifest.webmanifest').write_text(json.dumps(man, indent=2))
 
 # self-check: nothing left that reaches the shared budget's data or the partner account
