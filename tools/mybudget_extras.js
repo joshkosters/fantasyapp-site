@@ -88,7 +88,8 @@ async function enablePush() {
   S.pushBusy = true; render();
   try {
     const { publicKey } = await (await fetch('/api/notify')).json(); if (!publicKey) throw new Error('not configured');
-    if (await Notification.requestPermission() !== 'granted') { toast('Notifications are blocked in Chrome settings'); return; }
+    const perm = await Notification.requestPermission();
+    if (perm !== 'granted') { toast(perm === 'denied' ? 'Notifications are blocked for this site in Chrome' : 'Tap Allow when Chrome asks'); return; }
     const reg = await navigator.serviceWorker.register('/mybudget/sw.js', { scope: '/mybudget/' }); await navigator.serviceWorker.ready;
     const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uToU8(publicKey) });
     const ref = firebase.firestore().doc('mybudget_push/josh'), snap = await ref.get(), j = sub.toJSON();
