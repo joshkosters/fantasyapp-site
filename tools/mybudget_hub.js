@@ -95,7 +95,7 @@ function hubHTML() {
   const open = S.tasks.filter(t => !t.done).sort((a, b) => a.createdAt - b.createdAt);
   const doneToday = S.tasks.filter(t => t.done && t.doneAt && new Date(t.doneAt).toISOString().slice(0, 10) === new Date().toISOString().slice(0, 10));
   const left = n ? n.avail - n.spent : 0;
-  let h = `<form class="cap" id="capForm" autocomplete="off"><input id="capIn" placeholder="12.40 Aldi · call EPB · try Niedlov's" value="${esc(S.capText)}" aria-label="Quick capture"><button class="btn" aria-label="Capture">${ic('plus')}</button></form>`;
+  let h = `<form class="cap" id="capForm" autocomplete="off"><input id="capIn" placeholder="12.40 Aldi · call EPB · try Niedlov's" value="${esc(S.capText)}" aria-label="Quick capture"><button class="btn" aria-label="Capture">${ic('plus')}</button></form>` + moveCountdownHTML();
   h += `<div class="stats">
     <button class="stat" data-tab="budget"><div class="k">Left this month</div><div class="v num ${left < 0 ? 'neg' : ''}">${md ? fmt0(left) : '--'}</div></button>
     <button class="stat" data-tab="bills"><div class="k">Bills next 7 days</div><div class="v num">${soon.length + late.length ? fmt0([...soon, ...late].reduce((a, b) => a + Math.max(0, b.pl - b.sp), 0)) : '$0'}</div></button></div>`;
@@ -107,7 +107,7 @@ function hubHTML() {
   h += `</div>`;
   const want = S.places.filter(p => p.status === 'want');
   if (want.length) h += `<div class="ghead">Places to try <span>${want.length}</span></div><div class="card">${want.slice(0, 5).map(p => `<div class="trow"><span class="pdot"></span><span>${esc(p.name)}</span><button class="tx" data-action="place-del" data-id="${esc(p.id)}" aria-label="Remove place">${ic('x')}</button></div>`).join('')}</div>`;
-  h += `<div class="ghead">Modules</div><div class="mods">${[['budget', 'Budget', 'grid'], ['expenses', 'Spending', 'receipt'], ['bills', 'Bills', 'cal'], ['inbox', 'Bank inbox', 'bank'], ['report', 'Report', 'pie'], ['plan', 'Plan', 'sliders']]
+  h += `<div class="ghead">Modules</div><div class="mods">${[['move', 'Move', 'truck'], ['budget', 'Budget', 'grid'], ['bills', 'Bills', 'cal'], ['expenses', 'Spending', 'receipt'], ['inbox', 'Bank inbox', 'bank'], ['report', 'Report', 'pie'], ['plan', 'Plan', 'sliders']]
     .map(([k, l, i]) => `<button class="mod" data-tab="${k}">${ic(i)}<span>${l}</span></button>`).join('')}</div>`;
   return h;
 }
@@ -134,7 +134,7 @@ function hubLaunch() {
   const act = q.get('do');
   history.replaceState(null, '', location.pathname);
   if (shared) { S.tab = 'home'; S.capText = shared; }
-  else if (act === 'bills') S.tab = 'bills';
+  else if (act === 'bills' || act === 'move') S.tab = act;
   else if (act === 'expense') setTimeout(() => S.monthsLoaded && monthDoc() && openExpense(null, ''), 1200);
   else if (act === 'task') setTimeout(() => { const i = $('#capIn'); if (i) i.focus(); }, 600);
 }

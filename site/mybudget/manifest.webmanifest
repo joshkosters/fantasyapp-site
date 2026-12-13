@@ -41,6 +41,16 @@
       ]
     },
     {
+      "name": "Move",
+      "url": "/mybudget/?do=move",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
       "name": "Bills",
       "url": "/mybudget/?do=bills",
       "icons": [

@@ -109,3 +109,18 @@ button.stat{text-align:left;border:0;cursor:pointer;font:inherit;color:inherit}
 .tx .i{width:16px;height:16px}
 .pdot{width:10px;height:10px;flex:none;border-radius:50%;background:var(--green)}
 .tempty{color:var(--muted);font-size:14px;padding:6px 0}
+
+/* ===== Move ===== */
+.cdown{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:end;width:100%;margin:0 0 12px;padding:16px 18px;border:0;border-radius:14px;text-align:left;cursor:pointer;color:#f1f1ee;background:#151515;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.3px);background-size:7px 7px;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.cdown .cdl{grid-column:1/3;font:500 10px var(--mono);letter-spacing:.16em;color:var(--green)}
+.cdown b{font:700 44px/1 var(--mono);color:#ff7a45;letter-spacing:-.03em}
+.cdown .cds{padding-right:34px;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#b5b5ae;padding-bottom:6px}
+.cdown .i{position:absolute;right:18px;top:16px;width:26px;height:26px;color:#6b6b66}
+.trow.tdone>span{color:var(--muted);text-decoration:line-through}
+.tck.on{background:var(--ink);border-color:var(--ink);color:#fff;display:grid;place-items:center}
+.tck .i{width:14px;height:14px}
+.addrow{display:flex;gap:8px;padding-top:10px}
+.addrow input{flex:1;min-width:0;height:42px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#e0e0dc;font:inherit}
+.addrow .btn{width:42px;height:42px;padding:0;display:grid;place-items:center}
+.bday.bdone{background:#cfcfca;color:var(--muted)}
+.seg button{flex:1}
