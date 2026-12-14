@@ -62,27 +62,28 @@ input:focus{outline:2px solid var(--y);outline-offset:-1px}
 .claim .v button{flex:1;padding:11px;border-radius:10px;font-weight:800}
 .yes{background:var(--grn);color:#062}.no{background:var(--red);color:#fff}
 .claim .st{font-size:12px;color:var(--mute);margin-top:8px}
-.hand{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:10px;margin:8px 0 16px}
-.card{--ink:#1d211e;position:relative;aspect-ratio:5/7;width:100%;border-radius:12px;padding:0;color:var(--ink);overflow:hidden;
+.wrap.wide{max-width:760px;padding-left:10px;padding-right:10px}
+.hand{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 18px}
+.card{--ink:#1d211e;position:relative;aspect-ratio:5/7;width:100%;border-radius:12px;padding:0;color:var(--ink);overflow:hidden;container-type:inline-size;
   background:radial-gradient(120% 80% at 30% 0%,#fffdf6,#f4efe1);border:3px solid #fffaf0;box-shadow:0 2px 0 rgba(0,0,0,.25),0 8px 18px rgba(0,0,0,.35);transition:transform .15s,box-shadow .15s}
 .card::before{content:"";position:absolute;inset:5px;border:1.5px solid var(--c);border-radius:8px;opacity:.55;pointer-events:none}
-.card .ix{position:absolute;left:9px;top:8px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--c)}
-.card .ix b{font-family:Graduate,serif;font-weight:400;font-size:21px;line-height:1}
-.card.t5 .ix b{font-size:16px;letter-spacing:-1px}
-.card .ix svg{width:12px;height:12px}
-.card .ix.br{left:auto;top:auto;right:9px;bottom:8px;transform:rotate(180deg)}
-.card .tn{position:absolute;top:11px;left:26px;right:26px;white-space:nowrap;overflow:hidden;text-align:center;font-size:8px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
-.card .mid{position:absolute;inset:24px 18px 30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
-.card .ic{flex-shrink:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 35%,transparent)}
-.card .ic svg{width:26px;height:26px}
-.card .ev{font-weight:800;font-size:12.5px;line-height:1.18}
+.card .ix{position:absolute;left:7cqw;top:6cqw;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--c)}
+.card .ix b{font-family:Graduate,serif;font-weight:400;font-size:19cqw;line-height:1}
+.card.t5 .ix b{font-size:14cqw;letter-spacing:-1px}
+.card .ix svg{width:11cqw;height:11cqw}
+.card .ix.br{left:auto;top:auto;right:7cqw;bottom:6cqw;transform:rotate(180deg)}
+.card .tn{position:absolute;top:9cqw;left:24cqw;right:24cqw;white-space:nowrap;overflow:hidden;text-align:center;font-size:7.5cqw;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.card .mid{position:absolute;inset:20cqw 13cqw 26cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6cqw;text-align:center}
+.card .ic{flex-shrink:0;width:42cqw;height:42cqw;border-radius:50%;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 35%,transparent)}
+.card .ic svg{width:25cqw;height:25cqw}
+.card .ev{font-weight:800;font-size:11.5cqw;line-height:1.15}
 .card .pt{position:absolute;bottom:11px;left:0;right:0;text-align:center;font-size:8.5px;font-weight:800;letter-spacing:.12em;color:#6b6f68}
 .card.t5{border-color:transparent;background:linear-gradient(#fffaf0,#f6eed6) padding-box,linear-gradient(135deg,#fff3b8,#c99a00 30%,#fff1a8 50%,#a87a00 75%,#ffe27a) border-box}
 .card.t5 .ic{background:radial-gradient(circle,#fff6c9,#f3d56a)}
 .card.sel{transform:translateY(-8px) rotate(-1.5deg);box-shadow:0 0 0 3px var(--y),0 16px 28px rgba(0,0,0,.5)}
 .card.pend{filter:grayscale(.7);opacity:.6}
 .card.pend::after{content:"VOTING…";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);background:var(--y);color:#1a1400;font-size:10px;font-weight:900;letter-spacing:.1em;padding:4px 8px;border-radius:4px}
-.over .card{width:170px;margin:0 auto 22px;transform:scale(1.15) rotate(-3deg);pointer-events:none}
+.over .card{width:200px;margin:0 auto 22px;transform:scale(1.15) rotate(-3deg);pointer-events:none}
 .acts{display:flex;gap:10px;position:sticky;bottom:10px;margin-bottom:14px}
 .acts .btn{margin:0}
 .log{list-style:none;font-size:13px;color:var(--mute)}.log li{padding:7px 0;border-bottom:1px solid var(--line)}
@@ -190,7 +191,7 @@ if (!LOCAL) {
 }
 
 // ---------- state & ui ----------
-const S = { code: null, me: null, room: null, sel: null, seenLog: null, unsub: null, hand: 5 };
+const S = { code: null, me: null, room: null, sel: null, seenLog: null, unsub: null, hand: 6 };
 const $ = s => document.querySelector(s), app = $('#app');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const nameOf = pid => esc(S.room?.players[pid]?.name || '?');
@@ -199,6 +200,7 @@ const uid = () => Math.random().toString(36).slice(2, 10);
 const newCode = () => Array.from({ length: 4 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random() * 24)]).join('');
 
 function home(prefill = '') {
+  app.className = 'wrap';
   app.innerHTML = `
   <div class="logo">AUDIBLE</div>
   <p class="sub">The football drinking card game</p>
@@ -208,7 +210,6 @@ function home(prefill = '') {
     <button class="btn" id="jb">Join</button><div class="err" id="je"></div></div>
   <div class="box"><h2>Host a game</h2>
     <label>Your name</label><input id="hn" maxlength="16" value="${esc(localStorage.getItem('audible:name') || '')}">
-    <label>Cards in hand</label><div class="seg" id="hs"><button data-n="5" class="${S.hand === 5 ? 'on' : ''}">5</button><button data-n="7" class="${S.hand === 7 ? 'on' : ''}">7</button></div>
     <button class="btn ghost" id="hb">Create room</button><div class="err" id="he"></div></div>
   <a class="btn ghost" href="?demo" style="text-align:center;text-decoration:none;margin:0 0 14px">Try a demo vs. bots</a>
   <div class="box how"><h2>How to play</h2>
@@ -216,7 +217,6 @@ function home(prefill = '') {
     <div class="tiers">${[1, 2, 3, 4, 5].map(t => `<div style="border-color:var(--t${t});color:var(--t${t})"><b>${t === 5 ? 'ALL' : TIERS[t].drinks}</b>${TIERS[t].name}</div>`).join('')}</div>
     <p style="margin-top:10px">Stuck with a card that won't happen? <b>Toss it</b> for 1 sip and no points.</p></div>
   <p class="note">Please drink responsibly. Water counts too.${LOCAL && !DEMO ? '<br>Test mode: games only sync between tabs in this browser.' : ''}</p>`;
-  $('#hs').onclick = e => { const n = +e.target.dataset.n; if (n) { S.hand = n; home(prefill); } };
   $('#hb').onclick = () => host($('#hn').value.trim());
   $('#jb').onclick = () => join($('#jc').value.trim().toUpperCase(), $('#jn').value.trim());
 }
@@ -273,6 +273,7 @@ function render() {
 }
 
 function lobby(r) {
+  app.className = 'wrap';
   const isHost = r.host === S.me, link = location.origin + location.pathname + '?r=' + r.code;
   app.innerHTML = `
   <div class="logo">AUDIBLE</div><p class="sub">Friends join at fantasyapp.io/audible with this code</p>
@@ -306,6 +307,7 @@ function game(r) {
   const mine = Object.entries(r.claims).filter(([, c]) => c.pid === S.me).map(([, c]) => c.card);
   if (!me.hand.includes(S.sel) || mine.includes(S.sel)) S.sel = null;
   const claims = Object.entries(r.claims).sort((a, b) => a[1].at - b[1].at);
+  app.className = 'wrap wide';
   app.innerHTML = `
   <div class="top"><div class="logo">AUDIBLE</div><div class="meta">Room <b style="color:var(--y)">${r.code}</b><br>${isHost ? '<button id="end" style="color:var(--red);font-weight:700">End game</button>' : ''}</div></div>
   <div class="score">${ranked.map(([id, p]) => `<div class="${id === S.me ? 'me' : ''}"><div class="n">${esc(p.name)}</div><div class="p">${p.pts}</div><div class="d">${p.drinks} drinks</div></div>`).join('')}</div>
@@ -337,6 +339,7 @@ function game(r) {
 }
 
 function final(r) {
+  app.className = 'wrap';
   const ranked = Object.entries(r.players).sort((a, b) => b[1].pts - a[1].pts);
   app.innerHTML = `<div class="logo">FINAL</div><p class="sub">Room ${r.code}</p>
   <div class="box"><ol class="plist podium">${ranked.map(([id, p], i) => `<li><span>${i + 1}. ${esc(p.name)}${id === S.me ? ' (you)' : ''}</span><span>${p.pts} pts</span></li>`).join('')}</ol></div>
@@ -369,10 +372,10 @@ function startDemo() {
   const me = 'me', code = 'DEMO';
   localStorage.removeItem('audible:room:' + code);
   store.tx(code, () => {
-    const d = { code, host: me, status: 'live', hand: 5, created: Date.now(), seq: 0, claims: {}, log: [], players: {} };
-    d.players[me] = { name: localStorage.getItem('audible:name') || 'You', pts: 0, drinks: 0, hand: dealHand(5), at: Date.now() };
-    d.players.bot1 = { name: 'Bot Mike', pts: 0, drinks: 0, hand: dealHand(5), at: Date.now() };
-    d.players.bot2 = { name: 'Bot Sara', pts: 0, drinks: 0, hand: dealHand(5), at: Date.now() };
+    const d = { code, host: me, status: 'live', hand: 6, created: Date.now(), seq: 0, claims: {}, log: [], players: {} };
+    d.players[me] = { name: localStorage.getItem('audible:name') || 'You', pts: 0, drinks: 0, hand: dealHand(6), at: Date.now() };
+    d.players.bot1 = { name: 'Bot Mike', pts: 0, drinks: 0, hand: dealHand(6), at: Date.now() };
+    d.players.bot2 = { name: 'Bot Sara', pts: 0, drinks: 0, hand: dealHand(6), at: Date.now() };
     addLog(d, { t: 'start' }); return d;
   }).then(() => enter(code, me));
 }
