@@ -14,6 +14,7 @@
 :root{
   --bg:#0E1A12; --turf:#14261A; --panel:#1B3123; --panel2:#24402E; --line:rgba(255,255,255,.09);
   --text:#F3F1E8; --mute:#A8B5AA; --dim:#6F8073; --y:#FFCC01; --red:#EF5350; --grn:#36C77E;
+  --k1:#4E5A63; --k2:#1C8A4E; --k3:#2466C2; --k4:#7A3FD1; --k5:#A87A00;
   --t1:#C9CFC9; --t2:#4FD18B; --t3:#4FA3FF; --t4:#B67CFF; --t5:#FFCC01;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -61,15 +62,27 @@ input:focus{outline:2px solid var(--y);outline-offset:-1px}
 .claim .v button{flex:1;padding:11px;border-radius:10px;font-weight:800}
 .yes{background:var(--grn);color:#062}.no{background:var(--red);color:#fff}
 .claim .st{font-size:12px;color:var(--mute);margin-top:8px}
-.hand{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:6px 0 14px}
-.card{position:relative;text-align:left;border-radius:14px;padding:12px;min-height:128px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:2px solid var(--c);display:flex;flex-direction:column;justify-content:space-between;transition:transform .12s}
-.card .tl{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
-.card .ev{font-weight:700;font-size:15px;line-height:1.25;margin:6px 0}
-.card .dr{font-family:Graduate,serif;font-size:28px;color:var(--c);line-height:1}
-.card .dr small{font-family:Inter;font-size:11px;font-weight:700;color:var(--mute);margin-left:4px}
-.card.sel{transform:translateY(-4px);box-shadow:0 0 0 3px var(--c),0 10px 24px rgba(0,0,0,.4)}
-.card.pend{opacity:.5}
-.card.pend::after{content:"WAITING ON VOTES";position:absolute;right:10px;top:10px;font-size:9px;font-weight:800;color:var(--y)}
+.hand{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:10px;margin:8px 0 16px}
+.card{--ink:#1d211e;position:relative;aspect-ratio:5/7;width:100%;border-radius:12px;padding:0;color:var(--ink);overflow:hidden;
+  background:radial-gradient(120% 80% at 30% 0%,#fffdf6,#f4efe1);border:3px solid #fffaf0;box-shadow:0 2px 0 rgba(0,0,0,.25),0 8px 18px rgba(0,0,0,.35);transition:transform .15s,box-shadow .15s}
+.card::before{content:"";position:absolute;inset:5px;border:1.5px solid var(--c);border-radius:8px;opacity:.55;pointer-events:none}
+.card .ix{position:absolute;left:9px;top:8px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--c)}
+.card .ix b{font-family:Graduate,serif;font-weight:400;font-size:21px;line-height:1}
+.card.t5 .ix b{font-size:16px;letter-spacing:-1px}
+.card .ix svg{width:12px;height:12px}
+.card .ix.br{left:auto;top:auto;right:9px;bottom:8px;transform:rotate(180deg)}
+.card .tn{position:absolute;top:11px;left:26px;right:26px;white-space:nowrap;overflow:hidden;text-align:center;font-size:8px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.card .mid{position:absolute;inset:24px 18px 30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.card .ic{flex-shrink:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 35%,transparent)}
+.card .ic svg{width:26px;height:26px}
+.card .ev{font-weight:800;font-size:12.5px;line-height:1.18}
+.card .pt{position:absolute;bottom:11px;left:0;right:0;text-align:center;font-size:8.5px;font-weight:800;letter-spacing:.12em;color:#6b6f68}
+.card.t5{border-color:transparent;background:linear-gradient(#fffaf0,#f6eed6) padding-box,linear-gradient(135deg,#fff3b8,#c99a00 30%,#fff1a8 50%,#a87a00 75%,#ffe27a) border-box}
+.card.t5 .ic{background:radial-gradient(circle,#fff6c9,#f3d56a)}
+.card.sel{transform:translateY(-8px) rotate(-1.5deg);box-shadow:0 0 0 3px var(--y),0 16px 28px rgba(0,0,0,.5)}
+.card.pend{filter:grayscale(.7);opacity:.6}
+.card.pend::after{content:"VOTING…";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);background:var(--y);color:#1a1400;font-size:10px;font-weight:900;letter-spacing:.1em;padding:4px 8px;border-radius:4px}
+.over .card{width:170px;margin:0 auto 22px;transform:scale(1.15) rotate(-3deg);pointer-events:none}
 .acts{display:flex;gap:10px;position:sticky;bottom:10px;margin-bottom:14px}
 .acts .btn{margin:0}
 .log{list-style:none;font-size:13px;color:var(--mute)}.log li{padding:7px 0;border-bottom:1px solid var(--line)}
@@ -98,15 +111,27 @@ const TIERS = [
   { name: 'Huge',      drinks: 5, label: 'sips',       w: 9 },
   { name: 'Legendary', drinks: 10, label: 'finish it', w: 3 },
 ];
+const ICONS = {
+  run: '<path d="M3 12h13M12 7l5 5-5 5M3 8h5M3 16h5"/>',
+  ball: '<ellipse cx="12" cy="12" rx="9.5" ry="5.5" transform="rotate(-35 12 12)"/><path d="M9.2 14.8l5.6-5.6M10.4 12.2l1.4 1.4M12 10.6l1.4 1.4"/>',
+  post: '<path d="M12 21v-8M5 13h14M5 13V3M19 13V3"/>',
+  flag: '<path d="M6 21V3M6 4h12l-3.5 4L18 12H6"/>',
+  clock: '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M9.5 2.5h5M12 2.5V6"/>',
+  swap: '<path d="M4 8.5h15l-4-4M20 15.5H5l4 4"/>',
+  shield: '<path d="M12 2.8l7.5 3v5.4c0 4.8-3.2 8.2-7.5 10-4.3-1.8-7.5-5.2-7.5-10V5.8z"/>',
+  star: '<path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/>',
+};
+const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>`;
+// [event, icon]; card ids are tier-index, so only add to the end of a tier
 const EVENTS = {
-  1: ['Rushing first down', 'Passing first down', 'Punt', 'Incomplete pass', 'Field goal made', 'Holding penalty', 'False start', 'Timeout called', 'Kickoff touchback', 'QB scramble', 'Tackle for loss', 'Defensive offsides'],
-  2: ['Sack', 'Passing touchdown', 'Rushing touchdown', 'Fumble (either team recovers)', 'Fourth-down attempt', 'Pass interference', 'Replay review', 'Three-and-out', '30+ yard play', 'Pass batted at the line'],
-  3: ['Interception', 'Fumble lost', 'Missed field goal', 'Turnover on downs', 'Two-point attempt', '50+ yard play', "Coach's challenge", 'Unsportsmanlike conduct', 'Roughing the passer', '50+ yard field goal'],
-  4: ['Defensive touchdown', 'Blocked kick or punt', 'Safety', 'Kick or punt return TD', 'Missed extra point', 'Fake punt or fake field goal', 'Onside kick attempt', 'Trick play (flea flicker, reverse, etc.)'],
-  5: ['Onside kick recovered by kicking team', 'Hail Mary touchdown', 'Game goes to overtime', 'Player ejected'],
+  1: [['Rushing first down', 'run'], ['Passing first down', 'ball'], ['Punt', 'post'], ['Incomplete pass', 'ball'], ['Field goal made', 'post'], ['Holding penalty', 'flag'], ['False start', 'flag'], ['Timeout called', 'clock'], ['Kickoff touchback', 'post'], ['QB scramble', 'run'], ['Tackle for loss', 'shield'], ['Defensive offsides', 'flag']],
+  2: [['Sack', 'shield'], ['Passing touchdown', 'ball'], ['Rushing touchdown', 'run'], ['Fumble', 'swap'], ['Fourth-down attempt', 'clock'], ['Pass interference', 'flag'], ['Replay review', 'clock'], ['Three-and-out', 'shield'], ['30+ yard play', 'star'], ['Pass batted at the line', 'shield']],
+  3: [['Interception', 'swap'], ['Fumble lost', 'swap'], ['Missed field goal', 'post'], ['Turnover on downs', 'shield'], ['Two-point attempt', 'ball'], ['50+ yard play', 'star'], ["Coach's challenge", 'flag'], ['Unsportsmanlike conduct', 'flag'], ['Roughing the passer', 'flag'], ['50+ yard field goal', 'post']],
+  4: [['Defensive touchdown', 'shield'], ['Blocked kick or punt', 'shield'], ['Safety', 'shield'], ['Kick or punt return TD', 'run'], ['Missed extra point', 'post'], ['Fake punt or field goal', 'star'], ['Onside kick attempt', 'post'], ['Trick play', 'star']],
+  5: [['Onside kick recovered', 'post'], ['Hail Mary touchdown', 'ball'], ['Game goes to overtime', 'clock'], ['Player ejected', 'flag']],
 };
 const CARDS = {};
-for (const t in EVENTS) EVENTS[t].forEach((name, i) => (CARDS[`${t}-${i}`] = { id: `${t}-${i}`, tier: +t, name }));
+for (const t in EVENTS) EVENTS[t].forEach(([name, ic], i) => (CARDS[`${t}-${i}`] = { id: `${t}-${i}`, tier: +t, name, ic }));
 
 function draw(hand) {
   let r = Math.random() * 100, t = 1;
@@ -260,12 +285,16 @@ function lobby(r) {
 
 function cardHTML(id, extra = '') {
   const c = CARDS[id], t = TIERS[c.tier];
-  return `<button class="card ${extra}" data-id="${id}" style="--c:var(--t${c.tier})"><span class="tl">${t.name}</span><span class="ev">${esc(c.name)}</span><span class="dr">${c.tier === 5 ? 'ALL' : t.drinks}<small>${t.label}</small></span></button>`;
+  const n = t.drinks, ix = `<b>${n}</b>${icon(c.ic)}`;
+  return `<button class="card t${c.tier} ${extra}" data-id="${id}" style="--c:var(--k${c.tier})" aria-label="${esc(c.name)}, ${t.name}, ${n} drinks">
+    <span class="ix">${ix}</span><span class="tn">${c.tier === 5 ? 'Legend' : t.name}</span>
+    <span class="mid"><span class="ic">${icon(c.ic)}</span><span class="ev">${esc(c.name)}</span></span>
+    <span class="ix br">${ix}</span></button>`;
 }
 function logLine(e) {
   const c = CARDS[e.card];
   if (e.t === 'play') return `<b>${nameOf(e.pid)}</b> played <b>${esc(c.name)}</b>: +${TIERS[c.tier].drinks}`;
-  if (e.t === 'nope') return `<b>${nameOf(e.pid)}</b>'s ${esc(c.name)} was rejected`;
+  if (e.t === 'nope') return `${e.pid === S.me ? '<b>Your</b>' : `<b>${nameOf(e.pid)}</b>'s`} ${esc(c.name)} was rejected`;
   if (e.t === 'toss') return `<b>${nameOf(e.pid)}</b> tossed ${esc(c.name)} (1 sip)`;
   if (e.t === 'start') return 'Kickoff! Cards dealt.';
   return '';
@@ -319,9 +348,9 @@ function popup(e) {
   if (e.t !== 'play' && e.t !== 'nope') return;
   const c = CARDS[e.card], o = document.createElement('div'); o.className = 'over';
   o.innerHTML = e.t === 'play'
-    ? `<div><div class="big">${c.tier === 5 ? 'FINISH IT' : 'DRINK ' + TIERS[c.tier].drinks}</div><p>${esc(c.name)} · +${TIERS[c.tier].drinks} points</p><button class="btn" style="width:auto;padding:14px 36px;display:inline-block">Done</button></div>`
+    ? `<div>${cardHTML(e.card)}<div class="big">${c.tier === 5 ? 'FINISH IT' : 'DRINK ' + TIERS[c.tier].drinks}</div><p>${esc(c.name)} · +${TIERS[c.tier].drinks} points</p><button class="btn" style="width:auto;padding:14px 36px;display:inline-block">Done</button></div>`
     : `<div><div class="big" style="color:var(--red);font-size:48px">REJECTED</div><p>Nobody saw ${esc(c.name)}. The card stays in your hand.</p><button class="btn ghost" style="width:auto;padding:14px 36px;display:inline-block">OK</button></div>`;
-  o.querySelector('button').onclick = () => o.remove();
+  o.querySelector('.btn').onclick = () => o.remove();
   document.body.append(o);
   navigator.vibrate?.(200);
 }
