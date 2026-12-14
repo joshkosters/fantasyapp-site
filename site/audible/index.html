@@ -401,7 +401,7 @@ if (DEMO) setInterval(() => {
 
 const q = new URLSearchParams(location.search).get('r')?.toUpperCase();
 const saved = q && idStore.getItem('audible:me:' + q);
-if (DEMO && !q) startDemo(); else if (saved) enter(q, saved); else home(q || '');
+if (DEMO) startDemo(); else if (saved) enter(q, saved); else home(q || '');
 </script>
 </body>
 </html>
