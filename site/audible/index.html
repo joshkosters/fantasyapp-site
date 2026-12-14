@@ -83,6 +83,24 @@ input:focus{outline:2px solid var(--y);outline-offset:-1px}
 .card.sel{transform:translateY(-8px) rotate(-1.5deg);box-shadow:0 0 0 3px var(--y),0 16px 28px rgba(0,0,0,.5)}
 .card.pend{filter:grayscale(.7);opacity:.6}
 .card.pend::after{content:"VOTING…";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);background:var(--y);color:#1a1400;font-size:10px;font-weight:900;letter-spacing:.1em;padding:4px 8px;border-radius:4px}
+/* card back, deck & pile */
+.cback{container-type:inline-size;aspect-ratio:5/7;border-radius:10px;border:3px solid #fffaf0;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 50%,rgba(255,204,1,.18),transparent 55%),repeating-linear-gradient(45deg,#1d4029 0 5px,#173520 5px 10px)}
+.cback::after{content:"A";font-family:Graduate,serif;font-size:42cqw;color:var(--y);text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.piles{display:flex;justify-content:space-between;align-items:flex-end;margin:4px 4px 18px}
+.stack{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--mute);font-weight:600}
+.stack .cback{width:64px;box-shadow:2px 2px 0 #0a140d,3px 3px 0 #fffaf0,5px 5px 0 #0a140d,6px 6px 0 #fffaf0}
+.stack .cback.empty{background:none;border:2px dashed var(--line);box-shadow:none}.stack .cback.empty::after{content:""}
+.pile b{color:var(--y)}
+@keyframes deal{from{transform:translate(var(--dx),var(--dy)) rotate(-14deg) scale(.55);opacity:0}25%{opacity:1}to{transform:none;opacity:1}}
+.card.deal{animation:deal .6s cubic-bezier(.2,.75,.25,1) backwards}
+.flyer{position:fixed;z-index:7;transform-style:preserve-3d;pointer-events:none;transform-origin:center}
+.flyer>*{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden}
+.flyer>.cback{transform:rotateY(180deg)}
+.viewer{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 20vw;width:100vw;scrollbar-width:none}
+.viewer{margin:0 -20px 16px}
+.over .viewer .card{flex:0 0 min(60vw,240px);width:auto;margin:0;transform:none;scroll-snap-align:center;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){.card.deal{animation:none}}
 .over .card{width:200px;margin:0 auto 22px;transform:scale(1.15) rotate(-3deg);pointer-events:none}
 .acts{display:flex;gap:10px;position:sticky;bottom:10px;margin-bottom:14px}
 .acts .btn{margin:0}
@@ -159,7 +177,7 @@ function resolve(room, cid, ok) {
   delete room.claims[cid];
   const p = room.players[c.pid], card = CARDS[c.card], d = TIERS[card.tier].drinks;
   if (ok && p.hand.includes(c.card)) {
-    p.pts += d; p.drinks += d;
+    p.pts += d; p.drinks += d; p.won = [...(p.won || []), c.card];
     p.hand[p.hand.indexOf(c.card)] = draw(p.hand);
     addLog(room, { t: 'play', pid: c.pid, card: c.card });
   } else addLog(room, { t: 'nope', pid: c.pid, card: c.card });
@@ -191,7 +209,7 @@ if (!LOCAL) {
 }
 
 // ---------- state & ui ----------
-const S = { code: null, me: null, room: null, sel: null, seenLog: null, unsub: null, hand: 6 };
+const S = { code: null, me: null, room: null, sel: null, seenLog: null, unsub: null, hand: 6, prevHand: null, prevWon: 0, dealAt: [] };
 const $ = s => document.querySelector(s), app = $('#app');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const nameOf = pid => esc(S.room?.players[pid]?.name || '?');
@@ -253,7 +271,7 @@ async function join(code, name) {
   enter(code, me);
 }
 function enter(code, me) {
-  S.code = code; S.me = me; S.seenLog = null;
+  S.code = code; S.me = me; S.seenLog = null; S.prevHand = null;
   idStore.setItem('audible:me:' + code, me);
   history.replaceState(null, '', '?r=' + code + (FLAG ? '&' + FLAG : ''));
   S.unsub?.(); S.unsub = store.watch(code, room => { S.room = room; render(); });
@@ -265,7 +283,7 @@ function render() {
   if (!r || !r.players[S.me]) { home(S.code || ''); return; }
   // drink popups for my approved plays
   const newest = r.log[0]?.n || 0;
-  if (S.seenLog !== null) r.log.filter(e => e.n > S.seenLog && e.pid === S.me).reverse().forEach(popup);
+  if (S.seenLog !== null) r.log.filter(e => e.n > S.seenLog && e.pid === S.me).reverse().forEach(e => (e.t === 'play' ? setTimeout(() => popup(e), 1250) : popup(e)));
   S.seenLog = newest;
   if (r.status === 'lobby') return lobby(r);
   if (r.status === 'final') return final(r);
@@ -307,6 +325,8 @@ function game(r) {
   const mine = Object.entries(r.claims).filter(([, c]) => c.pid === S.me).map(([, c]) => c.card);
   if (!me.hand.includes(S.sel) || mine.includes(S.sel)) S.sel = null;
   const claims = Object.entries(r.claims).sort((a, b) => a[1].at - b[1].at);
+  const prevRects = [...app.querySelectorAll('.hand .card')].map(e => e.getBoundingClientRect());
+  const won = me.won || [];
   app.className = 'wrap wide';
   app.innerHTML = `
   <div class="top"><div class="logo">AUDIBLE</div><div class="meta">Room <b style="color:var(--y)">${r.code}</b><br>${isHost ? '<button id="end" style="color:var(--red);font-weight:700">End game</button>' : ''}</div></div>
@@ -321,10 +341,14 @@ function game(r) {
   }).join('')}
   <h3>Your hand</h3>
   <div class="hand">${me.hand.map(id => cardHTML(id, (S.sel === id ? 'sel ' : '') + (mine.includes(id) ? 'pend' : ''))).join('')}</div>
+  <div class="piles"><div class="stack"><div class="cback" id="deck"></div>Deck</div>
+    <button class="stack pile" id="pile"><div class="cback ${won.length ? '' : 'empty'}"></div><span>Your pile · <b>${won.length}</b></span></button></div>
   ${S.sel ? `<div class="acts"><button class="btn" id="play">It happened! Play it</button><button class="btn ghost" id="toss" style="flex:0 0 32%">Toss (1 sip)</button></div>` : ''}
   <h3>Play by play</h3><ul class="log">${r.log.map(e => `<li>${logLine(e)}</li>`).join('')}</ul>`;
 
-  app.querySelectorAll('.card').forEach(b => (b.onclick = () => { if (mine.includes(b.dataset.id)) return; S.sel = S.sel === b.dataset.id ? null : b.dataset.id; render(); }));
+  animateHand(me.hand, won.length, prevRects);
+  $('#pile').onclick = () => won.length && viewPile(won);
+  app.querySelectorAll('.hand .card').forEach(b => (b.onclick = () => { if (mine.includes(b.dataset.id)) return; S.sel = S.sel === b.dataset.id ? null : b.dataset.id; render(); }));
   app.querySelectorAll('.claim').forEach(el => {
     const cid = el.dataset.cid;
     el.querySelectorAll('[data-v]').forEach(b => (b.onclick = () => tx(d => { if (!d.claims[cid]) return null; d.claims[cid].votes[S.me] = b.dataset.v === '1'; const ok = decide(d, cid); return ok === null ? d : resolve(d, cid, ok); })));
@@ -336,6 +360,48 @@ function game(r) {
     $('#toss').onclick = () => { S.sel = null; tx(d => { const p = d.players[S.me], i = p.hand.indexOf(card); if (i < 0) return null; p.drinks += 1; p.hand[i] = draw(p.hand); addLog(d, { t: 'toss', pid: S.me, card }); return d; }); };
   }
   if (isHost) $('#end').onclick = () => confirm('End the game and show final scores?') && tx(d => { d.status = 'final'; d.claims = {}; return d; });
+}
+
+// deal new cards from the deck; send replaced cards to your pile (scored) or off screen (tossed)
+function animateHand(hand, wonCount, prevRects) {
+  const now = performance.now(), prev = S.prevHand, toPile = prev && wonCount > S.prevWon;
+  const els = [...app.querySelectorAll('.hand .card')], deck = $('#deck').getBoundingClientRect(), pile = $('#pile .cback');
+  hand.forEach((id, i) => {
+    if (!prev) S.dealAt[i] = now + i * 130;
+    else if (prev[i] !== id) { S.dealAt[i] = now + 550; flyAway(prev[i], prevRects[i], toPile ? pile : null); }
+  });
+  els.forEach((el, i) => {
+    const t = S.dealAt[i];
+    if (!t || now > t + 600) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--dx', deck.left + deck.width / 2 - r.left - r.width / 2 + 'px');
+    el.style.setProperty('--dy', deck.top + deck.height / 2 - r.top - r.height / 2 + 'px');
+    el.style.animationDelay = t - now + 'ms'; // negative mid-animation, so re-renders don't restart it
+    el.classList.add('deal');
+  });
+  S.prevHand = [...hand]; S.prevWon = wonCount;
+}
+function flyAway(id, rect, target) {
+  if (!rect || !id || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const g = document.createElement('div');
+  g.className = 'flyer';
+  g.style.cssText = `left:${rect.left}px;top:${rect.top}px;width:${rect.width}px;height:${rect.height}px`;
+  g.innerHTML = cardHTML(id) + '<div class="cback"></div>';
+  document.body.append(g);
+  const t = target?.getBoundingClientRect();
+  const kf = t
+    ? [{ transform: 'none' }, { transform: 'translateY(-30px) rotateY(90deg) scale(.85)', offset: .4 }, { transform: `translate(${t.left + t.width / 2 - rect.left - rect.width / 2}px,${t.top + t.height / 2 - rect.top - rect.height / 2}px) rotateY(180deg) scale(${t.width / rect.width})` }]
+    : [{ transform: 'none', opacity: 1 }, { transform: 'translate(40px,140px) rotate(28deg) scale(.7)', opacity: 0 }];
+  g.animate(kf, { duration: 650, easing: 'cubic-bezier(.4,.1,.25,1)' }).onfinish = () => g.remove();
+}
+function viewPile(won) {
+  const o = document.createElement('div'); o.className = 'over';
+  o.innerHTML = `<div><p style="margin:0 0 8px">Your pile · <b id="vn">1</b> of ${won.length}</p><div class="viewer">${[...won].reverse().map(id => cardHTML(id)).join('')}</div><button class="btn ghost" style="width:auto;padding:12px 32px;display:inline-block">Close</button></div>`;
+  const v = o.querySelector('.viewer');
+  v.onscroll = () => { const w = v.firstElementChild.offsetWidth + 16; o.querySelector('#vn').textContent = Math.min(won.length, Math.round(v.scrollLeft / w) + 1); };
+  v.querySelectorAll('.card').forEach((c, i) => (c.onclick = () => v.children[i + 1]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })));
+  o.querySelector('.btn').onclick = () => o.remove();
+  document.body.append(o);
 }
 
 function final(r) {
