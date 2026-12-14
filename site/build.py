@@ -1,7 +1,7 @@
 import os
 FONTS=''
 def head(title,desc,p):
-    return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><title>{title}</title><meta name="description" content="{desc}">{FONTS}<link rel="stylesheet" href="{p}assets/style.css?v=1127n"></head><body><div class="wrap">'
+    return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><title>{title}</title><meta name="description" content="{desc}">{FONTS}<link rel="stylesheet" href="{p}assets/style.css?v=1214a"></head><body><div class="wrap">'
 def nav(p):
     return f'''<header class="nav"><a class="logo" href="{p or './'}">fantasyapp<span class="o">.io</span></a>
 <nav class="links"><a class="hide" href="{p}#games">All games</a><a class="hide" href="{p}#games" data-cat="sports">Sports</a><a class="hide" href="{p}#games" data-cat="trivia">Trivia</a><a class="hide" href="{p}#games" data-cat="party">Party</a><a class="hide" href="{p}#games" data-cat="learn">Learn</a></nav></header>'''
@@ -21,15 +21,9 @@ games=[
 ]
 def gcard(g):
     s,n,c,tag,d,cls,st,stat=g
-    tagc='color:var(--orange)' if 'ink' in st and 'cream' in st else ('color:#ffc61a' if s in ('drop-four','broadside','audible') else '')
-    cl=('g '+cls).strip()+(' topo-k' if s=='marquee-grid' else '')+(' g-df' if s=='drop-four' else '')+(' g-bs' if s=='broadside' else '')
-    inner=f'<div class="eb" style="{tagc}">{tag}</div><div><div class="d">{n.replace(" ","<br>",1) if cls!="wide" else n}</div>'+(f'<div style="font-weight:700;margin-top:8px;font-size:15px">{d}</div></div>' if cls=='big' else '</div>')
-    if cls=='wide': inner=f'<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><span class="eb" style="{tagc or "color:var(--orange)"}">{tag}</span><span class="d">{n}</span></div>'
-    if stat=='mystery':
-        return f'<div class="{cl} mys" data-cat="{c}" style="{st}"><div class="blur" aria-hidden="true">{inner}</div><span class="soon">NEXT UP</span><span class="q d" aria-hidden="true">?</span></div>'
-    if stat=='live':
-        return f'<a class="{cl}" data-cat="{c}" style="{st}" href="{"marquee" if s=="marquee-grid" else s}/">{inner}<span class="cir" style="position:absolute;right:20px;top:20px;background:var(--ink);color:var(--cream)">↗</span></a>'
-    return f'<div class="{cl}" data-cat="{c}" style="{st}">{inner}<span class="soon">COMING SOON</span></div>'
+    return (f'<a class="g gc" data-cat="{c}" style="{st}" href="{"marquee" if s=="marquee-grid" else s}/">'
+            f'<img src="assets/shots/{s}.jpg" width="800" height="500" loading="lazy" alt="{n} gameplay">'
+            f'<div class="gm"><div class="eb">{tag}</div><div class="d">{n}</div></div><span class="cir" aria-hidden="true">↗</span></a>')
 # ---------- index
 p=''
 h=head('fantasyapp.io · Games to play with friends','Games to play with friends. Free, in your browser.',p)
@@ -50,7 +44,7 @@ function f(k){b.forEach(function(x){x.classList.toggle('on',x.dataset.f===k)});c
 b.forEach(function(x){x.addEventListener('click',function(){f(x.dataset.f)})});
 document.querySelectorAll('[data-cat].nav a, .links a[data-cat]').forEach(function(a){a.addEventListener('click',function(){f(a.dataset.cat)})});
 var h=location.hash;})();
-</script><style>.g-bs{overflow:hidden}.g-bs::after{content:"";position:absolute;right:70px;top:0;bottom:0;width:240px;pointer-events:none;opacity:.9;background:radial-gradient(circle,#ff4d3d 0 7px,transparent 8px) 6px 10px/60px 44px,radial-gradient(circle,#d6ecff 0 4px,transparent 5px) 36px 32px/60px 44px,repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,transparent 1px 22px),repeating-linear-gradient(0deg,rgba(255,255,255,.08) 0 1px,transparent 1px 22px)}.g-df{overflow:hidden}.g-df::after{content:"";position:absolute;right:-14px;bottom:-14px;width:150px;height:96px;opacity:.95;pointer-events:none;background:radial-gradient(circle,#f0352b 0 13px,transparent 14px) 0 0/38px 38px,radial-gradient(circle,#ffc61a 0 13px,transparent 14px) 19px 19px/38px 38px}</style>'''+end()
+</script>'''+end()
 open('index.html','w').write(h)
 # ---------- cfb game page
 p='../'
