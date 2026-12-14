@@ -271,7 +271,7 @@ async function join(code, name) {
   enter(code, me);
 }
 function enter(code, me) {
-  S.code = code; S.me = me; S.seenLog = null; S.prevHand = null;
+  S.code = code; S.me = me; S.seenLog = null; S.prevHand = null; S.hold = null;
   idStore.setItem('audible:me:' + code, me);
   history.replaceState(null, '', '?r=' + code + (FLAG ? '&' + FLAG : ''));
   S.unsub?.(); S.unsub = store.watch(code, room => { S.room = room; render(); });
@@ -283,7 +283,11 @@ function render() {
   if (!r || !r.players[S.me]) { home(S.code || ''); return; }
   // drink popups for my approved plays
   const newest = r.log[0]?.n || 0;
-  if (S.seenLog !== null) r.log.filter(e => e.n > S.seenLog && e.pid === S.me).reverse().forEach(e => (e.t === 'play' ? setTimeout(() => popup(e), 1250) : popup(e)));
+  if (S.seenLog !== null) r.log.filter(e => e.n > S.seenLog && e.pid === S.me).reverse().forEach(e => {
+    // keep showing the old hand until the drink screen is closed, then discard + deal
+    if (e.t === 'play' && S.prevHand && !S.hold) S.hold = { hand: [...S.prevHand], won: S.prevWon };
+    popup(e);
+  });
   S.seenLog = newest;
   if (r.status === 'lobby') return lobby(r);
   if (r.status === 'final') return final(r);
@@ -323,10 +327,10 @@ function game(r) {
   const me = r.players[S.me], isHost = r.host === S.me;
   const ranked = Object.entries(r.players).sort((a, b) => b[1].pts - a[1].pts);
   const mine = Object.entries(r.claims).filter(([, c]) => c.pid === S.me).map(([, c]) => c.card);
-  if (!me.hand.includes(S.sel) || mine.includes(S.sel)) S.sel = null;
+  if (!(S.hold?.hand || me.hand).includes(S.sel) || mine.includes(S.sel)) S.sel = null;
   const claims = Object.entries(r.claims).sort((a, b) => a[1].at - b[1].at);
   const prevRects = [...app.querySelectorAll('.hand .card')].map(e => e.getBoundingClientRect());
-  const won = me.won || [];
+  const hand = S.hold?.hand || me.hand, won = (me.won || []).slice(0, S.hold ? S.hold.won : undefined);
   app.className = 'wrap wide';
   app.innerHTML = `
   <div class="top"><div class="logo">AUDIBLE</div><div class="meta">Room <b style="color:var(--y)">${r.code}</b><br>${isHost ? '<button id="end" style="color:var(--red);font-weight:700">End game</button>' : ''}</div></div>
@@ -340,13 +344,13 @@ function game(r) {
       <div class="st">${yes} yes · ${no} no of ${others}. Passes on a majority, or after a minute with no ✗.${isHost ? ' <button data-force="1" style="color:var(--y);font-weight:700">Host: approve</button> · <button data-force="0" style="color:var(--red);font-weight:700">reject</button>' : ''}</div></div>`;
   }).join('')}
   <h3>Your hand</h3>
-  <div class="hand">${me.hand.map(id => cardHTML(id, (S.sel === id ? 'sel ' : '') + (mine.includes(id) ? 'pend' : ''))).join('')}</div>
+  <div class="hand">${hand.map(id => cardHTML(id, (S.sel === id ? 'sel ' : '') + (mine.includes(id) ? 'pend' : ''))).join('')}</div>
   <div class="piles"><div class="stack"><div class="cback" id="deck"></div>Deck</div>
     <button class="stack pile" id="pile"><div class="cback ${won.length ? '' : 'empty'}"></div><span>Your pile · <b>${won.length}</b></span></button></div>
   ${S.sel ? `<div class="acts"><button class="btn" id="play">It happened! Play it</button><button class="btn ghost" id="toss" style="flex:0 0 32%">Toss (1 sip)</button></div>` : ''}
   <h3>Play by play</h3><ul class="log">${r.log.map(e => `<li>${logLine(e)}</li>`).join('')}</ul>`;
 
-  animateHand(me.hand, won.length, prevRects);
+  animateHand(hand, won.length, prevRects);
   $('#pile').onclick = () => won.length && viewPile(won);
   app.querySelectorAll('.hand .card').forEach(b => (b.onclick = () => { if (mine.includes(b.dataset.id)) return; S.sel = S.sel === b.dataset.id ? null : b.dataset.id; render(); }));
   app.querySelectorAll('.claim').forEach(el => {
@@ -419,7 +423,7 @@ function popup(e) {
   o.innerHTML = e.t === 'play'
     ? `<div>${cardHTML(e.card)}<div class="big">${c.tier === 5 ? 'FINISH IT' : 'DRINK ' + TIERS[c.tier].drinks}</div><p>${esc(c.name)} · +${TIERS[c.tier].drinks} points</p><button class="btn" style="width:auto;padding:14px 36px;display:inline-block">Done</button></div>`
     : `<div><div class="big" style="color:var(--red);font-size:48px">REJECTED</div><p>Nobody saw ${esc(c.name)}. The card stays in your hand.</p><button class="btn ghost" style="width:auto;padding:14px 36px;display:inline-block">OK</button></div>`;
-  o.querySelector('.btn').onclick = () => o.remove();
+  o.querySelector('.btn').onclick = () => { o.remove(); if (S.hold && !document.querySelector('.over')) { S.hold = null; render(); } };
   document.body.append(o);
   navigator.vibrate?.(200);
 }
