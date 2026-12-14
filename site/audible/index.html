@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E1A12">
+<title>Audible · Football drinking card game</title>
+<meta name="description" content="Hold a hand of game-event cards. When it happens on the field, play it, drink, and score.">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Graduate&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0E1A12; --turf:#14261A; --panel:#1B3123; --panel2:#24402E; --line:rgba(255,255,255,.09);
+  --text:#F3F1E8; --mute:#A8B5AA; --dim:#6F8073; --y:#FFCC01; --red:#EF5350; --grn:#36C77E;
+  --t1:#C9CFC9; --t2:#4FD18B; --t3:#4FA3FF; --t4:#B67CFF; --t5:#FFCC01;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:15px;-webkit-font-smoothing:antialiased}
+body{background:repeating-linear-gradient(0deg,transparent 0 59px,rgba(255,255,255,.035) 59px 61px),var(--bg);min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.wrap{max-width:560px;margin:0 auto;padding:18px 16px calc(40px + env(safe-area-inset-bottom))}
+.logo{font-family:Graduate,serif;font-size:44px;letter-spacing:2px;color:var(--y);text-align:center;line-height:1}
+.sub{text-align:center;color:var(--mute);margin:8px 0 22px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.box h2{font-family:Graduate,serif;font-size:18px;letter-spacing:1px;margin-bottom:12px;font-weight:400}
+label{display:block;font-size:12px;color:var(--mute);margin:10px 0 6px;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:16px}
+input:focus{outline:2px solid var(--y);outline-offset:-1px}
+.seg{display:flex;gap:8px}.seg button{flex:1;padding:10px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-weight:700}
+.seg button.on{border-color:var(--y);color:var(--y)}
+.btn{display:block;width:100%;padding:14px;border-radius:12px;background:var(--y);color:#1a1400;font-weight:800;font-size:16px;margin-top:14px}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.red{background:var(--red);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;align-items:center}
+.err{color:var(--red);font-size:13px;margin-top:8px;min-height:1em}
+.code{font-family:Graduate,serif;font-size:52px;letter-spacing:10px;color:var(--y);text-align:center}
+.plist{list-style:none}.plist li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.plist li:last-child{border:0}
+.tag{font-size:11px;font-weight:700;color:var(--y);text-transform:uppercase;letter-spacing:.08em}
+.how{color:var(--mute);font-size:14px;line-height:1.55}.how b{color:var(--text)}
+.tiers{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
+.tiers div{border-radius:8px;padding:8px 2px;text-align:center;font-size:11px;font-weight:700;background:var(--bg);border:2px solid}
+.tiers b{display:block;font-size:18px}
+/* game */
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.top .logo{font-size:24px}
+.top .meta{font-size:12px;color:var(--mute);text-align:right}
+.score{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
+.score>div{flex:0 0 auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-width:84px}
+.score>div.me{border-color:var(--y)}
+.score .n{font-size:12px;color:var(--mute);white-space:nowrap}.score .p{font-family:Graduate,serif;font-size:22px}
+.score .d{font-size:11px;color:var(--dim)}
+.claim{background:var(--panel2);border:1px solid var(--y);border-radius:14px;padding:12px;margin-bottom:10px}
+.claim .t{font-size:14px}.claim .t b{color:var(--y)}
+.claim .v{display:flex;gap:8px;margin-top:10px}
+.claim .v button{flex:1;padding:11px;border-radius:10px;font-weight:800}
+.yes{background:var(--grn);color:#062}.no{background:var(--red);color:#fff}
+.claim .st{font-size:12px;color:var(--mute);margin-top:8px}
+.hand{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:6px 0 14px}
+.card{position:relative;text-align:left;border-radius:14px;padding:12px;min-height:128px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:2px solid var(--c);display:flex;flex-direction:column;justify-content:space-between;transition:transform .12s}
+.card .tl{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.card .ev{font-weight:700;font-size:15px;line-height:1.25;margin:6px 0}
+.card .dr{font-family:Graduate,serif;font-size:28px;color:var(--c);line-height:1}
+.card .dr small{font-family:Inter;font-size:11px;font-weight:700;color:var(--mute);margin-left:4px}
+.card.sel{transform:translateY(-4px);box-shadow:0 0 0 3px var(--c),0 10px 24px rgba(0,0,0,.4)}
+.card.pend{opacity:.5}
+.card.pend::after{content:"WAITING ON VOTES";position:absolute;right:10px;top:10px;font-size:9px;font-weight:800;color:var(--y)}
+.acts{display:flex;gap:10px;position:sticky;bottom:10px;margin-bottom:14px}
+.acts .btn{margin:0}
+.log{list-style:none;font-size:13px;color:var(--mute)}.log li{padding:7px 0;border-bottom:1px solid var(--line)}
+.log b{color:var(--text)}
+h3{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.1em;margin:14px 0 6px;font-weight:700}
+.over{position:fixed;inset:0;background:rgba(5,12,7,.92);display:grid;place-items:center;z-index:9;text-align:center;padding:20px}
+.over .big{font-family:Graduate,serif;font-size:72px;color:var(--y);line-height:1}
+.over p{font-size:18px;margin:12px 0 24px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--y);color:#1a1400;padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;z-index:8;max-width:90vw}
+.podium li{font-size:17px}.podium li:first-child{color:var(--y);font-weight:800}
+.note{font-size:12px;color:var(--dim);text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script>
+// ---------- cards ----------
+const TIERS = [
+  null,
+  { name: 'Common',    drinks: 1, label: 'sip',        w: 40 },
+  { name: 'Solid',     drinks: 2, label: 'sips',       w: 30 },
+  { name: 'Big Play',  drinks: 3, label: 'sips',       w: 18 },
+  { name: 'Huge',      drinks: 5, label: 'sips',       w: 9 },
+  { name: 'Legendary', drinks: 10, label: 'finish it', w: 3 },
+];
+const EVENTS = {
+  1: ['Rushing first down', 'Passing first down', 'Punt', 'Incomplete pass', 'Field goal made', 'Holding penalty', 'False start', 'Timeout called', 'Kickoff touchback', 'QB scramble', 'Tackle for loss', 'Defensive offsides'],
+  2: ['Sack', 'Passing touchdown', 'Rushing touchdown', 'Fumble (either team recovers)', 'Fourth-down attempt', 'Pass interference', 'Replay review', 'Three-and-out', '30+ yard play', 'Pass batted at the line'],
+  3: ['Interception', 'Fumble lost', 'Missed field goal', 'Turnover on downs', 'Two-point attempt', '50+ yard play', "Coach's challenge", 'Unsportsmanlike conduct', 'Roughing the passer', '50+ yard field goal'],
+  4: ['Defensive touchdown', 'Blocked kick or punt', 'Safety', 'Kick or punt return TD', 'Missed extra point', 'Fake punt or fake field goal', 'Onside kick attempt', 'Trick play (flea flicker, reverse, etc.)'],
+  5: ['Onside kick recovered by kicking team', 'Hail Mary touchdown', 'Game goes to overtime', 'Player ejected'],
+};
+const CARDS = {};
+for (const t in EVENTS) EVENTS[t].forEach((name, i) => (CARDS[`${t}-${i}`] = { id: `${t}-${i}`, tier: +t, name }));
+
+function draw(hand) {
+  let r = Math.random() * 100, t = 1;
+  for (let i = 1; i <= 5; i++) { if ((r -= TIERS[i].w) < 0) { t = i; break; } }
+  const pool = Object.values(CARDS).filter(c => c.tier === t && !hand.includes(c.id));
+  return pool[Math.floor(Math.random() * pool.length)].id;
+}
+function dealHand(n) { const h = []; while (h.length < n) h.push(draw(h)); return h; }
+
+// ---------- rules ----------
+const AUTO_MS = 60000; // a claim nobody rejects passes after a minute (people are watching the game, not their phones)
+function decide(room, cid, now = Date.now()) {
+  const c = room.claims[cid]; if (!c) return null;
+  const others = Object.keys(room.players).filter(p => p !== c.pid);
+  const n = others.length, need = Math.ceil(n / 2);
+  const yes = others.filter(p => c.votes[p] === true).length, no = others.filter(p => c.votes[p] === false).length;
+  if (n === 0 || yes >= need) return true;
+  if (no > n - need) return false;
+  if (no === 0 && now - c.at > AUTO_MS) return true;
+  return null;
+}
+function resolve(room, cid, ok) {
+  const c = room.claims[cid]; if (!c) return room;
+  delete room.claims[cid];
+  const p = room.players[c.pid], card = CARDS[c.card], d = TIERS[card.tier].drinks;
+  if (ok && p.hand.includes(c.card)) {
+    p.pts += d; p.drinks += d;
+    p.hand[p.hand.indexOf(c.card)] = draw(p.hand);
+    addLog(room, { t: 'play', pid: c.pid, card: c.card });
+  } else addLog(room, { t: 'nope', pid: c.pid, card: c.card });
+  return room;
+}
+function addLog(room, e) { room.seq = (room.seq || 0) + 1; room.log.unshift({ ...e, n: room.seq, at: Date.now() }); room.log = room.log.slice(0, 40); }
+
+// ---------- storage: Firestore, or this browser only for testing (?local) ----------
+const LOCAL = !window.firebase || new URLSearchParams(location.search).has('local');
+const idStore = LOCAL ? sessionStorage : localStorage; // local test mode: one player per tab
+let store;
+if (!LOCAL) {
+  firebase.initializeApp({ apiKey: 'AIzaSyDdnswvuiieByPB8mg5NURVt9P5CZDTra8', authDomain: 'fantasyapp-io.firebaseapp.com', projectId: 'fantasyapp-io', storageBucket: 'fantasyapp-io.firebasestorage.app', messagingSenderId: '1067031376837', appId: '1:1067031376837:web:a96cd4f38ed8aa1869d1ac' });
+  const db = firebase.firestore(), ref = code => db.collection('audible').doc(code);
+  store = {
+    watch: (code, cb) => ref(code).onSnapshot(s => cb(s.exists ? s.data() : null), e => toast('Lost connection: ' + e.code)),
+    tx: (code, fn) => db.runTransaction(async t => { const s = await t.get(ref(code)); const n = fn(s.exists ? structuredClone(s.data()) : null); if (n) t.set(ref(code), n); return n; }),
+  };
+} else {
+  const key = c => 'audible:room:' + c, subs = {};
+  const read = c => JSON.parse(localStorage.getItem(key(c)) || 'null');
+  addEventListener('storage', e => { for (const c in subs) if (e.key === key(c)) subs[c](read(c)); });
+  store = {
+    watch: (code, cb) => { subs[code] = cb; cb(read(code)); return () => delete subs[code]; },
+    tx: async (code, fn) => { const n = fn(read(code)); if (n) { localStorage.setItem(key(code), JSON.stringify(n)); subs[code]?.(n); } return n; },
+  };
+}
+
+// ---------- state & ui ----------
+const S = { code: null, me: null, room: null, sel: null, seenLog: null, unsub: null, hand: 5 };
+const $ = s => document.querySelector(s), app = $('#app');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const nameOf = pid => esc(S.room?.players[pid]?.name || '?');
+function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), 3200); }
+const uid = () => Math.random().toString(36).slice(2, 10);
+const newCode = () => Array.from({ length: 4 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random() * 24)]).join('');
+
+function home(prefill = '') {
+  app.innerHTML = `
+  <div class="logo">AUDIBLE</div>
+  <p class="sub">The football drinking card game</p>
+  <div class="box"><h2>Join a game</h2>
+    <label>Room code</label><input id="jc" maxlength="4" autocapitalize="characters" value="${esc(prefill)}" placeholder="ABCD">
+    <label>Your name</label><input id="jn" maxlength="16" value="${esc(localStorage.getItem('audible:name') || '')}">
+    <button class="btn" id="jb">Join</button><div class="err" id="je"></div></div>
+  <div class="box"><h2>Host a game</h2>
+    <label>Your name</label><input id="hn" maxlength="16" value="${esc(localStorage.getItem('audible:name') || '')}">
+    <label>Cards in hand</label><div class="seg" id="hs"><button data-n="5" class="${S.hand === 5 ? 'on' : ''}">5</button><button data-n="7" class="${S.hand === 7 ? 'on' : ''}">7</button></div>
+    <button class="btn ghost" id="hb">Create room</button><div class="err" id="he"></div></div>
+  <div class="box how"><h2>How to play</h2>
+    Everyone holds a hand of cards, each one a thing that could happen in the game. When it happens, <b>play the card</b>. The group approves it, you <b>drink</b>, and you draw a new card. Rarer plays mean more drinks, and every drink is a point. Most points at the final whistle wins.
+    <div class="tiers">${[1, 2, 3, 4, 5].map(t => `<div style="border-color:var(--t${t});color:var(--t${t})"><b>${t === 5 ? 'ALL' : TIERS[t].drinks}</b>${TIERS[t].name}</div>`).join('')}</div>
+    <p style="margin-top:10px">Stuck with a card that won't happen? <b>Toss it</b> for 1 sip and no points.</p></div>
+  <p class="note">Please drink responsibly. Water counts too.${LOCAL ? '<br>Test mode: games only sync between tabs in this browser.' : ''}</p>`;
+  $('#hs').onclick = e => { const n = +e.target.dataset.n; if (n) { S.hand = n; home(prefill); } };
+  $('#hb').onclick = () => host($('#hn').value.trim());
+  $('#jb').onclick = () => join($('#jc').value.trim().toUpperCase(), $('#jn').value.trim());
+}
+
+async function host(name) {
+  if (!name) return ($('#he').textContent = 'Enter your name.');
+  localStorage.setItem('audible:name', name);
+  const me = uid();
+  for (let i = 0; i < 5; i++) {
+    const code = newCode();
+    try {
+      const r = await store.tx(code, d => d ? null : { code, host: me, status: 'lobby', hand: S.hand, created: Date.now(), seq: 0, claims: {}, log: [], players: { [me]: { name, pts: 0, drinks: 0, hand: [], at: Date.now() } } });
+      if (r) return enter(code, me);
+    } catch (e) { return ($('#he').textContent = 'Could not create a room. ' + (e.code || '')); }
+  }
+}
+async function join(code, name) {
+  if (!/^[A-Z]{4}$/.test(code)) return ($('#je').textContent = 'Room codes are 4 letters.');
+  if (!name) return ($('#je').textContent = 'Enter your name.');
+  localStorage.setItem('audible:name', name);
+  const prev = idStore.getItem('audible:me:' + code), me = prev || uid();
+  let why = '';
+  try {
+    await store.tx(code, d => {
+      if (!d) { why = 'No room with that code.'; return null; }
+      if (d.players[me]) { d.players[me].name = name; return d; }
+      if (d.status === 'final') { why = 'That game is over.'; return null; }
+      if (Object.keys(d.players).length >= 12) { why = 'Room is full (12 players).'; return null; }
+      d.players[me] = { name, pts: 0, drinks: 0, hand: d.status === 'live' ? dealHand(d.hand) : [], at: Date.now() };
+      return d;
+    });
+  } catch (e) { why = 'Could not join. ' + (e.code || ''); }
+  if (why) return ($('#je').textContent = why);
+  enter(code, me);
+}
+function enter(code, me) {
+  S.code = code; S.me = me; S.seenLog = null;
+  idStore.setItem('audible:me:' + code, me);
+  history.replaceState(null, '', '?r=' + code + (LOCAL && location.search.includes('local') ? '&local' : ''));
+  S.unsub?.(); S.unsub = store.watch(code, room => { S.room = room; render(); });
+}
+const tx = fn => store.tx(S.code, d => (d ? fn(d) : null)).catch(e => toast('Did not go through: ' + (e.code || e.message)));
+
+function render() {
+  const r = S.room;
+  if (!r || !r.players[S.me]) { home(S.code || ''); return; }
+  // drink popups for my approved plays
+  const newest = r.log[0]?.n || 0;
+  if (S.seenLog !== null) r.log.filter(e => e.n > S.seenLog && e.pid === S.me).reverse().forEach(popup);
+  S.seenLog = newest;
+  if (r.status === 'lobby') return lobby(r);
+  if (r.status === 'final') return final(r);
+  game(r);
+}
+
+function lobby(r) {
+  const isHost = r.host === S.me, link = location.origin + location.pathname + '?r=' + r.code;
+  app.innerHTML = `
+  <div class="logo">AUDIBLE</div><p class="sub">Friends join at fantasyapp.io/audible with this code</p>
+  <div class="box"><div class="code">${r.code}</div><button class="btn ghost" id="sh">Share invite link</button></div>
+  <div class="box"><h2>Players (${Object.keys(r.players).length})</h2><ul class="plist">${Object.entries(r.players).map(([id, p]) => `<li><span>${esc(p.name)}${id === S.me ? ' (you)' : ''}</span>${id === r.host ? '<span class="tag">Host</span>' : ''}</li>`).join('')}</ul></div>
+  ${isHost ? `<button class="btn" id="go">Deal ${r.hand} cards and start</button>` : '<p class="sub">Waiting for the host to start…</p>'}`;
+  $('#sh').onclick = () => navigator.share ? navigator.share({ title: 'Join my Audible game', text: `Room ${r.code}`, url: link }).catch(() => {}) : navigator.clipboard.writeText(link).then(() => toast('Link copied'));
+  if (isHost) $('#go').onclick = () => tx(d => { d.status = 'live'; for (const p of Object.values(d.players)) p.hand = dealHand(d.hand); addLog(d, { t: 'start' }); return d; });
+}
+
+function cardHTML(id, extra = '') {
+  const c = CARDS[id], t = TIERS[c.tier];
+  return `<button class="card ${extra}" data-id="${id}" style="--c:var(--t${c.tier})"><span class="tl">${t.name}</span><span class="ev">${esc(c.name)}</span><span class="dr">${c.tier === 5 ? 'ALL' : t.drinks}<small>${t.label}</small></span></button>`;
+}
+function logLine(e) {
+  const c = CARDS[e.card];
+  if (e.t === 'play') return `<b>${nameOf(e.pid)}</b> played <b>${esc(c.name)}</b>: +${TIERS[c.tier].drinks}`;
+  if (e.t === 'nope') return `<b>${nameOf(e.pid)}</b>'s ${esc(c.name)} was rejected`;
+  if (e.t === 'toss') return `<b>${nameOf(e.pid)}</b> tossed ${esc(c.name)} (1 sip)`;
+  if (e.t === 'start') return 'Kickoff! Cards dealt.';
+  return '';
+}
+
+function game(r) {
+  const me = r.players[S.me], isHost = r.host === S.me;
+  const ranked = Object.entries(r.players).sort((a, b) => b[1].pts - a[1].pts);
+  const mine = Object.entries(r.claims).filter(([, c]) => c.pid === S.me).map(([, c]) => c.card);
+  if (!me.hand.includes(S.sel) || mine.includes(S.sel)) S.sel = null;
+  const claims = Object.entries(r.claims).sort((a, b) => a[1].at - b[1].at);
+  app.innerHTML = `
+  <div class="top"><div class="logo">AUDIBLE</div><div class="meta">Room <b style="color:var(--y)">${r.code}</b><br>${isHost ? '<button id="end" style="color:var(--red);font-weight:700">End game</button>' : ''}</div></div>
+  <div class="score">${ranked.map(([id, p]) => `<div class="${id === S.me ? 'me' : ''}"><div class="n">${esc(p.name)}</div><div class="p">${p.pts}</div><div class="d">${p.drinks} drinks</div></div>`).join('')}</div>
+  ${claims.map(([cid, c]) => {
+    const card = CARDS[c.card], mineC = c.pid === S.me, v = c.votes[S.me];
+    const others = Object.keys(r.players).filter(p => p !== c.pid).length;
+    const yes = Object.values(c.votes).filter(x => x === true).length, no = Object.values(c.votes).filter(x => x === false).length;
+    return `<div class="claim" data-cid="${cid}"><div class="t"><b>${mineC ? 'You' : nameOf(c.pid)}</b> played <b>${esc(card.name)}</b> (${TIERS[card.tier].drinks} ${card.tier === 1 ? 'sip' : 'sips'}). Did it happen?</div>
+      ${mineC ? '' : `<div class="v"><button class="yes" data-v="1" ${v === true ? 'disabled' : ''}>✓ Yes${v === true ? ' (you)' : ''}</button><button class="no" data-v="0" ${v === false ? 'disabled' : ''}>✗ No${v === false ? ' (you)' : ''}</button></div>`}
+      <div class="st">${yes} yes · ${no} no of ${others}. Passes on a majority, or after a minute with no ✗.${isHost ? ' <button data-force="1" style="color:var(--y);font-weight:700">Host: approve</button> · <button data-force="0" style="color:var(--red);font-weight:700">reject</button>' : ''}</div></div>`;
+  }).join('')}
+  <h3>Your hand</h3>
+  <div class="hand">${me.hand.map(id => cardHTML(id, (S.sel === id ? 'sel ' : '') + (mine.includes(id) ? 'pend' : ''))).join('')}</div>
+  ${S.sel ? `<div class="acts"><button class="btn" id="play">It happened! Play it</button><button class="btn ghost" id="toss" style="flex:0 0 32%">Toss (1 sip)</button></div>` : ''}
+  <h3>Play by play</h3><ul class="log">${r.log.map(e => `<li>${logLine(e)}</li>`).join('')}</ul>`;
+
+  app.querySelectorAll('.card').forEach(b => (b.onclick = () => { if (mine.includes(b.dataset.id)) return; S.sel = S.sel === b.dataset.id ? null : b.dataset.id; render(); }));
+  app.querySelectorAll('.claim').forEach(el => {
+    const cid = el.dataset.cid;
+    el.querySelectorAll('[data-v]').forEach(b => (b.onclick = () => tx(d => { if (!d.claims[cid]) return null; d.claims[cid].votes[S.me] = b.dataset.v === '1'; const ok = decide(d, cid); return ok === null ? d : resolve(d, cid, ok); })));
+    el.querySelectorAll('[data-force]').forEach(b => (b.onclick = () => tx(d => (d.claims[cid] ? resolve(d, cid, b.dataset.force === '1') : null))));
+  });
+  if (S.sel) {
+    const card = S.sel;
+    $('#play').onclick = () => { S.sel = null; tx(d => { if (!d.players[S.me].hand.includes(card) || Object.values(d.claims).some(c => c.pid === S.me && c.card === card)) return null; const cid = uid(); d.claims[cid] = { pid: S.me, card, votes: {}, at: Date.now() }; const ok = decide(d, cid); return ok === null ? d : resolve(d, cid, ok); }); };
+    $('#toss').onclick = () => { S.sel = null; tx(d => { const p = d.players[S.me], i = p.hand.indexOf(card); if (i < 0) return null; p.drinks += 1; p.hand[i] = draw(p.hand); addLog(d, { t: 'toss', pid: S.me, card }); return d; }); };
+  }
+  if (isHost) $('#end').onclick = () => confirm('End the game and show final scores?') && tx(d => { d.status = 'final'; d.claims = {}; return d; });
+}
+
+function final(r) {
+  const ranked = Object.entries(r.players).sort((a, b) => b[1].pts - a[1].pts);
+  app.innerHTML = `<div class="logo">FINAL</div><p class="sub">Room ${r.code}</p>
+  <div class="box"><ol class="plist podium">${ranked.map(([id, p], i) => `<li><span>${i + 1}. ${esc(p.name)}${id === S.me ? ' (you)' : ''}</span><span>${p.pts} pts</span></li>`).join('')}</ol></div>
+  <button class="btn" id="again">New game</button>`;
+  $('#again').onclick = () => { S.unsub?.(); S.code = null; S.room = null; history.replaceState(null, '', location.pathname + (LOCAL && location.search.includes('local') ? '?local' : '')); home(); };
+}
+
+function popup(e) {
+  if (e.t !== 'play' && e.t !== 'nope') return;
+  const c = CARDS[e.card], o = document.createElement('div'); o.className = 'over';
+  o.innerHTML = e.t === 'play'
+    ? `<div><div class="big">${c.tier === 5 ? 'FINISH IT' : 'DRINK ' + TIERS[c.tier].drinks}</div><p>${esc(c.name)} · +${TIERS[c.tier].drinks} points</p><button class="btn" style="width:auto;padding:14px 36px;display:inline-block">Done</button></div>`
+    : `<div><div class="big" style="color:var(--red);font-size:48px">REJECTED</div><p>Nobody saw ${esc(c.name)}. The card stays in your hand.</p><button class="btn ghost" style="width:auto;padding:14px 36px;display:inline-block">OK</button></div>`;
+  o.querySelector('button').onclick = () => o.remove();
+  document.body.append(o);
+  navigator.vibrate?.(200);
+}
+
+// claims nobody answers pass after a minute; the claimer's and host's phones check
+setInterval(() => {
+  const r = S.room; if (!r || r.status !== 'live') return;
+  for (const [cid, c] of Object.entries(r.claims))
+    if ((c.pid === S.me || r.host === S.me) && decide(r, cid) !== null) tx(d => { const ok = decide(d, cid); return ok === null ? null : resolve(d, cid, ok); });
+}, 5000);
+
+// ---------- boot ----------
+const q = new URLSearchParams(location.search).get('r')?.toUpperCase();
+const saved = q && idStore.getItem('audible:me:' + q);
+if (saved) enter(q, saved); else home(q || '');
+</script>
+</body>
+</html>

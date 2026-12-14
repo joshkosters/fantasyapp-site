@@ -12,6 +12,17 @@ service cloud.firestore {
       allow read, update, delete: if false;
     }
 
+    // ----- Audible (fantasyapp.io/audible): one doc per 4-letter room, anyone with the code can play.
+    // shortcut: no sign-in, so a player could edit the room by hand; add anonymous auth if strangers ever play.
+    match /audible/{room} {
+      allow read: if room.matches('^[A-Z]{4}$');
+      allow create, update: if room.matches('^[A-Z]{4}$')
+        && request.resource.data.keys().hasOnly(['code','host','status','hand','created','seq','claims','log','players'])
+        && request.resource.data.players.size() <= 12
+        && request.resource.data.log.size() <= 40;
+      allow delete: if false;
+    }
+
     // ----- CFB 27 MAC Dynasty hub (fantasyapp.io/dynasty) -----
     function signedIn() { return request.auth != null; }
     function commish() {
