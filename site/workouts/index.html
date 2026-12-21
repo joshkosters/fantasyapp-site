@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f5f8"><meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Workouts">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png?v=1"><link rel="icon" href="icon-192.png?v=1">
+<title>Workout week</title>
+<meta name="claude:search" content="A soft, card-based workout tracker for a weekly routine of two Orangetheory classes, at-home walks, and Pilates days paired with treadmill runs, with Sundays always a rest day. Tap a day in the week strip to mark it done and log minutes, miles, splat points and notes, see a progress ring and an eight-week bar chart, follow a guided couch-to-half-marathon treadmill plan with a voice-cued interval timer, and import workouts from an Apple Health export. A fitness log, running coach, training calendar or habit tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style id="css">
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f8,#111214);--card:light-dark(#fff,#1c1e22);--ink:light-dark(#1d1d1f,#f2f2f4);--mute:light-dark(#9a9aa3,#8f919a);--line:light-dark(#ececf0,#2c2e34);--coral:#ff7759;--blue:#bfe6f0;--green:#d3ecbf;--yellow:#fff09c;--grey:light-dark(#ececee,#2a2c31);--dark:#1d1d1f;--sh:0 10px 30px -18px light-dark(#5b6b8c,#000)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:120px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px;min-width:44px;border-radius:14px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+a{color:inherit}
+.w{max-width:1000px;margin:0 auto;padding:0 18px}
+h1{font-size:clamp(30px,6vw,40px);line-height:1.05;margin:0;font-weight:700}
+h2{font-size:20px;margin:0;font-weight:700}
+.mute{color:var(--mute)}
+.card{background:var(--card);border-radius:28px;padding:20px;box-shadow:var(--sh)}
+.otf{--c:var(--coral);--on:#fff}.walk{--c:var(--blue);--on:var(--dark)}.pil{--c:var(--green);--on:var(--dark)}.rest{--c:var(--grey);--on:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><div id="app"></div><div id="run" hidden></div><p id="st" class="st" aria-live="polite"></p>
+<script id="state" type="application/json">{"t":0,"name":"","runStart":"","plan":["otf","pil","walk","otf","pil","walk","rest"],"log":{}}</script>
+<script id="main">
+{
+/* ---------- styles for sections ---------- */
+document.head.insertAdjacentHTML('beforeend',`<style id="css2">
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(34px + env(safe-area-inset-top)) 0 18px}
+.av{width:54px;height:54px;border-radius:18px;background:var(--coral);color:#fff;font-weight:800;font-size:22px;box-shadow:var(--sh)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(min-width:820px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.span4{grid-column:span 4}.span2d{grid-column:span 2}}
+.span2,.span4{grid-column:span 2}
+.wkh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.wkh button{background:var(--bg);font-size:20px}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.strip>div{font-size:13px;color:var(--mute);font-weight:600}
+.pill{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:16px;padding:10px 0;margin-top:6px;border-radius:999px;background:var(--bg);min-height:96px;font-weight:600}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--c);outline:1.5px solid light-dark(#0002,#fff3)}
+.pill.done i{background:var(--c);outline:0;width:18px;height:18px;display:grid;place-items:center;font:800 11px/1 Figtree;font-style:normal;color:var(--on)}
+.pill.sel{background:var(--coral);color:#fff}.pill.today:not(.sel){box-shadow:inset 0 0 0 2px var(--coral)}
+.day{background:var(--c);color:var(--on)}
+.day .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.day .tag{font-size:14px;opacity:.75}
+.day h2{font-size:26px;margin:2px 0 14px}
+.chk{width:64px;height:64px;border-radius:50%;border:3px solid currentColor;display:grid;place-items:center;font-size:28px;font-weight:800;flex:none}
+.chk[aria-pressed=true]{background:var(--on);color:var(--c);border-color:var(--on)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:10px}
+.day label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;opacity:.9}
+.day input,.day textarea{font-size:16px;padding:10px 12px;border:0;border-radius:14px;background:light-dark(#ffffffb3,#ffffffb3);color:var(--dark);min-height:44px;width:100%}
+.otf.day input,.otf.day textarea{background:#ffffff33;color:#fff}.otf.day ::placeholder{color:#ffffffaa}
+.extra{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#ffffff99;color:var(--dark);font-weight:700;text-decoration:none;font-size:15px;min-height:44px}
+.chip.dk{background:var(--dark);color:#fff}
+.lbl{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-weight:500;margin-bottom:10px}
+.lbl svg{color:var(--coral)}
+.big{font-size:34px;font-weight:700;line-height:1}.unit{color:var(--mute);font-size:15px}
+.ring{display:grid;place-items:center;position:relative;margin:4px auto 0;width:min(150px,100%)}
+.ring svg{width:100%;height:auto;transform:rotate(-90deg)}
+.ring div{position:absolute;text-align:center}.ring b{font-size:30px;display:block;line-height:1}
+.bars{display:flex;align-items:flex-end;gap:10px;height:120px;margin-top:6px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font-size:12px;color:var(--mute)}
+.bars em{width:8px;border-radius:6px;background:var(--coral);min-height:6px}
+.bars em.z{background:var(--line)}
+nav.bot{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,var(--bg) 40%);padding:20px 0 calc(14px + env(safe-area-inset-bottom));z-index:5}
+nav.bot .w{display:flex;justify-content:space-around;align-items:center;max-width:520px}
+nav.bot button{color:var(--mute);width:60px;height:60px}nav.bot button[aria-current=true]{color:var(--ink)}
+nav.bot .fab{width:72px;height:72px;border-radius:50%;background:var(--coral);color:#fff;box-shadow:0 12px 26px -8px #ff775999}
+.yellow{background:var(--yellow);color:var(--dark)}
+.ph{margin:26px 0 10px;font-size:15px;color:var(--mute);font-weight:600}
+.rw{display:grid;grid-template-columns:64px repeat(2,minmax(0,1fr));gap:10px;align-items:center;margin-bottom:10px}
+.rw>span{font-weight:700}.rw.cur>span{color:var(--coral)}
+.rb{background:var(--card);border-radius:20px;padding:12px 14px;text-align:left;box-shadow:var(--sh);display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.rb small{color:var(--mute);font-size:13px}.rb.cur{box-shadow:inset 0 0 0 2px var(--coral),var(--sh)}
+.segs{display:flex;height:16px;border-radius:9px;overflow:hidden;gap:2px;margin:14px 0 8px}
+.segs i{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)}.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.sheet{position:fixed;inset:0;background:#0006;display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.sheet .card{width:min(560px,100%);border-radius:28px 28px 0 0;max-height:90vh;overflow:auto;padding:24px 22px calc(24px + env(safe-area-inset-bottom))}
+.list{margin:12px 0;padding:0;list-style:none;display:grid;gap:6px}.list li{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:12px;background:var(--bg)}
+.go{width:100%;min-height:56px;border-radius:999px;background:var(--coral);color:#fff;font-weight:800;font-size:18px;margin-top:12px}
+.set label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mute);font-weight:600;margin-bottom:12px}
+.set input,.set select{font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:var(--bg);min-height:44px}
+.pl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:8px;font-weight:600}
+.warn{color:#d4452a;font-weight:600}
+.steps{padding-left:20px;margin:8px 0 12px}.steps li{margin-bottom:4px}
+.ghost{background:var(--bg);padding:0 16px;font-weight:700}
+#run{position:fixed;inset:0;z-index:20;background:var(--coral);color:#fff;display:flex;flex-direction:column;padding:28px 22px calc(28px + env(safe-area-inset-bottom))}
+#run[hidden]{display:none}
+#run .seg{font-size:clamp(30px,8vw,52px);font-weight:800;line-height:1.05;margin-top:auto}
+#run .sub{font-size:18px;opacity:.9}
+#run .clock{font-size:clamp(80px,26vw,180px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;margin:10px 0}
+#run .pb{height:10px;background:#ffffff40;border-radius:6px;overflow:hidden;margin:14px 0}#run .pb i{display:block;height:100%;background:#fff}
+#run .ctl{display:flex;gap:10px;margin-top:auto}#run .ctl button{flex:1;min-height:60px;border-radius:999px;background:#ffffff33;font-weight:800;font-size:17px}
+#run .ctl .pri{background:#fff;color:var(--coral)}
+.st{position:fixed;top:12px;right:12px;margin:0;background:var(--ink);color:var(--bg);padding:6px 12px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .3s;z-index:30}.st.on{opacity:.92}
+</style>`);
+
+const $=s=>document.querySelector(s),app=$('#app'),runEl=$('#run');
+let S=JSON.parse($('#state').textContent);
+// shortcut: this device's copy wins only if newer than the shared one; covers saves made while the shared save was unavailable
+try{const l=JSON.parse(localStorage.getItem('workout-week'));if(l&&l.t>S.t)S=l}catch{}
+S.plan[6]='rest';S.name??='';S.runStart??='';
+
+const T={otf:'Orangetheory',walk:'Home walk',pil:'Pilates + treadmill run',rest:'Rest day'};
+const F={otf:[['min','Class minutes'],['splat','Splat points'],['cal','Calories']],walk:[['min','Minutes walked'],['miles','Miles']],pil:[['min','Pilates minutes'],['runMin','Treadmill minutes'],['miles','Treadmill miles']],rest:[]};
+const DL=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const LILLY='https://www.youtube.com/results?search_query=lilly+sabri+hourglass+waist+pilates';
+const I={
+  grid:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6" height="6" rx="2"/><rect x="14" y="4" width="6" height="6" rx="2"/><rect x="4" y="14" width="6" height="6" rx="2"/><rect x="14" y="14" width="6" height="6" rx="2"/></svg>',
+  plus:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  shoe:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 16v-5l4-5 3 3 3 1 5 1.5c2 .6 3 1.8 3 3.5V16z"/><path d="M3 16v2h18v-2M9 11l1.5-1.5M11 12.5l1.5-1.5"/></svg>',
+  clock:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg>',
+  path:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8 17c6 0 2-9 8-10"/></svg>',
+  bolt:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>'
+};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const k=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const pk=s=>{const[y,m,d]=s.split('-');return new Date(y,m-1,d)};
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const wdi=d=>(d.getDay()+6)%7;
+const mon=d=>{const x=new Date(d);x.setHours(0,0,0,0);return add(x,-wdi(x))};
+const ent=d=>S.log[k(d)]||{};
+const typeOf=d=>wdi(d)==6?'rest':ent(d).type||S.plan[wdi(d)];
+const fmt=(d,o={month:'short',day:'numeric'})=>d.toLocaleDateString(undefined,o);
+const n=v=>+v||0,r1=v=>Math.round(v*10)/10;
+
+/* ---------- couch to half marathon: 24 weeks, 2 treadmill runs a week ---------- */
+const EF={w:['Walk','Brisk walk, recover your breath','#bfe6f0'],e:['Easy run','Conversational pace, about 4 of 10','#d3ecbf'],t:['Tempo','Comfortably hard, about 7 of 10','#ffd36b'],h:['Push','Hard, about 8 of 10','#ff7759'],r:['Race','Run your own race: 13.1 miles','#ff7759']};
+const RUNS=(()=>{
+  const c=(...m)=>[['w',5],...m,['w',5]],q=(...m)=>[['e',10],...m,['e',5]];
+  const rw=(x,...p)=>Array.from({length:x},()=>p).flat();
+  const iv=(x,a,b=2,f='h')=>rw(x,[f,a],['e',b]);
+  return [
+    [c(...rw(8,['e',1],['w',1.5]))],[c(...rw(6,['e',1.5],['w',2]))],
+    [c(...rw(2,['e',1.5],['w',1.5],['e',3],['w',3]))],
+    [c(['e',3],['w',1.5],['e',5],['w',2.5],['e',3],['w',1.5],['e',5])],
+    [c(...rw(3,['e',5],['w',3])),c(['e',8],['w',5],['e',8])],
+    [c(['e',5],['w',3],['e',8],['w',3],['e',5]),c(['e',10],['w',3],['e',10])],
+    [c(['e',22]),c(['e',25])],[c(['e',28]),c(['e',30])],
+    [q(...iv(3,3)),[['e',35]]],[q(...iv(4,3)),[['e',40]]],[q(['t',15]),[['e',45]]],
+    [q(...iv(5,3)),[['e',50]]],[q(['t',20]),[['e',55]]],[[['e',30]],[['e',60]]],
+    [q(...iv(6,3)),[['e',65]]],[q(['t',25]),[['e',70]]],[q(...iv(6,4)),[['e',60]]],
+    [q(['t',30]),[['e',80]]],[q(...iv(8,3)),[['e',90]]],[q(['t',30]),[['e',100]]],
+    [q(...iv(5,5)),[['e',80]]],[q(['t',35]),[['e',110]]],[q(...iv(6,2)),[['e',60]]],
+    [[['e',15],...iv(4,.5,1.5),['w',5]],[['w',5],['r',150]]]
+  ].map(p=>p.length==1?[p[0],p[0]]:p);
+})();
+const PHASE=w=>w<=8?'Couch to 5K':w<=14?'5K to 10K':'10K to half marathon';
+const kind=(w,ab)=>{const s=RUNS[w-1][ab=='A'?0:1];
+  if(w==24&&ab=='B')return'Half marathon';if(w==14&&ab=='B')return'10K run';if(w==8&&ab=='B')return'5K run';
+  if(w<=6)return'Run-walk';if(w<=8)return'Easy run';if(ab=='B')return'Long run';
+  return s.some(x=>x[0]=='h')?'Speed run':s.some(x=>x[0]=='t')?'Tempo run':'Recovery run'};
+const TIPS={'Run-walk':'Easy means you could chat in full sentences. Set the treadmill to 1% incline, which feels closest to running outside. If the run segments feel too hard, repeat this week before moving on.','Easy run':'Keep it conversational. Today builds the habit, not speed. Slow down whenever you need to; there is no wrong pace.','5K run':'This is your first 5K-length run. Start slower than feels natural and hold that pace the whole way.','Speed run':'Push intervals are about 8 out of 10 effort. Raise the speed for the push, then bring it right back down so the recoveries are truly easy.','Tempo run':'Tempo is comfortably hard, about 7 out of 10: you can say a few words, not full sentences. Settle into one steady speed.','Recovery run':'Easy miles help your body absorb the hard work. Keep the effort low.','Long run':'Slow and steady builds endurance. It should feel easy until the last few minutes. Have water within reach.','10K run':'An hour of easy running is about a 10K for most new runners. Keep it relaxed.','Half marathon':'Start slower than you want to. Settle in for the first 6 miles, then use whatever is left for the last 2. You trained for this.'};
+const total=s=>s.reduce((a,x)=>a+x[1],0);
+const runOf=d=>{if(!S.runStart||typeOf(d)!='pil')return null;const w=Math.round((mon(d)-pk(S.runStart))/6048e5)+1;if(w<1||w>24)return null;
+  const p=S.plan.map((t,i)=>t=='pil'?i:-1).filter(i=>i>=0),ab=p[0]==wdi(d)?'A':p[1]==wdi(d)?'B':null;return ab&&{w,ab}};
+console.assert(RUNS.length==24&&RUNS.every(p=>p.length==2&&total(p[0])>0)&&total(RUNS[0][0])==30&&kind(9,'A')=='Speed run'&&kind(11,'A')=='Tempo run','run plan self-check');
+
+function stats(m){
+  const s={planned:0,done:0,min:0,miles:0,splat:0,otf:0,otfP:0};
+  for(let i=0;i<7;i++){const d=add(m,i),t=typeOf(d),e=ent(d);if(t=='rest')continue;s.planned++;if(t=='otf')s.otfP++;
+    if(e.done){s.done++;s.min+=n(e.min)+n(e.runMin);s.miles+=n(e.miles);s.splat+=n(e.splat);if(t=='otf')s.otf++}}
+  return s;
+}
+console.assert(wdi(new Date(2026,11,21))===0&&k(pk('2026-12-07'))==='2026-12-07'&&typeOf(new Date(2026,11,27))=='rest','date self-check');
+
+/* ---------- Apple Health export (export.xml) ---------- */
+const attr=(s,a)=>(s.match(new RegExp('\\s'+a+'="([^"]*)"'))||[])[1];
+const toMi=(v,u)=>n(v)*(u=='km'?0.621371:u=='m'?0.000621371:1);
+function takeWorkout(tag,body,agg,since){
+  const date=(attr(tag,'startDate')||'').slice(0,10);if(!date||date<since)return 0;
+  const ty=(attr(tag,'workoutActivityType')||'').replace('HKWorkoutActivityType',''),src=attr(tag,'sourceName')||'';
+  const du=attr(tag,'durationUnit')||'min',min=n(attr(tag,'duration'))*(du=='s'?1/60:du=='hr'?60:1);
+  let mi=toMi(attr(tag,'totalDistance'),attr(tag,'totalDistanceUnit')),cal=n(attr(tag,'totalEnergyBurned'))/(attr(tag,'totalEnergyBurnedUnit')=='kJ'?4.184:1);
+  for(const m of body.matchAll(/<WorkoutStatistics\s[^>]*>/g)){const t=attr(m[0],'type')||'';
+    if(!mi&&/Distance/.test(t))mi=toMi(attr(m[0],'sum'),attr(m[0],'unit'));
+    if(!cal&&/ActiveEnergyBurned/.test(t))cal=n(attr(m[0],'sum'))/(attr(m[0],'unit')=='kJ'?4.184:1)}
+  const cat=/orangetheory|otbeat|otconnect|orange zone/i.test(src)||/HighIntensityIntervalTraining|MixedCardio|CrossTraining|FunctionalStrengthTraining/.test(ty)?'otf':/Walking|Hiking/.test(ty)?'walk':/Running/.test(ty)?'run':/Pilates|Yoga|Barre|CoreTraining|Flexibility/.test(ty)?'pil':null;
+  if(!cat)return 0;
+  const a=agg[date]??={};const o=a[cat]??={min:0,mi:0,cal:0};o.min+=min;o.mi+=mi;o.cal+=cal;return 1;
+}
+// scans one text chunk; returns the unprocessed tail to prepend to the next chunk
+function scan(txt,agg,since,cnt){
+  let i=0;for(;;){
+    const s=txt.indexOf('<Workout ',i);if(s<0)return txt.slice(Math.max(i,txt.length-12));
+    const e=txt.indexOf('>',s);if(e<0)return txt.slice(s);
+    let end=e+1,body='';
+    if(txt[e-1]!='/'){const c=txt.indexOf('</Workout>',e);if(c<0)return txt.slice(s);body=txt.slice(e+1,c);end=c+10}
+    cnt.n+=takeWorkout(txt.slice(s,e+1),body,agg,since);i=end;
+  }
+}
+function applyAgg(agg){
+  let days=0,sun=0;
+  for(const[date,a]of Object.entries(agg)){const d=pk(date);if(wdi(d)==6){sun++;continue}
+    const e={...S.log[date]},walkMi=a.walk?.mi||0,runMi=a.run?.mi||0;
+    const done=a.otf?'otf':a.pil||a.run?'pil':'walk';
+    if(a.otf){e.min=Math.round(a.otf.min);if(a.otf.cal)e.cal=Math.round(a.otf.cal)}
+    else if(a.pil||a.run){if(a.pil)e.min=Math.round(a.pil.min);if(a.run)e.runMin=Math.round(a.run.min);if(runMi+walkMi)e.miles=r1(runMi+walkMi)}
+    else{e.min=Math.round(a.walk.min);if(walkMi)e.miles=r1(walkMi)}
+    if(done!=S.plan[wdi(d)])e.type=done;else delete e.type;
+    e.done=true;e.src='Apple Health';S.log[date]=e;days++}
+  return{days,sun};
+}
+{const agg={},cnt={n:0},x='<Workout workoutActivityType="HKWorkoutActivityTypeWalking" duration="30" durationUnit="min" sourceName="Watch" startDate="2026-12-22 07:00:00 -0500">\n<WorkoutStatistics type="HKQuantityTypeIdentifierDistanceWalkingRunning" sum="2.4" unit="km"/></Workout><Workout workoutActivityType="HKWorkoutActivityTypeOther" sourceName="Orangetheory" duration="50" durationUnit="min" totalEnergyBurned="480" totalEnergyBurnedUnit="Cal" startDate="2026-12-21 06:00:00 -0500"/>';
+ const tail=scan(x.slice(0,120),agg,'2026-01-01',cnt);scan(tail+x.slice(120),agg,'2026-01-01',cnt);
+ console.assert(cnt.n==2&&r1(agg['2026-12-22'].walk.mi)==1.5&&agg['2026-12-21'].otf.cal==480,'health parser self-check')}
+
+async function importHealth(file){
+  const since=k(add(new Date(),-180)),CH=8<<20,agg={},cnt={n:0};let carry='';
+  for(let p=0;p<file.size;p+=CH){carry=scan(carry+await file.slice(p,p+CH).text(),agg,since,cnt);
+    $('#hmsg').textContent=`Reading… ${Math.min(100,Math.round((p+CH)/file.size*100))}%`}
+  const r=applyAgg(agg);save();
+  return `Found ${cnt.n} workouts from the last 6 months and filled in ${r.days} days.`+(r.sun?` Skipped ${r.sun} on Sundays, which stay rest days.`:'');
+}
+
+/* ---------- render ---------- */
+let view='home',wk=mon(new Date()),sel=k(new Date()),sheet=null;
+const ring=(p,c='var(--coral)')=>`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="9"/><circle cx="50" cy="50" r="42" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${263.9*p} 300"/></svg>`;
+const segBar=s=>{const t=total(s);return`<div class="segs">${s.map(([f,m])=>`<i style="flex:${m/t};background:${EF[f][2]}"></i>`).join('')}</div>`};
+
+function home(){
+  const today=k(new Date()),days=[...Array(7)].map((_,i)=>add(wk,i)),s=stats(wk),d=pk(sel),e=ent(d),t=typeOf(d),run=runOf(d);
+  const hist=[...Array(8)].map((_,i)=>{const m=add(wk,-7*(7-i));return[m,stats(m)]});
+  return `<section class="grid">
+<div class="card span4"><div class="wkh"><button data-nav="-1" aria-label="Previous week">‹</button><h2>${fmt(wk)} – ${fmt(add(wk,6))}</h2><button data-nav="1" aria-label="Next week">›</button></div>
+<div class="strip">${days.map(x=>{const kk=k(x),tt=typeOf(x),ee=ent(x),dn=ee.done&&tt!='rest';
+  return`<div>${DL[wdi(x)][0]}<button class="pill ${tt}${kk==sel?' sel':''}${kk==today?' today':''}${dn?' done':''}" data-day="${kk}" aria-label="${DL[wdi(x)]} ${fmt(x)}, ${T[tt]}${dn?', done':''}"><i>${dn?'✓':''}</i>${x.getDate()}</button></div>`}).join('')}</div></div>
+
+<div class="card day span4 ${t}" id="day"><div class="top"><div><div class="tag">${DL[wdi(d)]}, ${fmt(d)}${e.src?' · from '+esc(e.src):''}</div><h2>${T[t]}</h2></div>
+${t=='rest'?'':`<button class="chk" data-done aria-pressed="${!!e.done}" aria-label="${e.done?'Done, tap to undo':'Mark as done'}">${e.done?'✓':''}</button>`}</div>
+${wdi(d)==6?'<p>Sundays are rest days, always. Recover, stretch, enjoy it.</p>':`
+${t=='rest'?'<p>Rest day. Pick a workout below if she trained after all.</p>':`<div class="fields">${F[t].map(([f,l])=>`<label>${l}<input type="number" inputmode="decimal" min="0" step="any" data-f="${f}" value="${esc(e[f])}"></label>`).join('')}</div>`}
+<label>Notes<textarea data-f="notes" rows="2" placeholder="How it felt, which video, class type…">${esc(e.notes)}</textarea></label>
+<div class="extra">${t=='pil'?`<a class="chip" href="${LILLY}" target="_blank" rel="noopener">Lilly Sabri hourglass waist Pilates ↗</a>`:''}
+${run?`<button class="chip dk" data-open="${run.w}${run.ab}">${I.shoe} Week ${run.w} · ${kind(run.w,run.ab)} · ${total(RUNS[run.w-1][run.ab=='A'?0:1])} min</button>`:t=='pil'&&!S.runStart?`<button class="chip dk" data-view="runs">${I.shoe} Start the run plan</button>`:''}
+${Object.keys(T).filter(x=>x!=t).map(x=>`<button class="chip" data-type="${x}">Switch to ${T[x]}</button>`).join('')}</div>`}</div>
+
+<div class="card"><div class="lbl">This week</div><div class="ring">${ring(s.planned?s.done/s.planned:0)}<div><b>${s.done}/${s.planned}</b><span class="unit">done</span></div></div></div>
+<div class="card"><div class="lbl">Orangetheory ${I.bolt}</div><div class="big">${s.otf}<span class="unit"> / ${s.otfP}</span></div><div class="unit">classes</div><div class="big" style="margin-top:18px">${s.splat}</div><div class="unit">splat points</div></div>
+<div class="card"><div class="lbl">Active ${I.clock}</div><div class="big">${s.min}</div><div class="unit">minutes</div></div>
+<div class="card"><div class="lbl">Distance ${I.path}</div><div class="big">${r1(s.miles)}</div><div class="unit">miles walked and run</div></div>
+<div class="card span4"><div class="lbl">Last 8 weeks <span>workouts done</span></div><div class="bars">${hist.map(([m,h])=>`<div><span>${h.done}</span><em class="${h.done?'':'z'}" style="height:${h.planned?h.done/h.planned*80:0}%"></em>${fmt(m,{month:'numeric',day:'numeric'})}</div>`).join('')}</div></div>
+</section>`;
+}
+
+function runs(){
+  const cur=S.runStart?Math.round((mon(new Date())-pk(S.runStart))/6048e5)+1:0;
+  const p=S.plan.filter(x=>x=='pil').length;
+  return `<section class="grid"><div class="card span4 yellow"><div class="lbl" style="color:inherit;opacity:.7">Treadmill plan</div><h1>Couch to half marathon</h1>
+<p>24 weeks, two guided treadmill runs a week on her Pilates days. Run A is speed or tempo, Run B is the long run. Repeat any week that feels too hard.</p>
+${S.runStart?`<p><b>${cur<1?'Starts '+fmt(pk(S.runStart)):cur>24?'Plan complete!':'Week '+cur+' of 24 · '+PHASE(cur)}</b></p>`:`<button class="go" data-start style="background:var(--dark)">Start this week</button>`}
+${p<2?`<p class="warn">The weekly plan has ${p} Pilates day${p==1?'':'s'}; Run ${p?'B':'A and B'} won't show on a day until it has two.</p>`:''}</div>
+<div class="card span4"><div class="legend">${Object.values(EF).slice(0,4).map(([l,,c])=>`<span><b style="background:${c}"></b>${l}</span>`).join('')}</div>
+<p class="mute" style="margin:10px 0 0">Effort, not speed, sets the pace, so it works at any fitness level. Her Orangetheory treadmill blocks count as running training too.</p></div></section>
+${RUNS.map((r,i)=>{const w=i+1;return`${w==1||w==9||w==15?`<div class="ph">${PHASE(w)}</div>`:''}<div class="rw${w==cur?' cur':''}"><span>Wk ${w}</span>${['A','B'].map((ab,j)=>`<button class="rb${w==cur?' cur':''}" data-open="${w}${ab}"><b>${kind(w,ab)}</b><small>Run ${ab} · ${total(r[j])} min</small></button>`).join('')}</div>`}).join('')}`;
+}
+
+function settings(){
+  const otf=S.plan.filter(x=>x=='otf').length;
+  return `<section class="grid set">
+<div class="card span2d span2"><h2>Her profile</h2><br><label>Name for the greeting<input data-s="name" value="${esc(S.name)}" autocomplete="off"></label>
+<label>Run plan start (a Monday)<input type="date" data-s="runStart" value="${esc(S.runStart)}"></label></div>
+<div class="card span2d span2"><h2>Weekly plan</h2><br>${DL.map((l,i)=>`<div class="pl">${l}${i==6?'<span class="mute">Rest day, always</span>':`<select data-plan="${i}" aria-label="${l}">${['otf','walk','pil','rest'].map(x=>`<option value="${x}"${S.plan[i]==x?' selected':''}>${T[x]}</option>`).join('')}</select>`}</div>`).join('')}
+${otf!=2?`<p class="warn">The plan has ${otf} Orangetheory day${otf==1?'':'s'}; the target is 2.</p>`:''}</div>
+<div class="card span4"><h2>Apple Watch and Apple Health</h2>
+<p class="mute">A web page can't read Apple Health directly; only apps installed on the iPhone can. Instead, she imports a Health export and the app fills in the matching days: walks, treadmill runs, Pilates, and Orangetheory classes.</p>
+<ol class="steps"><li>On her iPhone, open <b>Health</b>, tap her picture (top right), then <b>Export All Health Data</b>.</li><li>Save it to Files. In the Files app, tap the zip to unzip it.</li><li>Tap below and choose <b>export.xml</b> inside the <i>apple_health_export</i> folder.</li></ol>
+<label class="chip dk" style="display:inline-flex;cursor:pointer">Choose export.xml<input type="file" accept=".xml,text/xml" id="hfile" hidden></label>
+<p id="hmsg" class="mute" aria-live="polite"></p></div>
+<div class="card span4"><h2>Orangetheory app</h2>
+<p class="mute">Orangetheory has no public connection for other apps, but its app can send each class to Apple Health. In the Orangetheory app, open settings, tap <b>Apple HealthKit</b>, and turn on sharing for in-studio and out-of-studio workouts. The next Health import then brings in class minutes and calories. Splat points stay a manual entry.</p></div>
+<div class="card span4"><h2>Pilates</h2><p class="mute">Her Pilates days follow Lilly Sabri's hourglass waist workouts on YouTube. Note which video she did in the day's notes.</p>
+<a class="chip dk" href="${LILLY}" target="_blank" rel="noopener">Open Lilly Sabri's hourglass waist videos ↗</a></div>
+</section>`;
+}
+
+function sheetHtml(){
+  const[w,ab]=[+sheet.slice(0,-1),sheet.slice(-1)],s=RUNS[w-1][ab=='A'?0:1],kd=kind(w,ab);
+  return `<div class="sheet" data-close><div class="card" role="dialog" aria-modal="true" aria-label="${kd}"><div class="lbl">Week ${w} · Run ${ab}<button data-close aria-label="Close">✕</button></div>
+<h1>${kd}</h1><p class="mute">${total(s)} minutes · ${PHASE(w)}</p>${segBar(s)}<p>${TIPS[kd]}</p>
+<ul class="list">${s.map(([f,m])=>`<li><span>${EF[f][0]} <small class="mute">· ${EF[f][1]}</small></span><b>${m<1?m*60+' sec':m+' min'}</b></li>`).join('')}</ul>
+<button class="go" data-go="${sheet}">Start guided run</button></div></div>`;
+}
+
+function render(){
+  const name=S.name||'there';
+  app.innerHTML=`<div class="w"><header class="hd"><div><h1>Hi, ${esc(name)}</h1><div class="mute">${fmt(new Date(),{weekday:'long',day:'numeric',month:'long'})}</div></div>
+<button class="av" data-view="settings" aria-label="Settings and Apple Health">${esc(name[0].toUpperCase())}</button></header>
+${view=='runs'?runs():view=='settings'?settings():home()}</div>
+<nav class="bot" aria-label="Main"><div class="w"><button data-view="home" aria-current="${view=='home'}" aria-label="Home">${I.grid}</button>
+<button class="fab" data-today aria-label="Log today">${I.plus}</button><button data-view="runs" aria-current="${view=='runs'}" aria-label="Run plan">${I.shoe}</button></div></nav>
+${sheet?sheetHtml():''}`;
+}
+
+/* ---------- guided run ---------- */
+let G=null,tick;
+const speak=t=>{try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}catch{}};
+const mmss=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
+function startRun(id){
+  const w=+id.slice(0,-1),ab=id.slice(-1);G={w,ab,segs:RUNS[w-1][ab=='A'?0:1],i:0,paused:false};G.end=Date.now()+G.segs[0][1]*6e4;
+  sheet=null;render();runEl.hidden=false;cue();clearInterval(tick);tick=setInterval(step,250);step();
+  try{navigator.wakeLock?.request('screen').then(l=>G&&(G.lock=l),()=>{})}catch{}
+}
+const cue=()=>{const[f,m]=G.segs[G.i];speak(`${EF[f][0]} for ${m<1?m*60+' seconds':m+(m==1?' minute':' minutes')}. ${EF[f][1]}.`);try{navigator.vibrate?.(300)}catch{}};
+const left=()=>G.paused?G.left:Math.max(0,(G.end-Date.now())/1000);
+const doneSec=()=>total(G.segs.slice(0,G.i))*60+G.segs[G.i][1]*60-left();
+function step(){
+  if(!G)return;
+  if(!G.paused&&left()<=0){G.i++;if(G.i>=G.segs.length)return endRun(true);G.end=Date.now()+G.segs[G.i][1]*6e4;cue()}
+  const[f]=G.segs[G.i],nx=G.segs[G.i+1],tt=total(G.segs)*60;
+  runEl.innerHTML=`<div class="sub">Week ${G.w} · ${kind(G.w,G.ab)} · ${G.i+1} of ${G.segs.length}</div>
+<div class="seg">${EF[f][0]}</div><div class="sub">${EF[f][1]}</div><div class="clock" aria-live="off">${mmss(Math.ceil(left()))}</div>
+<div class="pb"><i style="width:${doneSec()/tt*100}%"></i></div><div class="sub">${nx?'Next: '+EF[nx[0]][0]+' '+(nx[1]<1?nx[1]*60+' sec':nx[1]+' min'):'Last stretch!'} · ${mmss(tt-doneSec())} to go</div>
+<div class="ctl"><button data-r="end">End</button><button data-r="skip">Skip</button><button class="pri" data-r="pause">${G.paused?'Resume':'Pause'}</button></div>`;
+}
+function endRun(finished){
+  clearInterval(tick);const mins=Math.round(doneSec()/60),label=`Week ${G.w} ${kind(G.w,G.ab)}`;
+  try{G.lock?.release()}catch{}G=null;runEl.hidden=true;runEl.innerHTML='';
+  if(finished)speak('Run complete. Great work!');
+  if(mins>0){const t=k(new Date()),e={...S.log[t]};e.runMin=n(e.runMin)+mins;e.notes=[e.notes,label+(finished?' ✓':' (ended early)')].filter(Boolean).join(' · ');S.log[t]=e;sel=t;wk=mon(new Date());view='home';save()}
+  render();
+}
+runEl.addEventListener('click',ev=>{const r=ev.target.closest('[data-r]')?.dataset.r;if(!r||!G)return;
+  if(r=='pause'){if(G.paused){G.end=Date.now()+G.left*1000;G.paused=false}else{G.left=left();G.paused=true}}
+  if(r=='skip'){G.paused=false;G.end=Date.now()}
+  if(r=='end')return endRun(false);step()});
+
+/* ---------- events ---------- */
+function setEnt(patch){const d=pk(sel),e={...S.log[sel],...patch};if(e.type==S.plan[wdi(d)])delete e.type;S.log[sel]=e;save();render()}
+app.addEventListener('click',ev=>{
+  const b=ev.target.closest('button,[data-close]');if(!b)return;const ds=b.dataset;
+  if('close' in ds&&(b.tagName=='BUTTON'||ev.target==b)){sheet=null;render()}
+  else if(ds.nav){wk=add(wk,7*ds.nav);sel=k(wk);render()}
+  else if(ds.day){sel=ds.day;render();if(innerWidth<820)$('#day').scrollIntoView({behavior:'smooth',block:'start'})}
+  else if(ds.type)setEnt({type:ds.type});
+  else if('done' in ds)setEnt({done:!ent(pk(sel)).done});
+  else if(ds.view){view=ds.view;render();scrollTo(0,0)}
+  else if('today' in ds){view='home';wk=mon(new Date());sel=k(new Date());render();$('#day').scrollIntoView({behavior:'smooth',block:'start'})}
+  else if(ds.open){sheet=ds.open;render()}
+  else if(ds.go)startRun(ds.go);
+  else if('start' in ds){S.runStart=k(mon(new Date()));save();render()}
+});
+app.addEventListener('change',async ev=>{const x=ev.target,ds=x.dataset;
+  if(ds.f)setEnt({[ds.f]:x.value});
+  else if(ds.plan){S.plan[ds.plan]=x.value;save();render()}
+  else if(ds.s){if(ds.s=='runStart'&&x.value)x.value=k(mon(pk(x.value)));S[ds.s]=x.value.trim();save();render()}
+  else if(x.id=='hfile'&&x.files[0]){const m=$('#hmsg');m.textContent='Reading…';
+    try{const r=await importHealth(x.files[0]);render();$('#hmsg').textContent=r}catch(err){m.textContent='Couldn\u2019t read that file. Choose export.xml from the unzipped export.'}}
+});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&sheet){sheet=null;render()}});
+
+/* ---------- saving: the shared copy lives in this page's own HTML (artifact capability); this device keeps a backup ---------- */
+const st=$('#st');let tm,stT,art=null;
+const say=m=>{st.textContent=m;st.classList.add('on');clearTimeout(stT);stT=setTimeout(()=>st.classList.remove('on'),2500)};
+const ap=(window.claude?.use?.('artifact')||Promise.resolve(null)).then(a=>art=a,()=>null);
+const C='<'+'/script>';
+const doc=()=>'<!DOCTYPE html>\n<html lang="en"><head>'+['meta[charset]','meta[name=viewport]','title','meta[name="claude:search"]','link[rel=preconnect]','link[rel=stylesheet]'].map(s=>$(s)?.outerHTML||'').join('')+'<style id="css">'+$('#css').textContent+'</style></head><body><div id="app"></div><div id="run" hidden></div><p id="st" class="st" aria-live="polite"></p>\n<script id="state" type="application/json">'+JSON.stringify(S).replace(/</g,'\\u003c')+C+'\n<script id="main">'+$('#main').textContent+C+'</body></html>';
+function save(){S.t=Date.now();try{localStorage.setItem('workout-week',JSON.stringify(S))}catch{}clearTimeout(tm);tm=setTimeout(pub,1200);say('Saving…')}
+async function pub(){if(G){tm=setTimeout(pub,5000);return}await ap;if(!art)return say('Saved');
+  try{await art.publish(doc());say('Saved')}catch(err){const m=String(err?.code||err?.message||err);say(/not_writer|not_granted/.test(m)?'View only: changes stay on this device':/conflict/.test(m)?'Someone else just saved, reloading':'Couldn\u2019t save, try again')}}
+
+const h=window.claude?.hot;
+try{h?.snapshot?.(()=>({wk:k(wk),sel,view}))}catch{}
+const start=d=>{if(d?.wk){wk=pk(d.wk);sel=d.sel||sel;view=d.view||view}render()};
+try{navigator.storage?.persist?.()}catch{}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/workouts/sw.js',{scope:'/workouts/'}).catch(()=>{});
+render();
+h?.ready?h.ready(start):start(h?.data??{});
+}
+</script></body></html>
