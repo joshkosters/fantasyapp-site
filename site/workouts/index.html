@@ -6,6 +6,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Workouts">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png?v=1"><link rel="icon" href="icon-192.png?v=1">
 <title>Workout week</title>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 <meta name="claude:search" content="A soft, card-based workout tracker for a weekly routine of two Orangetheory classes, at-home walks, and Pilates days paired with treadmill runs, with Sundays always a rest day. Tap a day in the week strip to mark it done and log minutes, miles, splat points and notes, see a progress ring and an eight-week bar chart, follow a guided couch-to-half-marathon treadmill plan with a voice-cued interval timer, and import workouts from an Apple Health export. A fitness log, running coach, training calendar or habit tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style id="css">
@@ -24,7 +25,7 @@ h2{font-size:20px;margin:0;font-weight:700}
 .card{background:var(--card);border-radius:28px;padding:20px;box-shadow:var(--sh)}
 .otf{--c:var(--coral);--on:#fff}.walk{--c:var(--blue);--on:var(--dark)}.pil{--c:var(--green);--on:var(--dark)}.rest{--c:var(--grey);--on:var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body><div id="app"></div><div id="run" hidden></div><p id="st" class="st" aria-live="polite"></p>
+</style></head><body><div id="app"></div><div id="run" hidden></div><p id="st" class="st" aria-live="polite"></p><div id="gate" hidden></div>
 <script id="state" type="application/json">{"t":0,"name":"","runStart":"","plan":["otf","pil","walk","otf","pil","walk","rest"],"log":{}}</script>
 <script id="main">
 {
@@ -97,6 +98,7 @@ nav.bot .fab{width:72px;height:72px;border-radius:50%;background:var(--coral);co
 #run .pb{height:10px;background:#ffffff40;border-radius:6px;overflow:hidden;margin:14px 0}#run .pb i{display:block;height:100%;background:#fff}
 #run .ctl{display:flex;gap:10px;margin-top:auto}#run .ctl button{flex:1;min-height:60px;border-radius:999px;background:#ffffff33;font-weight:800;font-size:17px}
 #run .ctl .pri{background:#fff;color:var(--coral)}
+#gate{position:fixed;inset:0;z-index:40;background:var(--bg);display:grid;place-items:center;text-align:center;padding:24px}#gate[hidden]{display:none}#gate .gbtn{display:inline-flex;align-items:center;gap:10px;background:var(--card);box-shadow:var(--sh);border-radius:999px;padding:0 22px;min-height:54px;font-weight:700;font-size:17px;margin-top:10px}#gate svg{width:22px;height:22px}
 .st{position:fixed;top:12px;right:12px;margin:0;background:var(--ink);color:var(--bg);padding:6px 12px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .3s;z-index:30}.st.on{opacity:.92}
 </style>`);
 
@@ -267,6 +269,7 @@ function settings(){
 <label>Run plan start (a Monday)<input type="date" data-s="runStart" value="${esc(S.runStart)}"></label></div>
 <div class="card span2d span2"><h2>Weekly plan</h2><br>${DL.map((l,i)=>`<div class="pl">${l}${i==6?'<span class="mute">Rest day, always</span>':`<select data-plan="${i}" aria-label="${l}">${['otf','walk','pil','rest'].map(x=>`<option value="${x}"${S.plan[i]==x?' selected':''}>${T[x]}</option>`).join('')}</select>`}</div>`).join('')}
 ${otf!=2?`<p class="warn">The plan has ${otf} Orangetheory day${otf==1?'':'s'}; the target is 2.</p>`:''}</div>
+<div class="card span4"><h2>Account</h2><p class="mute">${me?`Signed in as <b>${esc(me)}</b>. Your log is backed up and syncs to any device you sign in on.`:'Not signed in. Your log is only saved on this phone.'}</p>${me?'<button class="chip dk" data-signout>Sign out</button>':''}</div>
 <div class="card span4"><h2>Apple Watch and Apple Health</h2>
 <p class="mute">A web page can't read Apple Health directly; only apps installed on the iPhone can. Instead, she imports a Health export and the app fills in the matching days: walks, treadmill runs, Pilates, and Orangetheory classes.</p>
 <ol class="steps"><li>On her iPhone, open <b>Health</b>, tap her picture (top right), then <b>Export All Health Data</b>.</li><li>Save it to Files. In the Files app, tap the zip to unzip it.</li><li>Tap below and choose <b>export.xml</b> inside the <i>apple_health_export</i> folder.</li></ol>
@@ -343,6 +346,7 @@ app.addEventListener('click',ev=>{
   else if('today' in ds){view='home';wk=mon(new Date());sel=k(new Date());render();$('#day').scrollIntoView({behavior:'smooth',block:'start'})}
   else if(ds.open){sheet=ds.open;render()}
   else if(ds.go)startRun(ds.go);
+  else if('signout' in ds)firebase.auth().signOut();
   else if('start' in ds){S.runStart=k(mon(new Date()));save();render()}
 });
 app.addEventListener('change',async ev=>{const x=ev.target,ds=x.dataset;
@@ -355,20 +359,49 @@ app.addEventListener('change',async ev=>{const x=ev.target,ds=x.dataset;
 addEventListener('keydown',e=>{if(e.key=='Escape'&&sheet){sheet=null;render()}});
 
 /* ---------- saving: the shared copy lives in this page's own HTML (artifact capability); this device keeps a backup ---------- */
-const st=$('#st');let tm,stT,art=null;
+const st=$('#st');let tm,stT,ref=null,me='';
 const say=m=>{st.textContent=m;st.classList.add('on');clearTimeout(stT);stT=setTimeout(()=>st.classList.remove('on'),2500)};
-const ap=(window.claude?.use?.('artifact')||Promise.resolve(null)).then(a=>art=a,()=>null);
-const C='<'+'/script>';
-const doc=()=>'<!DOCTYPE html>\n<html lang="en"><head>'+['meta[charset]','meta[name=viewport]','title','meta[name="claude:search"]','link[rel=preconnect]','link[rel=stylesheet]'].map(s=>$(s)?.outerHTML||'').join('')+'<style id="css">'+$('#css').textContent+'</style></head><body><div id="app"></div><div id="run" hidden></div><p id="st" class="st" aria-live="polite"></p>\n<script id="state" type="application/json">'+JSON.stringify(S).replace(/</g,'\\u003c')+C+'\n<script id="main">'+$('#main').textContent+C+'</body></html>';
 function save(){S.t=Date.now();try{localStorage.setItem('workout-week',JSON.stringify(S))}catch{}clearTimeout(tm);tm=setTimeout(pub,1200);say('Saving…')}
-async function pub(){if(G){tm=setTimeout(pub,5000);return}await ap;if(!art)return say('Saved');
-  try{await art.publish(doc());say('Saved')}catch(err){const m=String(err?.code||err?.message||err);say(/not_writer|not_granted/.test(m)?'View only: changes stay on this device':/conflict/.test(m)?'Someone else just saved, reloading':'Couldn\u2019t save, try again')}}
+async function pub(){if(!ref)return say('Saved on this phone');
+  try{await ref.set(JSON.parse(JSON.stringify(S)));say('Saved')}catch(err){say(err?.code=='permission-denied'?'No access: saved on this phone only':'Saved on this phone, will sync later')}}
+
+/* ---------- sign-in: Google via Firebase (our-budget-josh, same as Fuel); rules in firebase/our-budget-josh.workouts.rules ---------- */
+const ALLOWED={'tlturner9@gmail.com':1};
+const FB={apiKey:'AIzaSyBgpN52-Dw9DFdE7ZivGkDVx-d9cMmUzms',authDomain:location.hostname=='fantasyapp.io'?'fantasyapp.io':'our-budget-josh.firebaseapp.com',projectId:'our-budget-josh',appId:'1:495368835558:web:50334ad16309d5f61fc627',messagingSenderId:'495368835558'};
+const GLOGO='<svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.5-2.7c-1 .7-2.2 1.1-3.8 1.1-2.9 0-5.4-2-6.3-4.6H2.1v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.7 14.1a6.6 6.6 0 0 1 0-4.2V7.1H2.1a11 11 0 0 0 0 9.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.1-3.1A11 11 0 0 0 2.1 7.1l3.6 2.8C6.6 7.4 9.1 5.4 12 5.4z"/></svg>';
+const gateEl=$('#gate');
+function gate(html){gateEl.hidden=!html;gateEl.innerHTML=html?`<div><h1>Workout Week</h1>${html}</div>`:''}
+function authFail(e){const c=e?.code||'unknown',el=$('#gateErr');if(el)el.textContent=(c=='auth/unauthorized-domain'?'This site isn\u2019t on the Firebase authorized domains list yet.':c=='auth/network-request-failed'?'Couldn\u2019t reach Google. Check your connection.':'Google sign-in didn\u2019t finish.')+' ('+c+')'}
+gateEl.addEventListener('click',ev=>{const a=ev.target.closest('[data-g]')?.dataset.g;if(!a)return;
+  if(a=='out')return firebase.auth().signOut();
+  const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+  firebase.auth().signInWithPopup(p).catch(e=>{if(e?.code=='auth/popup-blocked'||e?.code=='auth/operation-not-supported-in-this-environment')return firebase.auth().signInWithRedirect(p).catch(authFail);if(e?.code!='auth/popup-closed-by-user'&&e?.code!='auth/cancelled-popup-request')authFail(e)})});
+// shortcut: whole log is one Firestore doc and the newest save wins; fine for one person (~1KB/week stays far under the 1MB doc limit)
+function connect(){
+  if(!window.firebase)return; // offline: keep using this phone's copy; it syncs next time the app opens online
+  firebase.initializeApp(FB);const auth=firebase.auth();let unsub=null;
+  auth.getRedirectResult().catch(e=>setTimeout(()=>authFail(e),50));
+  auth.onAuthStateChanged(u=>{unsub?.();unsub=null;ref=null;me='';
+    if(!u)return gate(`<p>Sign in with Google to open your workouts.</p><button class="gbtn" data-g="in">${GLOGO} Sign in with Google</button><p id="gateErr" class="warn" style="min-height:20px;font-size:14px"></p>`);
+    const em=(u.email||'').toLowerCase();
+    if(!ALLOWED[em])return gate(`<p>This tracker is private. <b>${esc(em)}</b> doesn\u2019t have access.</p><button class="gbtn" data-g="out">Use a different account</button>`);
+    gate('');me=em;ref=firebase.firestore().doc('workouts/t');
+    if(!S.name&&u.displayName)S.name=u.displayName.split(' ')[0];
+    if(!G)render();
+    let first=true;
+    unsub=ref.onSnapshot(snap=>{const r=snap.data();
+      if(r&&(r.t||0)>(S.t||0)){S=r;S.plan[6]='rest';S.name??='';S.runStart??='';try{localStorage.setItem('workout-week',JSON.stringify(S))}catch{}if(!G)render()}
+      else if(first&&(!r||(S.t||0)>(r.t||0)))pub(); // this phone has newer, not-yet-synced workouts
+      first=false},err=>say(err?.code=='permission-denied'?'No access to the synced log':'Couldn\u2019t sync, saved on this phone'));
+  });
+}
 
 const h=window.claude?.hot;
 try{h?.snapshot?.(()=>({wk:k(wk),sel,view}))}catch{}
 const start=d=>{if(d?.wk){wk=pk(d.wk);sel=d.sel||sel;view=d.view||view}render()};
 try{navigator.storage?.persist?.()}catch{}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/workouts/sw.js',{scope:'/workouts/'}).catch(()=>{});
+connect();
 render();
 h?.ready?h.ready(start):start(h?.data??{});
 }
