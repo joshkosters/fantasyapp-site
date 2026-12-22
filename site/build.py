@@ -10,6 +10,7 @@ def foot(p):
 <div class="d mark" aria-hidden="true">fantasyapp<span>.io</span></div></footer>'''
 def end(): return '</div></body></html>'
 games=[
+ ('coil','Coil','arcade','Arcade · 1 or 2 players','Snake, set to music.','','background:#2b1222;color:#ffeef0','live'),
  ('cfb','Fantasy CFB','sports','Sports · League','College fantasy football with friends.','big','background:var(--orange)','live'),
  ('marquee-grid','Marquee Grid','trivia','Trivia · Movies','Spin the wheel and fill the grid with movie knowledge.','','background:var(--ink);color:var(--cream)','live'),
  ('crew-chief','NASCAR Crew Chief','sports','Sports · Coming 2027','Build a crew. Out-wrench your friends.','','background:var(--yellow)','live'),
@@ -36,7 +37,7 @@ h+='''<section class="panel hero"><div class="strip topo" aria-hidden="true"></d
 <a class="bw" href="cfb/" aria-label="Fantasy CFB, college fantasy football" style="left:306px;top:84px"><div class="sh"></div><div class="bx b-cf" style="--r:-3deg"><div class="f"><div class="lid"><div class="br">fantasyapp.io</div><div class="d tt">Fantasy<br>CFB</div><div class="art"><em class="gp"></em><em class="ball"></em></div><div class="ft"><span>College football</span><span>Your league</span></div></div><div class="base"><span>FANTASY CFB</span></div></div><div class="s"><div class="sl"><span>FANTASY CFB</span></div><div class="sb"></div></div><div class="tp"></div></div></a>
 </div></section>
 <section id="games" style="padding:40px 14px 0;display:flex;flex-direction:column;gap:20px"><div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px"><h2 class="d" style="font-size:clamp(40px,5vw,64px)">All games</h2>
-<div class="tabs" role="tablist"><button class="on" data-f="all">All</button><button data-f="sports">Sports</button><button data-f="trivia">Trivia</button><button data-f="party">Party</button><button data-f="learn">Learn</button><button data-f="board">Board</button></div></div></section>
+<div class="tabs" role="tablist"><button class="on" data-f="all">All</button><button data-f="sports">Sports</button><button data-f="trivia">Trivia</button><button data-f="party">Party</button><button data-f="learn">Learn</button><button data-f="board">Board</button><button data-f="arcade">Arcade</button></div></div></section>
 <section class="games" id="grid">'''+''.join(gcard(g) for g in games)+'</section>'
 h+=foot(p)+'''<script>
 (function(){var b=document.querySelectorAll('.tabs button'),c=document.querySelectorAll('#grid>[data-cat]');
@@ -190,6 +191,7 @@ open('nascar/data/index.html','w').write(h)
 exec(open('cc_page.py').read())
 exec(open('drop_page.py').read())
 exec(open('bs_page.py').read())
+exec(open('coil_page.py').read())
 os.makedirs('privacy',exist_ok=True)
 p='../'
 def sec(t,b): return f'<h2 class="d" style="font-size:34px;margin:34px 0 10px">{t}</h2><p style="font-size:17px;line-height:1.65;margin:0;font-weight:500">{b}</p>'

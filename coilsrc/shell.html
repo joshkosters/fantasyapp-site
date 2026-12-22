@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Coil</title>
+<meta name="claude:search" content="Coil is a playable snake game with six painted worlds (neon sign, zen garden, deep space, koi pond, toy train, haunted crypt) and modes including classic, zen, portals, shed, hunted, mayhem and a daily run. Swipe, tap or use arrow keys. The snake's speed sets the tempo of the music and each bite plays the next note. Arcade snake for one player, or two taking turns.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600&family=Bowlby+One&family=Kaisei+Decol&family=Michroma&family=Pirata+One&family=Tilt+Neon&family=Yuji+Syuku&display=swap">
+<style>
+:root{color-scheme:dark}
+[data-w=neon]{--bg:#140a14;--panel:#2b1222;--ink:#ffeef0;--dim:#d9b6c2;--go:#4df5d6;--goink:#0b2b27;--glow:0 0 8px #ff4a70,0 0 30px #ff4a70;--font:"Tilt Neon",sans-serif;--fs:1}
+[data-w=garden]{--bg:#2c3b25;--panel:#ece2ca;--ink:#2c2a20;--dim:#655d48;--go:#c9446e;--goink:#fff;--glow:0 2px 0 #1d2a17,0 0 26px #000a;--font:"Yuji Syuku",serif;--fs:.95}
+[data-w=space]{--bg:#050a18;--panel:#0f2038;--ink:#eef8ff;--dim:#a5c1d6;--go:#ffc94d;--goink:#2b1b00;--glow:0 0 22px #3ab6ff;--font:Michroma,sans-serif;--fs:.66}
+[data-w=koi]{--bg:#0a3f45;--panel:#0b3338;--ink:#fff6ec;--dim:#a9cfc6;--go:#f4602a;--goink:#220a00;--glow:0 3px 14px #02282c;--font:"Kaisei Decol",serif;--fs:.92}
+[data-w=train]{--bg:#5d351c;--panel:#ffd552;--ink:#3a1f0c;--dim:#6d4a1a;--go:#d92c2c;--goink:#fff;--glow:0 4px 0 #3a1f0c;--font:"Bowlby One",sans-serif;--fs:.78}
+[data-w=haunted]{--bg:#14121f;--panel:#262137;--ink:#f3edda;--dim:#b9b1c9;--go:#ff9d2e;--goink:#2a1300;--glow:0 0 24px #ff9d2e99;--font:"Pirata One",serif;--fs:1.12}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:var(--bg);color:#fff6ee;font:500 17px/1.4 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--go);outline-offset:3px}
+h1,h2,h3,p{margin:0}h2{font:400 calc(27px*var(--fs))/1.1 var(--font)}
+[hidden]{display:none!important}
+.go{font:400 calc(28px*var(--fs))/1.1 var(--font);color:var(--goink);background:var(--go);min-width:190px;min-height:62px;padding:12px 32px;border-radius:40px;box-shadow:0 6px 24px #0007;transition:transform .12s}
+.go:active{transform:scale(.95)}
+.alt{min-height:44px;padding:8px 18px;border-radius:24px;background:#fff2;font-weight:600}
+svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-w="neon">
+<style>
+#stage{position:relative;height:100%;touch-action:none}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block}
+#hud{position:absolute;top:0;left:50%;transform:translateX(-50%);height:64px;display:flex;align-items:center;pointer-events:none;text-shadow:0 1px 6px #000a}
+#hud button{pointer-events:auto;width:44px;height:44px;display:grid;place-items:center}
+#num{margin-right:auto;padding-left:4px}
+#score{font:400 calc(36px*var(--fs))/1 var(--font);text-shadow:var(--glow)}
+#best{font-size:14px;line-height:1.2;opacity:.85}
+#shed{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);min-width:150px;min-height:60px;border-radius:34px;background:var(--go);color:var(--goink);font:400 calc(23px*var(--fs))/1 var(--font);box-shadow:0 4px 18px #0007}
+#shed:active{transform:translateX(-50%) scale(.94)}#shed[disabled]{opacity:.4}
+</style>
+<main id="stage">
+<canvas id="c" aria-label="Game board"></canvas>
+<div id="hud"><div id="num"><div id="score"></div><div id="best"></div></div>
+  <button id="mute" aria-label="Sound on or off"><svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="waves" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg></button>
+  <button id="pause" aria-label="Pause"><svg class="i" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
+<button id="shed" hidden></button>
+<style>
+#menu{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;scrollbar-width:none}
+#hero{min-height:min(66%,560px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:70px 16px 26px;text-align:center}
+#hero h1{font:400 calc(clamp(104px,33vw,160px)*var(--fs))/.95 var(--font);text-shadow:var(--glow)}
+#pick{font-size:19px;font-weight:600;text-shadow:0 1px 8px #000}
+.sheet{background:var(--panel);color:var(--ink);padding:24px max(16px,calc(50% - 330px)) 26px}
+.sheet:first-of-type{border-radius:26px 26px 0 0}
+#worlds{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px -16px 0;padding:4px 16px 10px;scrollbar-width:none;touch-action:pan-x pan-y}
+#worlds button{flex:none;width:158px;scroll-snap-align:center;text-align:left;font-weight:600;line-height:1.25}
+#worlds canvas{display:block;width:158px;height:112px;border-radius:14px;margin-bottom:7px}
+#worlds [aria-pressed=true] canvas{box-shadow:0 0 0 3px var(--panel),0 0 0 7px var(--go)}
+#worlds .no canvas{filter:grayscale(.85) brightness(.55)}
+#worlds small,.mode small{display:block;font-weight:500;font-size:14px;color:var(--dim)}
+#modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(156px,1fr));gap:8px;margin-top:14px}
+.mode{display:flex;gap:10px;text-align:left;padding:12px;border-radius:14px;font-weight:600;line-height:1.25;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.mode[aria-pressed=true]{background:var(--go);color:var(--goink)}.mode[aria-pressed=true] small{color:inherit}
+#daily{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--bg);color:#fff6ee;border-radius:18px;padding:16px 18px;margin-top:22px}
+#daily small{display:block;font-size:15px;opacity:.85}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:56px;text-align:left;font-weight:600;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.row small{display:block;font-weight:500;font-size:14px;color:var(--dim)}
+.sw{flex:none;width:52px;height:30px;border-radius:20px;background:color-mix(in srgb,var(--ink) 28%,transparent);position:relative;transition:background .15s}
+.sw::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;left:3px;top:3px;background:#fff;transition:left .15s}
+[aria-checked=true] .sw{background:var(--go)}[aria-checked=true] .sw::after{left:25px}
+</style>
+<div id="menu">
+  <section id="hero"><h1>Coil</h1><button class="go" id="play">Play</button><p id="pick"></p></section>
+  <section class="sheet"><h2>World</h2><div id="worlds"></div>
+    <h2 style="margin-top:18px">Mode</h2><div id="modes"></div>
+    <button id="daily"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><span><h2>Daily Run</h2><small id="dtext"></small></span></button>
+    <div style="margin-top:14px"><button class="row" id="two" role="switch" aria-checked="false"><span>Two players<small>Take turns on the same board, highest score wins</small></span><i class="sw"></i></button>
+    <button class="row" id="snd" role="switch" aria-checked="true"><span>Sound</span><i class="sw"></i></button>
+    <button class="row" id="openstats"><span>Stats and badges<small id="stext"></small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <p style="margin-top:18px;color:var(--dim);font-size:15px">Swipe, tap the side you want to turn toward, or use arrow keys. Tap a corner twice to loop back.</p>
+  </section>
+</div>
+<style>
+.over{position:absolute;inset:64px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:16px;overflow-y:auto}
+.over h2{font-size:calc(42px*var(--fs));text-shadow:var(--glow)}
+.big{font:400 calc(80px*var(--fs))/1.05 var(--font);text-shadow:var(--glow)}
+.facts{display:flex;gap:32px}.facts b{display:block;font:400 calc(30px*var(--fs))/1.15 var(--font)}
+#won{display:flex;flex-direction:column;gap:6px}#won p{background:var(--go);color:var(--goink);border-radius:20px;padding:6px 16px;font-weight:600}
+#end.garden{justify-content:flex-end;padding-bottom:26px;background:linear-gradient(#0000 45%,#000b 80%)}#end.garden .big{font-size:calc(52px*var(--fs))}
+.btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+#stats{position:absolute;inset:0;overflow-y:auto;touch-action:pan-y;background:var(--panel);color:var(--ink);padding:20px max(16px,calc(50% - 330px)) 40px}
+#stats header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}#stats .alt{background:color-mix(in srgb,var(--ink) 14%,transparent)}
+#bests{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin-bottom:24px}#bests div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}#bests b{font-weight:600}
+#badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0 22px}
+#badges div{padding:12px;border-radius:14px;background:color-mix(in srgb,var(--ink) 8%,transparent);font-weight:600;line-height:1.25;color:var(--dim)}#badges .got{background:var(--go);color:var(--goink)}#badges small{display:block;font-weight:500;font-size:14px}
+</style>
+<section class="over" id="paused" hidden><h2>Paused</h2><button class="go" id="resume">Resume</button><button class="alt" id="quit">End run</button></section>
+<section class="over" id="end" hidden><h2 id="title"></h2><div class="big" id="final"></div><div class="facts"><div><b id="fb"></b>bites</div><div><b id="fc"></b>longest chain</div></div><div id="won"></div><button class="go" id="again">Again</button><div class="btns"><button class="alt" id="home">Menu</button><button class="alt" id="copy">Copy result</button></div></section>
+<section id="stats" hidden><header><h2>Stats</h2><button class="alt" id="closestats">Done</button></header><div id="bests"></div><h2>Badges</h2><div id="badges"></div><button class="alt" id="unlock">Unlock every world</button></section>
+</main>
+<script>
+/*SRC engine.js*/
+</script>
+<script>
+/*SRC sound.js*/
+</script>
+<script>
+/*SRC worlds.js*/
+</script>
+<script>
+/*SRC ui.js*/
+</script>
+</body>
+</html>
