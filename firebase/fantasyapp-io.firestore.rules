@@ -23,6 +23,19 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // ----- Top 250 Club (fantasyapp.io/movies): three lists per group; the 16-character code in the link is the key.
+    // shortcut: no sign-in, so anyone holding the link can edit all three lists; add Google sign-in if links ever spread.
+    match /movienight/{group}/people/{slot} {
+      allow read: if group.matches('^[a-z2-7]{16}$');
+      allow create, update: if group.matches('^[a-z2-7]{16}$') && slot.matches('^[123]$')
+        && request.resource.data.keys().hasOnly(['name', 'seen', 'done'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 20
+        && request.resource.data.seen is list && request.resource.data.seen.size() <= 1000
+        && request.resource.data.done is bool;
+      allow delete: if false;
+    }
+
     // ----- CFB 27 MAC Dynasty hub (fantasyapp.io/dynasty) -----
     function signedIn() { return request.auth != null; }
     function commish() {
