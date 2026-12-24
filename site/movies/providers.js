@@ -1,5 +1,5 @@
 // Written every week by tools/update_providers.py. Do not edit: changes are overwritten. Source: JustWatch via TMDB.
-const PROVIDERS={date:"2026-12-24",films:{
+const PROVIDERS={date:"2026-12-23",films:{
 "0111161":{"sub":[],"tv":[],"free":["YouTube","Tubi"],"lib":[],"rent":["Amazon","Apple TV","Google Play","YouTube","Fandango at Home","Spectrum","Plex"],"buy":["Amazon","Apple TV","Google Play","YouTube","Fandango at Home"]},
 "0068646":{"sub":["Paramount+"],"tv":["fuboTV"],"free":[],"lib":[],"rent":["Amazon","Apple TV","JustWatch","Google Play","YouTube","Fandango at Home","FlixFling","Spectrum"],"buy":["Amazon","Apple TV","Google Play","YouTube","Fandango at Home"]},
 "0468569":{"sub":["HBO Max"],"tv":["YouTube TV"],"free":[],"lib":[],"rent":["Amazon","Apple TV","Google Play","YouTube","Fandango at Home"],"buy":["Amazon","Apple TV","Google Play","YouTube","Fandango at Home"]},
