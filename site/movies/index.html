@@ -142,7 +142,7 @@ thead th{font-weight:500;font-size:16px}tbody th{font-weight:400;color:var(--mut
         <div class="card"><div class="row" style="align-items:end">
           <label class="f">Sort by<select id="sort"><option value="pos">Chart position</option><option value="n">How many of us</option><option value="rating">IMDb rating</option><option value="mins">Runtime</option><option value="year">Release year</option><option value="votes">Number of votes</option><option value="title">Title</option></select></label>
           <button id="dir"></button></div>
-          <div class="row" style="margin-top:12px"><label class="f">Seen by<select id="who"></select></label><label class="f">Genre<select id="genre"></select></label><label class="f">Where<select id="where"><option value="">Anywhere</option><option value="sub">On a subscription</option><option value="free">Free</option><option value="rent">To rent</option><option value="none">Not checked yet</option></select></label></div>
+          <div class="row" style="margin-top:12px"><label class="f">Seen by<select id="who"></select></label><label class="f">Genre<select id="genre"></select></label><label class="f">Where<select id="where"><option value="">Anywhere</option><option value="sub">On a subscription</option><option value="free">Free</option><option value="rent">To rent</option><option value="none">Nowhere right now</option></select></label></div>
         </div>
       </div>
       <div class="card"><p class="mute" id="allCount" aria-live="polite" style="margin:0"></p><ul id="allList"></ul></div>
@@ -157,7 +157,7 @@ thead th{font-weight:500;font-size:16px}tbody th{font-weight:400;color:var(--mut
           <label class="f">Seen by<select id="pMax"><option value="0">None of us</option><option value="1">One of us at most</option><option value="2">Not all of us</option></select></label>
           <label class="f">Runtime<select id="pMins"><option value="999">Any length</option><option value="100">Under 1h 40m</option><option value="120">Under 2 hours</option><option value="150">Under 2h 30m</option></select></label>
           <label class="f">Genre<select id="pGenre"></select></label>
-          <label class="f">Where<select id="pWhere"><option value="">Anywhere</option><option value="sub">On a subscription</option><option value="free">Free</option><option value="rent">To rent</option><option value="none">Not checked yet</option></select></label>
+          <label class="f">Where<select id="pWhere"><option value="">Anywhere</option><option value="sub">On a subscription</option><option value="free">Free</option><option value="rent">To rent</option><option value="none">Nowhere right now</option></select></label>
         </div>
         <div class="card sun" id="pickCard" aria-live="polite"></div>
       </div>
@@ -167,13 +167,14 @@ thead th{font-weight:500;font-size:16px}tbody th{font-weight:400;color:var(--mut
 
   <section id="v-stats" hidden><h1>The numbers</h1><div id="stats"></div></section>
 
-  <p class="sm mute" style="margin:24px 0 0"><button class="link" id="copy">Copy group link</button> IMDb Top 250 as of <span id="chartDate"></span>. Where to watch is for the US, mostly from JustWatch. Check the price before you rent.</p>
+  <p class="sm mute" style="margin:24px 0 0"><button class="link" id="copy">Copy group link</button> IMDb Top 250 as of <span id="chartDate"></span>. Where to watch is for the US, from JustWatch, refreshed every Friday. Check the price before you rent. This page uses the TMDB API but is not endorsed or certified by TMDB.</p>
 </main>
 </div>
 <div id="toast" role="status" hidden></div>
 
 <script src="movies.js"></script>
 <script src="watch.js"></script>
+<script src="providers.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 <script>
@@ -280,12 +281,23 @@ const initials=()=>{const f=people.map(p=>p.name[0].toUpperCase());return people
 function seats(m){const I=initials();return `<span class="seats">${people.map((p,i)=>{const on=p.seen.has(m.id);return `<span class="seat s${p.slot}${on?' on':''}" role="img" aria-label="${esc(p.name)}: ${on?'seen':'not seen'}">${esc(I[i])}</span>`}).join('')}</span>`}
 /* ---------- where to watch ---------- */
 const usd=n=>'$'+n.toFixed(2),svc=l=>l.map(x=>esc(x.name)+(x.price?' '+usd(x.price):'')).join(', ');
-const inPlace=(m,k)=>{const w=WATCH.get(m.id);return !k||(k=='none'?!w:!!w&&(k=='free'?w.free.length+w.lib.length:w[k].length)>0)};
+// the weekly feed says who has it; hand-checked prices and notes from watch.js are laid over it by service name
+const FEED=typeof PROVIDERS=='undefined'?{films:{}}:PROVIDERS,day=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const PLACES=new Map(MOVIES.map(m=>{
+  const f=FEED.films[m.id],w=WATCH.get(m.id);if(!f)return [m.id,w&&{...w,tv:[],priced:w.date}];
+  const lay=k=>f[k].map(name=>({name,price:w?.[k]?.find(x=>x.name==name)?.price})),o={date:FEED.date};
+  for(const k of ['sub','tv','free','lib','rent','buy'])o[k]=lay(k);
+  if([...o.rent,...o.buy].some(x=>x.price))o.priced=w.date;
+  if(w?.note&&Date.now()-new Date(w.date)<30*864e5)o.note=w.note; // notes are about that week, so they expire
+  return [m.id,o]}));
+const has=(w,k)=>!!w&&(k=='free'?w.free.length+w.lib.length:w[k].length)>0;
+const inPlace=(m,k)=>{const w=PLACES.get(m.id);return !k||(k=='none'?!['sub','tv','free','rent','buy'].some(x=>has(w,x)):has(w,k))};
+const few=l=>l.slice(0,2).map(x=>esc(x.name)).join(', ')+(l.length>2?` +${l.length-2}`:'');
 function watch(m,open=''){
-  const w=WATCH.get(m.id);if(!w)return '';
-  const p=w.rent.filter(x=>x.price).map(x=>x.price),sum=[svc(w.sub),w.free.length?'Free on '+svc(w.free):w.lib.length?'Free with a library card':'',w.rent.length?(p.length?'Rent from '+usd(Math.min(...p)):'Rent'):''].filter(Boolean).join(' · ');
-  const rows=[['Subscription',w.sub],['Free with ads',w.free],['Library card',w.lib],['Rent',w.rent],['Buy',w.buy]].filter(x=>x[1].length).map(([k,l])=>`<dt>${k}</dt><dd>${svc(l)}</dd>`).join('');
-  return `<details class="w" ${open}><summary>${sum}</summary><dl>${rows}</dl><p>${w.note?esc(w.note)+' ':''}Checked ${new Date(w.date+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}.</p></details>`;
+  if(inPlace(m,'none'))return '';
+  const w=PLACES.get(m.id),p=w.rent.filter(x=>x.price).map(x=>x.price),sum=[w.sub.length?few(w.sub):w.tv.length?'Live TV':'',w.free.length?'Free on '+few(w.free):w.lib.length?'Free with a library card':'',w.rent.length?(p.length?'Rent from '+usd(Math.min(...p)):'Rent'):w.buy.length?'Buy':''].filter(Boolean).join(' · ');
+  const rows=[['Subscription',w.sub],['Live TV plan',w.tv],['Free with ads',w.free],['Library card',w.lib],['Rent',w.rent],['Buy',w.buy]].filter(x=>x[1].length).map(([k,l])=>`<dt>${k}</dt><dd>${svc(l)}</dd>`).join('');
+  return `<details class="w" ${open}><summary>${sum}</summary><dl>${rows}</dl><p>${w.note?esc(w.note)+' ':''}Checked ${day(w.date)}.${w.priced&&w.priced!=w.date?` Prices from ${day(w.priced)}.`:''}</p></details>`;
 }
 const film=m=>`<li class="m"><div><span class="pos">${m.pos}</span><span><a class="t" href="https://www.imdb.com/title/tt${m.id}/" target="_blank" rel="noopener">${esc(m.title)}</a><span class="d">${meta(m)}</span></span>${seats(m)}${watch(m)}</div></li>`;
 const cnt=m=>seenBy(m).length;
@@ -315,7 +327,7 @@ const pool=()=>MOVIES.filter(m=>inPlace(m,$('pWhere').value)&&cnt(m)<=$('pMax').
 function renderPick(){
   const l=pool(),m=l.find(m=>m.id==pickId);
   $('pickCard').innerHTML=!l.length?'<p>Nothing fits. Loosen a filter.</p>':m?
-    `<p class="mute">Number ${m.pos} on the chart</p><div class="num">${esc(m.title)}</div><p>${meta(m)}${m.cert?' · '+esc(m.cert):''}<br><span class="mute">${m.genres.join(', ')}</span></p><p><a href="https://www.imdb.com/title/tt${m.id}/" target="_blank" rel="noopener">See it on IMDb</a></p>${watch(m,'open')||`<p>Where to watch isn't checked yet. <a href="https://www.justwatch.com/us/search?q=${encodeURIComponent(m.title)}" target="_blank" rel="noopener">Look it up on JustWatch</a></p>`}<div class="row"><button data-roll>Pick again</button><button class="go" data-watched="${m.id}">We watched it</button></div>`
+    `<p class="mute">Number ${m.pos} on the chart</p><div class="num">${esc(m.title)}</div><p>${meta(m)}${m.cert?' · '+esc(m.cert):''}<br><span class="mute">${m.genres.join(', ')}</span></p><p><a href="https://www.imdb.com/title/tt${m.id}/" target="_blank" rel="noopener">See it on IMDb</a></p>${watch(m,'open')||`<p>Not on any US service we can see right now. <a href="https://www.justwatch.com/us/search?q=${encodeURIComponent(m.title)}" target="_blank" rel="noopener">Look it up on JustWatch</a></p>`}<div class="row"><button data-roll>Pick again</button><button class="go" data-watched="${m.id}">We watched it</button></div>`
     :`<div class="num">${plural(l.length,'movie')} to choose from</div><div class="row"><button class="go" data-roll>Pick one for us</button></div>`;
   $('pickList').innerHTML=l.slice(0,15).map(film).join('');
 }

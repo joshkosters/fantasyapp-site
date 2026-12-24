@@ -9,24 +9,27 @@ import collections, datetime, json, os, pathlib, re, sys, time, urllib.error, ur
 HERE = pathlib.Path(__file__).resolve().parent.parent / 'site/movies'
 OUT = HERE / 'providers.js'
 LIBRARY = {'Kanopy', 'Hoopla'}
+LIVE_TV = {'fuboTV', 'YouTube TV', 'Philo', 'FXNow', 'TNT', 'TBS', 'tru TV', 'TCM'}  # need a live TV or cable plan
 RENAME = {'Amazon Video': 'Amazon', 'Amazon Prime Video': 'Prime Video', 'Apple TV Store': 'Apple TV', 'Fandango At Home': 'Fandango at Home',
-          'Fandango at Home Free': 'Fandango at Home', 'Disney Plus': 'Disney+', 'Paramount Plus': 'Paramount+', 'Tubi TV': 'Tubi', 'YouTube Free': 'YouTube',
-          'Peacock Premium': 'Peacock', 'Peacock Premium Plus': 'Peacock', 'Max': 'HBO Max', 'Spectrum On Demand': 'Spectrum', 'hoopla': 'Hoopla'}
+          'Fandango at Home Free': 'Fandango at Home', 'Disney Plus': 'Disney+', 'Tubi TV': 'Tubi', 'YouTube Free': 'YouTube',
+          'Amazon Prime Video Free': 'Prime Video', 'JustWatch TV Store': 'JustWatch', 'JustWatch TV Free': 'JustWatch', 'Google Play Movies': 'Google Play',
+          'Broadway HD': 'BroadwayHD', 'Britbox': 'BritBox', 'Great American Pure Flix': 'Pure Flix', 'VIX': 'ViX', 'Max': 'HBO Max', 'Spectrum On Demand': 'Spectrum', 'hoopla': 'Hoopla'}
 
 
 def tidy(name):
     """One name per service: plan tiers and add-on channels of the same service collapse together."""
     n = re.sub(r'\s+', ' ', name).strip()
-    n = re.sub(r' (Amazon|Apple TV|Roku Premium) Channels?$', '', n)
+    n = re.sub(r' (Amazon|Amzon|Apple TV|Roku Premium) Channels?$', '', n, flags=re.I)
     n = re.sub(r' (Standard |Basic )?with Ads$', '', n)
-    n = re.sub(r' (Essential|Premium)$', '', n) if n.startswith('Paramount') else n
+    n = re.sub(r'^(Paramount|MGM|AMC) Plus\b', r'\1+', n)
+    n = re.sub(r'^(Paramount\+|Peacock|ViX) (Essential|Premium)( Plus)?$', r'\1', n)
     return RENAME.get(n, n)
 
 
 def sort_offers(us):
     names = lambda *kinds: list(dict.fromkeys(tidy(p['provider_name']) for k in kinds for p in sorted(us.get(k, []), key=lambda p: p.get('display_priority', 999))))
     sub, free = names('flatrate'), names('free', 'ads')
-    return {'sub': [n for n in sub if n not in LIBRARY], 'free': [n for n in free if n not in LIBRARY and n not in sub],
+    return {'sub': [n for n in sub if n not in LIBRARY | LIVE_TV], 'tv': [n for n in sub if n in LIVE_TV], 'free': [n for n in free if n not in LIBRARY and n not in sub],
             'lib': sorted(LIBRARY & {*sub, *free}, reverse=True), 'rent': names('rent'), 'buy': names('buy')}
 
 
@@ -54,7 +57,8 @@ def get(imdb, key):
 
 def main():
     key = os.environ.get('TMDB_API_KEY', '').strip() or sys.exit('TMDB_API_KEY is missing.')
-    movies = re.findall(r'^(\d{7,8})\|([^|]+)\|', (HERE / 'movies.js').read_text('utf8'), re.M)
+    movies = re.findall(r'(?:^|`)(\d{7,8})\|([^|]+)\|', (HERE / 'movies.js').read_text('utf8'), re.M)
+    assert len(movies) == 250, f'{len(movies)} movies read from movies.js, expected 250'
     films, missing, raw = {}, [], collections.Counter()
     for imdb, title in movies:
         d = get(imdb, key)
@@ -75,9 +79,9 @@ def main():
 
 def test():
     p = lambda *a: [{'provider_name': n, 'display_priority': i} for i, n in enumerate(a)]
-    got = sort_offers({'flatrate': p('Netflix', 'Netflix Standard with Ads', 'HBO Max Amazon Channel', 'Kanopy'), 'ads': p('Tubi TV'), 'free': p('Tubi TV', 'hoopla'),
+    got = sort_offers({'flatrate': p('Netflix', 'Netflix Standard with Ads', 'HBO Max Amazon Channel', 'MGM Plus Roku Premium Channel', 'MGM+ Amazon Channel', 'Paramount Plus Premium', 'Paramount Plus Essential', 'Starz Apple TV channel', 'fuboTV', 'Kanopy'), 'ads': p('Tubi TV'), 'free': p('Tubi TV', 'hoopla'),
                        'rent': p('Amazon Video', 'Apple TV Store')})
-    assert got == {'sub': ['Netflix', 'HBO Max'], 'free': ['Tubi'], 'lib': ['Kanopy', 'Hoopla'], 'rent': ['Amazon', 'Apple TV'], 'buy': []}, got
+    assert got == {'sub': ['Netflix', 'HBO Max', 'MGM+', 'Paramount+', 'Starz'], 'tv': ['fuboTV'], 'free': ['Tubi'], 'lib': ['Kanopy', 'Hoopla'], 'rent': ['Amazon', 'Apple TV'], 'buy': []}, got
     print('OK')
 
 
