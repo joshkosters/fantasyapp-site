@@ -5,7 +5,7 @@ on:
   schedule:
     - cron: '20 10 * * 5'   # Friday morning (US Eastern), ahead of the weekend
   push:
-    branches: [main, movies-top250]
+    branches: [main]
     paths: [tools/update_providers.py, site/movies/movies.js]
   workflow_dispatch:
 permissions:
@@ -21,6 +21,7 @@ jobs:
       - run: python3 tools/update_providers.py
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          TZ: America/Detroit
       - name: Commit, and deploy if this is the live branch
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
