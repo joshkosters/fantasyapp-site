@@ -1,7 +1,7 @@
 // node tools/lean_selftest.mjs : checks Lean's data and logic (site/lean/core.js)
 import fs from 'node:fs'; import assert from 'node:assert/strict';
 const src = fs.readFileSync(new URL('../site/lean/core.js', import.meta.url), 'utf8');
-const L = new Function(src + ';return {FOODS,RECIPES,AISLES,EX,TYPES,PLAN,CARDIO,EFF,recipeMacros,fmtQty,amounts,addToList,lastSets,readyToProgress,calorieTarget,weightAvg,mergeState,hasNewer,healthWorkout,applyHealth,removeHealth,TIPS,tipFor}')();
+const L = new Function(src + ';return {FOODS,RECIPES,AISLES,EX,TYPES,PLAN,CARDIO,EFF,recipeMacros,fmtQty,amounts,addToList,lastSets,readyToProgress,calorieTarget,weightAvg,mergeState,hasNewer,healthWorkout,applyHealth,removeHealth,TIPS,tipFor,planMonday,planEaten,planRows,planned,shopped}')();
 for (const [k, f] of Object.entries(L.FOODS)) {
   assert(!f[1] || L.AISLES.includes(f[1]), k + ' aisle');
   const est = 4 * f[3] + 4 * f[4] + 9 * f[5];
@@ -37,4 +37,9 @@ L.removeHealth(H, 14); assert(H.d['2026-12-30'].wt === 184 && !H.d['2026-12-30']
 const at = h => new Date(2026, 11, 28, h); assert(L.TIPS.meal.includes(L.tipFor(at(12), 'cal')) && L.TIPS.am.includes(L.tipFor(at(7), 'cal')) && L.TIPS.pm.includes(L.tipFor(at(22), 'cal')));
 for (const k of ['cal', 'lif', 'car', 'res']) assert.equal(new Set(L.TIPS[k].map((_, i) => L.tipFor(at(15), k, i))).size, L.TIPS[k].length);
 assert.notEqual(L.tipFor(at(12), 'cal'), L.tipFor(new Date(2026, 11, 29, 12), 'cal'));
+assert.equal(L.planMonday(new Date(2026, 11, 27)), '2026-12-28'); assert.equal(L.planMonday(new Date(2026, 11, 26)), '2026-12-28'); assert.equal(L.planMonday(new Date(2026, 11, 25)), '2026-12-21');
+const W = { list: {}, wk: { '2026-12-28': { fajitas: { sv: 4 }, shake: { sv: 2 } } }, d: { '2026-12-27': { food: [{ r: 'fajitas', q: 1 }] }, '2026-12-29': { food: [{ r: 'fajitas', q: 1.5 }, { n: 'x' }] }, '2027-01-04': { food: [{ r: 'fajitas', q: 1 }] } } };
+assert.equal(L.planRows(W, '2026-12-28')[0].left, 1.5); assert.equal(L.planned(L.planRows(W, '2026-12-28'), 'm'), 4);
+W.wk['2026-12-21'] = { fajitas: { sv: 4 } }; assert.equal(L.planRows(W, '2026-12-28')[0].left, 2.5); assert.equal(L.planRows(W, '2026-12-21')[0].left, 3);
+const faj = L.RECIPES.find(r => r.id === 'fajitas'); assert(!L.shopped(W, faj)); L.addToList(W.list, faj.ing.filter(i => L.FOODS[i[0]][1] !== 'Spices & oils')); assert(L.shopped(W, faj));
 console.log('lean self-test ok:', L.RECIPES.length, 'recipes,', Object.keys(L.FOODS).length, 'foods');

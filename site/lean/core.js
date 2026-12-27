@@ -345,3 +345,17 @@ const TIPS = {
 const tipPool = (hour, kind) => hour < 10 ? TIPS.am : (hour >= 11 && hour < 13) || (hour >= 17 && hour < 19) ? TIPS.meal : hour >= 20 ? TIPS.pm : TIPS[kind];
 // a new one each day; skip steps through the rest of the pool
 const tipFor = (date, kind, skip = 0) => { const p = tipPool(date.getHours(), kind); return p[(Math.floor(parseKey(dateKey(date)) / 864e5) + skip) % p.length]; };
+
+/* ---------- meal plan: S.wk[monday] = {recipeId: {sv: servings planned, shop: on the shopping list}} ---------- */
+// on a weekend you are planning the week ahead
+const planMonday = date => dateKey(addDays(monday(date), wdi(date) > 4 ? 7 : 0));
+// servings of a recipe logged against a week. Eating it the weekend before counts too, unless that week had it planned
+function planEaten(S, mon, id) {
+  const m = parseKey(mon), from = S.wk[dateKey(addDays(m, -7))]?.[id] ? mon : dateKey(addDays(m, -2)), to = dateKey(addDays(m, 6));
+  let n = 0;
+  for (const [k, d] of Object.entries(S.d)) if (k >= from && k <= to) for (const e of d.food || []) if (e.r === id) n += num(e.q) || 1;
+  return n;
+}
+const planRows = (S, mon) => Object.entries(S.wk[mon] || {}).map(([id, x]) => { const r = RECIPES.find(r => r.id === id); return r && { r, ...x, left: Math.max(0, Math.round((x.sv - planEaten(S, mon, id)) * 100) / 100) }; }).filter(Boolean);
+const planned = (rows, t) => rows.filter(x => x.r.t === t).reduce((a, x) => a + x.sv, 0);
+const shopped = (S, r) => r.ing.every(([k]) => FOODS[k][1] === 'Spices & oils' || S.list[k]);
