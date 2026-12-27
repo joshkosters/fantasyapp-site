@@ -331,3 +331,17 @@ function removeHealth(S, now) {
     S.d[k] = { ...rest, t: now };
   }
 }
+
+/* ---------- tips: the pool depends on the time of day and the kind of workout day ---------- */
+const TIPS = {
+  meal: ['Drink a glass of water before you eat. It can help you feel full sooner.', 'Eat the protein and vegetables first, then the carbs.', 'Slow down. Fullness takes about 20 minutes to catch up with your fork.', 'Fill half your plate with vegetables. It adds a lot of food for few calories.', 'Aim for a palm or two of protein with this meal, about 35 to 50 g.', 'Eating out? Check the menu before you go and pick your meal while you are not hungry.', 'Ask for sauce and dressing on the side. They can add 100 to 300 calories.'],
+  am: ['Weigh in after the bathroom and before breakfast, so the numbers compare fairly.', 'Start with protein. A breakfast with 30 g or more helps hold off snacking later.', 'Have a glass of water before your coffee.', 'Pick tonight\'s dinner now. Deciding while you are full is easier than deciding while you are hungry.', 'One high weigh-in is usually salt, carbs or water. Trust the 7-day average.'],
+  pm: ['Aim for 7 or more hours of sleep. Being short on sleep makes you hungrier the next day.', 'Want a snack? Go for protein first, like Greek yogurt or string cheese.', 'Log tomorrow\'s breakfast idea now, or pull something out of the freezer.', 'Went over today? One day will not undo your week. Eat normally tomorrow and carry on.', 'Drinks count too. A couple of beers can add 300 calories.'],
+  cal: ['Slow reps count for more. Take about 3 seconds on the way down.', 'Stop each set with 1 or 2 good reps left. Clean reps beat grinding.', 'If you hit the top number on every set, move up to the harder version next time.', 'Lifting and calisthenics help you keep muscle while you lose fat, so protect these days.', 'Short on time? Do the first two exercises. A short workout beats a skipped one.'],
+  lif: ['Do a couple of lighter warm-up sets before your first working weight.', 'Add 5 lb once you hit the top reps on every set.', 'Rest a full 2 minutes on the big lifts. You will lift more on the next set.', 'Write down your weights. Beating last time is what builds muscle.'],
+  car: ['Easy cardio should let you talk in full sentences. If you cannot, slow down.', 'Drink an extra 12 to 24 oz today, more if you sweat a lot.', 'No need to eat back the calories your watch says you burned. It often guesses high.', 'New to running? Repeat the run-walk until it feels easy, then move up.'],
+  res: ['Rest days are when you recover and get stronger. A walk is plenty.', 'Good day to cook a batch. Recipes has a Meal prep filter.', 'Keep protein up on rest days too. Your muscles are still rebuilding.', 'Hunger can feel different on rest days. Stick with your usual meals.'],
+};
+const tipPool = (hour, kind) => hour < 10 ? TIPS.am : (hour >= 11 && hour < 13) || (hour >= 17 && hour < 19) ? TIPS.meal : hour >= 20 ? TIPS.pm : TIPS[kind];
+// a new one each day; skip steps through the rest of the pool
+const tipFor = (date, kind, skip = 0) => { const p = tipPool(date.getHours(), kind); return p[(Math.floor(parseKey(dateKey(date)) / 864e5) + skip) % p.length]; };

@@ -1,7 +1,7 @@
 // node tools/lean_selftest.mjs : checks Lean's data and logic (site/lean/core.js)
 import fs from 'node:fs'; import assert from 'node:assert/strict';
 const src = fs.readFileSync(new URL('../site/lean/core.js', import.meta.url), 'utf8');
-const L = new Function(src + ';return {FOODS,RECIPES,AISLES,EX,TYPES,PLAN,CARDIO,EFF,recipeMacros,fmtQty,amounts,addToList,lastSets,readyToProgress,calorieTarget,weightAvg,mergeState,hasNewer,healthWorkout,applyHealth,removeHealth}')();
+const L = new Function(src + ';return {FOODS,RECIPES,AISLES,EX,TYPES,PLAN,CARDIO,EFF,recipeMacros,fmtQty,amounts,addToList,lastSets,readyToProgress,calorieTarget,weightAvg,mergeState,hasNewer,healthWorkout,applyHealth,removeHealth,TIPS,tipFor}')();
 for (const [k, f] of Object.entries(L.FOODS)) {
   assert(!f[1] || L.AISLES.includes(f[1]), k + ' aisle');
   const est = 4 * f[3] + 4 * f[4] + 9 * f[5];
@@ -34,4 +34,7 @@ assert(H.d['2026-12-31'].done && H.d['2026-12-31'].miles === 3 && H.d['2026-12-3
 assert(!H.d['2026-12-28'].done && H.d['2027-01-01'].done); H.d['2026-12-31'].done = false; H.d['2026-12-31'].min = 25; delete H.d['2026-12-31'].minH; L.applyHealth(H, data, 11); assert(!H.d['2026-12-31'].done && H.d['2026-12-31'].min === 25);
 L.applyHealth(H, { workouts: [{ ...run, date: '2027-01-01', id: 'x', cardio: false }] }, 12); H.d['2027-01-01'].done = false; L.applyHealth(H, { workouts: [{ ...run, date: '2027-01-01', id: 'x', cardio: false }, { ...run, date: '2027-01-01', id: 'y', cardio: false }] }, 13); assert(H.d['2027-01-01'].done);
 L.removeHealth(H, 14); assert(H.d['2026-12-30'].wt === 184 && !H.d['2026-12-30'].steps && !H.d['2026-12-31'].wt && !H.d['2026-12-31'].miles && H.d['2026-12-31'].min === 25);
+const at = h => new Date(2026, 11, 28, h); assert(L.TIPS.meal.includes(L.tipFor(at(12), 'cal')) && L.TIPS.am.includes(L.tipFor(at(7), 'cal')) && L.TIPS.pm.includes(L.tipFor(at(22), 'cal')));
+for (const k of ['cal', 'lif', 'car', 'res']) assert.equal(new Set(L.TIPS[k].map((_, i) => L.tipFor(at(15), k, i))).size, L.TIPS[k].length);
+assert.notEqual(L.tipFor(at(12), 'cal'), L.tipFor(new Date(2026, 11, 29, 12), 'cal'));
 console.log('lean self-test ok:', L.RECIPES.length, 'recipes,', Object.keys(L.FOODS).length, 'foods');

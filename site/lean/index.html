@@ -60,6 +60,8 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--mute)}la
 .rec{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;text-align:left;width:100%;background:var(--card);border-radius:18px;padding:14px 16px}
 .rec .num{font-size:30px;text-align:right;color:light-dark(#14305a,#ffc72e)}.rec small{color:var(--mute);font-size:14px}.rec small:last-child{text-align:right}
 .quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.quick button{background:var(--well);padding:8px 14px;font-weight:600;text-align:left;overflow-wrap:anywhere}
+.tip{display:flex;align-items:center;gap:14px;background:light-dark(#fff3cd,#3b3416);padding:12px 16px}.tip p{flex:1;font-weight:500}.tip .link{white-space:nowrap}
+.waterfirst{background:var(--water);padding:10px 10px 10px 16px;min-height:68px}.waterfirst p{font-weight:600}.waterfirst .btn{background:var(--card)}
 /* training */
 .ex{background:var(--card);border-radius:20px;padding:16px}.ex .cue{margin:6px 0 0}
 .sets{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
@@ -87,7 +89,7 @@ video{width:100%;border-radius:18px;background:#000;aspect-ratio:4/3;object-fit:
 </style></head><body>
 <div id="app" class="w"></div><nav aria-label="Main"><div class="w" id="nav"></div></nav>
 <div id="rest" class="rest" hidden></div><div id="sheet" class="sheet" hidden></div><div id="run" hidden></div><div id="gate" hidden></div><p id="st" role="status"></p>
-<script src="core.js?v=2"></script>
+<script src="core.js?v=3"></script>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app');
@@ -102,7 +104,7 @@ const BLANK={t:0,goal:{cal:2100,p:150,water:100,lo:170,hi:175,start:185,ht:'',ag
 const fill=s=>({...BLANK,...s,goal:{...BLANK.goal,...s?.goal}});
 let S=fill({});try{S=fill(JSON.parse(localStorage.getItem('lean')||'{}'))}catch{}
 const today=()=>dateKey(new Date());
-let view='today',sel=today(),sheet=null,rf='all',shopIng=null;
+let view='today',sel=today(),sheet=null,rf='all',tipSkip=0;
 const day=(k=sel)=>S.d[k]||{},typeOf=(k=sel)=>day(k).type||S.plan[wdi(parseKey(k))];
 const put=(patch,k=sel)=>{S.d[k]={...S.d[k],...patch,t:Date.now()};save();render()};
 const eaten=(k=sel)=>sumM((day(k).food||[]).map(entryMacros));
@@ -137,6 +139,7 @@ function vToday(){
   const t=TYPES[typeOf()],d=day(),g=S.goal,w=num(d.water),m=monday(parseKey(sel)),ks=DL.map((_,i)=>dateKey(addDays(m,i))),fed=ks.filter(k=>day(k).food?.length),av=i=>fed.length?R(fed.reduce((a,k)=>a+eaten(k)[i],0)/fed.length):0;
   const tot=(t.ex||[]).reduce((a,e)=>a+e[1],0),sd=setsDone();
   return `${strip()}<div class="stack" style="margin-top:12px">${fuelCard(1)}
+${sel==today()?`<section class="card tip"><p>${tipFor(new Date(),t.k,tipSkip)}</p><button class="link sm" data-a="tip" aria-label="Show another tip">Next tip</button></section>`:''}
 <section class="card k-${t.k}"><div class="row"><div><h2>${t.n}</h2><p class="sm" style="margin-top:4px">${d.done?'Done. Nice work.':t.ex?(sd?`${sd} of ${tot} sets done`:`${t.sub}, ${t.ex.length} exercises`):t.sub}</p></div>${t.k=='res'?'':`<button class="btn glass" data-a="go" data-v="train">${d.done?'View':sd?'Continue':'Start'}</button>`}</div></section>
 <section class="card waterc"><div class="lvl" style="height:${Math.min(100,w/g.water*100)}%"></div><div class="row"><h3>Water</h3><div><span class="num" style="font-size:30px">${w}</span> of ${g.water} oz</div></div><div class="wb"><button data-a="water" data-n="-8" aria-label="Remove 8 ounces">−8</button><button data-a="water" data-n="8">+8 oz</button><button data-a="water" data-n="16">+16 oz</button><button data-a="water" data-n="24">+24 oz</button></div></section>
 ${S.hl?watchCard():''}
@@ -205,7 +208,7 @@ function closeSheet(){stopCam();sh.hidden=true;sh.innerHTML='';sheet=null;docume
 const slotNow=()=>{const h=new Date().getHours();return h<11?'b':h<15?'l':h<17?'s':h<21?'d':'s'};
 
 function openLog(m){sheet={m:m||slotNow()};
-  openSheet('Log food',`<div class="stack"><label class="f">Meal<select data-slot>${Object.entries(SLOTS).map(([k,l])=>`<option value="${k}"${k==sheet.m?' selected':''}>${l}</option>`).join('')}</select></label><input id="q" type="search" placeholder="Search foods and recipes" aria-label="Search foods and recipes" autocomplete="off"><div class="g2"><button class="btn soft" data-a="scan" style="background:var(--card)">${ic(I.scan)} Scan</button><button class="btn soft" data-a="quick" style="background:var(--card)">Type it in</button></div><div class="card" id="res" style="padding:4px 16px"></div></div>`);results('')}
+  openSheet('Log food',`<div class="stack">${sel==today()?'<div class="card waterfirst row"><p>Had a glass of water first?</p><button class="btn soft" data-a="water1">+8 oz</button></div>':''}<label class="f">Meal<select data-slot>${Object.entries(SLOTS).map(([k,l])=>`<option value="${k}"${k==sheet.m?' selected':''}>${l}</option>`).join('')}</select></label><input id="q" type="search" placeholder="Search foods and recipes" aria-label="Search foods and recipes" autocomplete="off"><div class="g2"><button class="btn soft" data-a="scan" style="background:var(--card)">${ic(I.scan)} Scan</button><button class="btn soft" data-a="quick" style="background:var(--card)">Type it in</button></div><div class="card" id="res" style="padding:4px 16px"></div></div>`);results('')}
 function recents(){const by={};for(const k of Object.keys(S.d).sort().slice(-60))for(const e of S.d[k].food||[]){const x=by[e.n]??={e,n:0};x.n++;x.e=e;x.k=k}
   return Object.values(by).sort((a,b)=>b.n-a.n||(b.k>a.k?1:-1)).map(x=>x.e)}
 let resL=[];
@@ -373,6 +376,8 @@ const A={
   hoff:b=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to confirm';return}
     const t=hTok;hTok=null;removeHealth(S,Date.now());S.hl=null;save();render();say('Disconnected');
     if(t)google.accounts.oauth2.revoke(t.v);else open('https://myaccount.google.com/connections','_blank','noopener')},
+  water1:b=>{put({water:num(day().water)+8});b.closest('.waterfirst').innerHTML=`<p>Nice. ${day().water} of ${S.goal.water} oz today.</p>`},
+  tip:()=>{tipSkip++;render();$('[data-a=tip]').focus({preventScroll:true})},
   signout:()=>firebase.auth().signOut(),
 };
 function keepScroll(fn){const y=sh.firstElementChild?.scrollTop||0;fn();sh.firstElementChild.scrollTop=y}
