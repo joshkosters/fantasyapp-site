@@ -1,6 +1,6 @@
 // Lean: offline support. Network first for the page, cache fallback.
-const C = 'lean-v1';
-const CORE = ['/lean/', '/lean/core.js?v=1', '/lean/manifest.webmanifest', '/lean/icon-192.png?v=1', '/lean/icon-180.png?v=1'];
+const C = 'lean-v2';
+const CORE = ['/lean/', '/lean/core.js?v=2', '/lean/manifest.webmanifest', '/lean/icon-192.png?v=1', '/lean/icon-180.png?v=1'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(CORE)).catch(() => {})); });
 self.addEventListener('activate', e => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k.startsWith('lean-') && k !== C) await caches.delete(k);

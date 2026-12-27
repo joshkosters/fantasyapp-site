@@ -6,6 +6,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png?v=1"><link rel="icon" href="icon-192.png?v=1">
 <title>Lean</title>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script async src="https://accounts.google.com/gsi/client"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#e9edf2,#0b1522);--card:light-dark(#fff,#142236);--well:light-dark(#eff2f6,#1c2d45);--ink:light-dark(#10233f,#eef3f9);--mute:light-dark(#5d6b7f,#9cadc3);--line:light-dark(#dce2ea,#2a3d58);--navy:light-dark(#14305a,#1d4178);--maize:#ffc72e;--brick:#c8452c;--water:light-dark(#c4e1f7,#1d4f7c);--waterink:light-dark(#1668a8,#8cc9f5);--accent:light-dark(#14305a,#ffc72e);--onaccent:light-dark(#fff,#10233f);--dark:#10233f}
@@ -86,7 +87,7 @@ video{width:100%;border-radius:18px;background:#000;aspect-ratio:4/3;object-fit:
 </style></head><body>
 <div id="app" class="w"></div><nav aria-label="Main"><div class="w" id="nav"></div></nav>
 <div id="rest" class="rest" hidden></div><div id="sheet" class="sheet" hidden></div><div id="run" hidden></div><div id="gate" hidden></div><p id="st" role="status"></p>
-<script src="core.js?v=1"></script>
+<script src="core.js?v=2"></script>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app');
@@ -128,6 +129,9 @@ function weightCard(){
     ch=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block;margin-top:12px" role="img" aria-label="Weight from ${ys[0]} to ${ys.at(-1)} pounds, goal ${g.lo} to ${g.hi}"><rect x="0" width="${W}" y="${y(g.hi)}" height="${y(g.lo)-y(g.hi)}" rx="6" fill="#ffc72e" opacity=".38"/><text x="8" y="${(y(g.hi)+y(g.lo))/2+4}" font-size="12" font-weight="600" fill="currentColor">Goal ${g.lo}–${g.hi}</text><polyline points="${pts.map(p=>x(p[0]).toFixed(1)+','+y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${x(pts.at(-1)[0])}" cy="${y(ys.at(-1))}" r="5" fill="var(--accent)"/></svg><div class="row mute sm"><span>${fmt(new Date(pts[0][0]))}</span><span>${fmt(new Date(pts.at(-1)[0]))}</span></div>`}
   const msg=avg==null?`Starting around ${g.start} lb, aiming for ${g.lo}–${g.hi}. Weigh in a few mornings a week.`:avg<g.lo?`${r1(avg)} lb average is below your range. Raise your calorie target in Settings.`:avg<=g.hi?`${r1(avg)} lb average. You're in your range. Add about 400 calories a day to hold here.`:`${r1(avg)} lb average over 7 days, ${r1(avg-g.hi)} lb to your range.`;
   return `<section class="card"><h3>Weight</h3><p class="mute sm" style="margin-top:4px">${msg}</p>${ch}<form class="wts" data-form="wt"><input name="wt" type="number" inputmode="decimal" step="0.1" min="80" max="500" required value="${esc(day().wt)}" placeholder="Weight, lb" aria-label="Weight in pounds"><button class="btn soft">Save</button></form></section>`}
+const watchLine=d=>(d.hw||[]).map(w=>`${esc(w.n)}, ${w.min} min${w.miles?`, ${w.miles} mi`:''}`).join('; ');
+const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' hr ago':fmt(new Date(t))};
+function watchCard(){const d=day();return `<section class="card"><div class="row"><div><h3>Watch</h3><p class="mute sm" style="margin-top:4px">${S.hl.at?`Synced ${ago(S.hl.at)}`:'Not synced yet'}</p></div><button class="btn soft" data-a="hsync">Sync</button></div><p style="margin-top:10px"><span class="num" style="font-size:30px">${d.steps?C(d.steps):'–'}</span> steps</p>${d.hw?.length?`<p class="sm mute">${watchLine(d)}</p>`:''}</section>`}
 function setsDone(){const t=TYPES[typeOf()];return(t.ex||[]).reduce((a,[e,n])=>a+Math.min(n,(day().sets?.[e]?.r||[]).filter(Boolean).length),0)}
 function vToday(){
   const t=TYPES[typeOf()],d=day(),g=S.goal,w=num(d.water),m=monday(parseKey(sel)),ks=DL.map((_,i)=>dateKey(addDays(m,i))),fed=ks.filter(k=>day(k).food?.length),av=i=>fed.length?R(fed.reduce((a,k)=>a+eaten(k)[i],0)/fed.length):0;
@@ -135,6 +139,7 @@ function vToday(){
   return `${strip()}<div class="stack" style="margin-top:12px">${fuelCard(1)}
 <section class="card k-${t.k}"><div class="row"><div><h2>${t.n}</h2><p class="sm" style="margin-top:4px">${d.done?'Done. Nice work.':t.ex?(sd?`${sd} of ${tot} sets done`:`${t.sub}, ${t.ex.length} exercises`):t.sub}</p></div>${t.k=='res'?'':`<button class="btn glass" data-a="go" data-v="train">${d.done?'View':sd?'Continue':'Start'}</button>`}</div></section>
 <section class="card waterc"><div class="lvl" style="height:${Math.min(100,w/g.water*100)}%"></div><div class="row"><h3>Water</h3><div><span class="num" style="font-size:30px">${w}</span> of ${g.water} oz</div></div><div class="wb"><button data-a="water" data-n="-8" aria-label="Remove 8 ounces">−8</button><button data-a="water" data-n="8">+8 oz</button><button data-a="water" data-n="16">+16 oz</button><button data-a="water" data-n="24">+24 oz</button></div></section>
+${S.hl?watchCard():''}
 ${weightCard()}
 <section class="card"><h3 style="margin-bottom:12px">This week</h3><div class="stats"><div><b class="num">${ks.filter(k=>day(k).done).length}/${ks.filter(k=>typeOf(k)!='rest').length}</b><span class="mute sm">workouts</span></div><div><b class="num">${C(av(0))}</b><span class="mute sm">avg cal</span></div><div><b class="num">${av(1)}g</b><span class="mute sm">avg protein</span></div><div><b class="num">${ks.filter(k=>num(day(k).water)>=g.water).length}/7</b><span class="mute sm">water days</span></div></div></section></div>`}
 
@@ -161,7 +166,7 @@ ${up?`<div class="up">${x.lb?`You hit ${hi} on every set. Add 5 lb.`:x.v[v+1]?`Y
 <div class="lv">${x.lb?`<input type="number" inputmode="decimal" min="0" step="any" data-w="${e}" value="${esc(w)}" placeholder="Weight, lb" aria-label="Weight for ${esc(x.v[v])}" style="max-width:130px"><button data-a="lv" data-e="${e}" data-n="swap">Swap exercise</button>`:`<button data-a="lv" data-e="${e}" data-n="-1" ${v?'':'disabled'}>Easier</button><button data-a="lv" data-e="${e}" data-n="1" ${x.v[v+1]?'':'disabled'}>Harder</button>`}</div></section>`}).join('')+`<p class="mute sm" style="padding:0 4px">Tap a circle when you finish a set. It fills in the target. Tap again to lower it if you got fewer. Warm up for 5 minutes first, and stop if something hurts.</p>`;
   else if(t.k=='car')body=CARDIO.map(c=>`<section class="ex"><div class="row"><div><h3>${c.n}</h3><p class="mute sm">${c.d}, ${c.s.reduce((a,x)=>a+x[1],0)} min</p></div><button class="btn soft" data-a="run" data-id="${c.id}">Start</button></div><div class="segs">${c.s.map(([e,m])=>`<i class="e-${e}" style="flex:${m}"></i>`).join('')}</div></section>`).join('')+
     `<section class="card"><h3 style="margin-bottom:10px">Log it</h3><div class="g2"><label class="f">Minutes<input type="number" inputmode="decimal" min="0" step="any" data-d="min" value="${esc(d.min)}"></label><label class="f">Miles<input type="number" inputmode="decimal" min="0" step="any" data-d="miles" value="${esc(d.miles)}"></label></div>${d.ses?`<p class="mute sm" style="margin-top:8px">${esc(d.ses)}</p>`:''}</section>`;
-  return `${strip()}<div class="stack" style="margin-top:12px"><section class="card k-${t.k}"><div class="row"><div><h1>${t.n}</h1><p style="margin-top:4px">${t.sub}</p></div>${t.k=='res'?'':`<button class="btn glass" data-a="done" aria-pressed="${!!d.done}">${d.done?'✓ Done':'Finish'}</button>`}</div>${d.ses&&t.k!='car'?`<p class="sm" style="margin-top:10px">Also did: ${esc(d.ses)}</p>`:''}</section>${body}
+  return `${strip()}<div class="stack" style="margin-top:12px"><section class="card k-${t.k}"><div class="row"><div><h1>${t.n}</h1><p style="margin-top:4px">${t.sub}</p></div>${t.k=='res'?'':`<button class="btn glass" data-a="done" aria-pressed="${!!d.done}">${d.done?'✓ Done':'Finish'}</button>`}</div>${d.ses&&t.k!='car'?`<p class="sm" style="margin-top:10px">Also did: ${esc(d.ses)}</p>`:''}${d.hw?.length?`<p class="sm" style="margin-top:10px">From your watch: ${watchLine(d)}</p>`:''}</section>${body}
 <label class="f">Workout for ${low(sel)}<select data-type>${Object.entries(TYPES).map(([k,x])=>`<option value="${k}"${k==ty?' selected':''}>${x.n}</option>`).join('')}</select></label></div>`}
 
 const RT={all:'All',b:'Breakfast',m:'Lunch and dinner',s:'Snacks',q:'25 min or less',batch:'Meal prep',fav:'Favorites'};
@@ -183,6 +188,7 @@ function vSettings(){
 <section class="card stack"><div><h3>Work out my calories</h3><p class="mute sm" style="margin-top:4px">Add your height and age for an estimate that loses about 1 lb a week. It's a starting point: if your 7-day average hasn't moved in 3 weeks, drop 100 to 150.</p></div><div class="g2">${F('ht','Height, inches','placeholder="70"')}${F('age','Age')}</div><button class="btn soft" data-a="calc">Set my targets</button></section>
 <section class="card stack"><h3>Weight goal</h3><div class="g2">${F('lo','From, lb')}${F('hi','To, lb')}</div></section>
 <section class="card stack"><h3>Weekly plan</h3>${DL.map((l,i)=>`<label class="f">${l}<select data-plan="${i}">${Object.entries(TYPES).map(([k,x])=>`<option value="${k}"${S.plan[i]==k?' selected':''}>${x.n}</option>`).join('')}</select></label>`).join('')}</section>
+<section class="card stack"><h3>Google Health</h3><p class="mute sm">Bring in workouts, steps and weight from your Pixel Watch and the Google Health app. Lean reads the last 14 days each time you tap Sync and saves workout names, minutes and miles, daily steps and weight with the rest of your log. Google's health permission also covers things like heart rate, but Lean doesn't read them. Lean can't change anything in Google Health. <a href="/privacy/" target="_blank" rel="noopener">Privacy</a></p>${S.hl?'<div class="g2"><button class="btn soft" data-a="hsync">Sync now</button><button class="btn soft" data-a="hoff">Disconnect</button></div><p class="mute sm">Disconnecting also removes everything Sync added.</p>':'<button class="btn" data-a="hsync">Connect Google Health</button>'}</section>
 <section class="card"><h3>Account</h3><p class="mute sm" style="margin:6px 0 12px">${me?`Signed in as ${esc(me)}. Everything syncs to any device you sign in on.`:'Not signed in. Your log is only on this device.'}</p>${me?'<button class="btn soft" data-a="signout">Sign out</button>':''}</section>
 <p class="mute sm" style="padding:0 4px">Food values are close estimates based on common nutrition data. Brands vary, so scan the barcode when you want exact numbers.</p></div>`}
 
@@ -291,10 +297,40 @@ function step(){if(!G)return;if(!G.paused&&left()<=0&&!next())return;
   $('#ck').textContent=mmss(Math.ceil(left()));$('#pb').style.width=Math.min(100,gone()/total(s)*100)+'%'}
 function endRun(fin){const m=Math.round(gone()/60),n=G.c.n;clearInterval(tick);G=null;awake(false);runEl.hidden=true;runEl.innerHTML='';if(fin)speak('Workout complete. Nice work.');
   if(m){sel=today();const d=day(),own=typeOf()=='cardio'||!(d.done||setsDone()); // a finished lift or push day keeps its label
-    put({min:num(d.min)+m,ses:[d.ses,`${n}, ${m} min`].filter(Boolean).join('; '),...(own?{type:'cardio',...(fin?{done:true}:{})}:{})})}else render()}
+    put({min:num(d.min)+m,minH:0,ses:[d.ses,`${n}, ${m} min`].filter(Boolean).join('; '),...(own?{type:'cardio',...(fin?{done:true}:{})}:{})})}else render()}
 runEl.addEventListener('click',ev=>{const r=ev.target.closest('[data-r]')?.dataset.r;if(!r||!G)return;
   if(r=='pause'){if(G.paused){G.end=Date.now()+G.left*1000;G.paused=false}else{G.left=left();G.paused=true}}
   if(r=='skip'&&!next())return;if(r=='end')return endRun(false);step()});
+
+/* ---------- Google Health: read only, on tap. The access token lives in memory for up to an hour and is never saved ---------- */
+const HS='https://www.googleapis.com/auth/googlehealth.',H_ACT=HS+'activity_and_fitness.readonly',H_WT=HS+'health_metrics_and_measurements.readonly';
+const H_ID='167226428295-2q00bmhedmkrnslmlvfhg8ckkhhtsge6.apps.googleusercontent.com';
+let hTok=null,hBusy=false;
+const hAuth=()=>new Promise((ok,no)=>google.accounts.oauth2.initTokenClient({client_id:H_ID,scope:H_ACT+' '+H_WT,login_hint:me,include_granted_scopes:false,
+  callback:r=>r.error?no({code:r.error}):ok({v:r.access_token,exp:Date.now()+(num(r.expires_in)-60)*1000,scope:r.scope||''}),error_callback:e=>no({code:e.type})}).requestAccessToken({prompt:''}));
+async function hGet(path,body){const r=await fetch('https://health.googleapis.com/v4/users/me/dataTypes/'+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+hTok.v,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});
+  const j=await r.json().catch(()=>({}));if(!r.ok){console.warn('Google Health',path.split('?')[0],r.status,j.error?.message);throw{code:r.status,msg:j.error?.message||''}}return j}
+async function hList(type,field,from,to){const out=[];let pt='';
+  for(let i=0;i<20;i++){const j=await hGet(`${type}/dataPoints?filter=${encodeURIComponent(`${field} >= "${from}" AND ${field} < "${to}"`)}${pt?'&pageToken='+encodeURIComponent(pt):''}`);out.push(...(j.dataPoints||[]));if(!(pt=j.nextPageToken))break}
+  return out}
+async function healthSync(){
+  if(hBusy)return;if(!me)return say('Sign in to Lean first');if(!window.google?.accounts?.oauth2)return say("Google hasn't loaded yet. Check your connection and try again");
+  hBusy=true;
+  try{
+    if(!hTok||hTok.exp<Date.now())hTok=await hAuth();
+    if(!hTok.scope.includes(H_ACT)&&!hTok.scope.includes(H_WT)){hTok=null;return say('No permission given, so nothing was synced')}
+    say('Syncing…');
+    const now=new Date(),a=addDays(now,-13),z=addDays(now,1),from=dateKey(a),to=dateKey(z),civ=d=>({date:{year:d.getFullYear(),month:d.getMonth()+1,day:d.getDate()},time:{}}),act=hTok.scope.includes(H_ACT),wt=hTok.scope.includes(H_WT);
+    const res=await Promise.allSettled([act?hList('exercise','exercise.interval.civil_start_time',from,to):[],act?hGet('steps/dataPoints:dailyRollUp',{range:{start:civ(a),end:civ(z)},windowSizeDays:1}):{},wt?hList('weight','weight.sample_time.civil_time',from,to):[]]);
+    const bad=res.filter(r=>r.status=='rejected').map(r=>r.reason);if(bad.length==3||(bad.length&&bad.some(e=>e?.code==401)))throw bad[0];
+    const[ex,st,ws]=res.map(r=>r.value),steps={},weights={};
+    for(const p of st?.rollupDataPoints||[]){const d=p.civilStartTime?.date,n=num(p.steps?.countSum);if(d&&n)steps[civilKey(d)]=n}
+    for(const p of (ws||[]).sort((x,y)=>String(x.weight?.sampleTime?.physicalTime).localeCompare(String(y.weight?.sampleTime?.physicalTime)))){const t=p.weight?.sampleTime,d=t?.civilTime?.date,k=d?civilKey(d):t?.physicalTime&&dateKey(new Date(t.physicalTime)),lb=r1(num(p.weight?.weightGrams)/453.59237);if(k&&lb>80&&lb<500)weights[k]=lb}
+    const n=applyHealth(S,{workouts:(ex||[]).map(healthWorkout),steps,weights},Date.now());
+    S.hl={at:Date.now()};save();render();say(bad.length?"Synced, but some data didn't come through":n?`Synced. ${n} day${n==1?'':'s'} updated`:'Synced. Nothing new');
+  }catch(e){const c=e?.code;if(c==401)hTok=null;
+    say(c=='popup_closed'||c=='access_denied'?'Not connected':c=='popup_failed_to_open'?'Allow pop-ups for fantasyapp.io, then try again':c==400?'Google Health has no profile for this account yet. Open the Google Health app first':c==401?'Google access expired. Tap Sync again':c?`Google Health error (${c}). Try again later`:"Couldn't reach Google Health")
+  }finally{hBusy=false}}
 
 /* ---------- actions ---------- */
 const A={
@@ -333,6 +369,10 @@ const A={
   run:b=>startRun(b.dataset.id),'rest+':()=>{restEnd+=3e4},rest0:endRest,
   calc:()=>{const g=S.goal,ht=num(g.ht),age=num(g.age);if(ht<48||ht>90||age<18||age>100)return say('Add your height in inches and your age first');
     g.cal=calorieTarget(weightAvg(S.d,today())||g.start,ht,age);g.p=Math.round(g.hi*.85/5)*5;save();render();say(`Set to ${C(g.cal)} calories and ${g.p} g protein`)},
+  hsync:b=>healthSync(b),
+  hoff:b=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to confirm';return}
+    const t=hTok;hTok=null;removeHealth(S,Date.now());S.hl=null;save();render();say('Disconnected');
+    if(t)google.accounts.oauth2.revoke(t.v);else open('https://myaccount.google.com/connections','_blank','noopener')},
   signout:()=>firebase.auth().signOut(),
 };
 function keepScroll(fn){const y=sh.firstElementChild?.scrollTop||0;fn();sh.firstElementChild.scrollTop=y}
@@ -340,14 +380,14 @@ document.addEventListener('click',ev=>{if(ev.target==sh)return closeSheet();cons
 document.addEventListener('input',ev=>{const x=ev.target;if(x.id=='q')results(x.value);if(x.id=='aq'||x.id=='au')amountPreview()});
 document.addEventListener('change',ev=>{const x=ev.target,ds=x.dataset;
   if('slot'in ds){sheet.m=x.value;results($('#q').value)}
-  else if(ds.d)put({[ds.d]:Math.max(0,num(x.value))||''});
+  else if(ds.d)put({[ds.d]:Math.max(0,num(x.value))||'',[ds.d+'H']:0});
   else if(ds.w){const d=day(),e=ds.w,o=d.sets?.[e];put({sets:{...d.sets,[e]:{v:o?.v??verOf(e),r:o?.r||[],w:Math.max(0,num(x.value))}}})}
   else if('type'in ds)put({type:x.value,done:false});
   else if(ds.plan){S.plan[ds.plan]=x.value;save();render()}
   else if(ds.g){const v=Math.max(0,num(x.value));if(!v&&ds.g!='ht'&&ds.g!='age')return render();S.goal[ds.g]=v||'';if(S.goal.lo>S.goal.hi)[S.goal.lo,S.goal.hi]=[S.goal.hi,S.goal.lo];save()}
   else if(ds.got){const i=S.list[ds.got];if(x.checked)i.got=1;else delete i.got;save();render()}});
 document.addEventListener('submit',ev=>{const f=ev.target.dataset.form;if(!f)return;ev.preventDefault();const v=Object.fromEntries(new FormData(ev.target));
-  if(f=='wt'){put({wt:num(v.wt)});say('Weight saved')}
+  if(f=='wt'){put({wt:num(v.wt),wtH:0});say('Weight saved')}
   if(f=='code'){const c=v.code.replace(/\D/g,'');if(c.length>5)lookup(c)}
   if(f=='item'){const n=v.n.trim();if(!n)return;S.list['x_'+n.toLowerCase().replace(/[^a-z0-9]+/g,'_')]={n,a:'Other',q:{}};save();render();$('[name=n]').focus()}
   if(f=='meal'){const n=v.n.trim();if(!n)return;S.meals['m_'+Date.now()]={n,m:sheet.m,sv:Math.max(1,Math.round(num(v.sv))),items:slotFood(sheet.m).map(({n,c,p,b,f})=>({n,c,p,b,f}))};save();render();closeSheet();say(`Saved ${n}`)}

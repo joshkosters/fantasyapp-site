@@ -1,7 +1,7 @@
 // node tools/lean_selftest.mjs : checks Lean's data and logic (site/lean/core.js)
 import fs from 'node:fs'; import assert from 'node:assert/strict';
 const src = fs.readFileSync(new URL('../site/lean/core.js', import.meta.url), 'utf8');
-const L = new Function(src + ';return {FOODS,RECIPES,AISLES,EX,TYPES,PLAN,CARDIO,EFF,recipeMacros,fmtQty,amounts,addToList,lastSets,readyToProgress,calorieTarget,weightAvg,mergeState,hasNewer}')();
+const L = new Function(src + ';return {FOODS,RECIPES,AISLES,EX,TYPES,PLAN,CARDIO,EFF,recipeMacros,fmtQty,amounts,addToList,lastSets,readyToProgress,calorieTarget,weightAvg,mergeState,hasNewer,healthWorkout,applyHealth,removeHealth}')();
 for (const [k, f] of Object.entries(L.FOODS)) {
   assert(!f[1] || L.AISLES.includes(f[1]), k + ' aisle');
   const est = 4 * f[3] + 4 * f[4] + 9 * f[5];
@@ -25,4 +25,13 @@ assert.equal(L.calorieTarget(185, 70, 32), 2100); assert.equal(L.calorieTarget(1
 assert.equal(L.weightAvg({ '2026-12-20': { wt: 190 }, '2026-12-21': { wt: 186 }, '2026-12-27': { wt: '184' } }, '2026-12-27'), 185);
 const a = { t: 5, x: 'a', d: { p: { t: 5, w: 1 }, q: { t: 1 } } }, b = { t: 4, x: 'b', d: { p: { t: 2 }, q: { t: 4, w: 2 }, r: { t: 3 } } }, m = L.mergeState(a, b);
 assert(m.x === 'a' && m.d.p.w === 1 && m.d.q.w === 2 && m.d.r && L.hasNewer(m, b) && !L.hasNewer(b, m));
+const pt = (id, t, date, sec, mm) => ({ name: 'users/me/dataTypes/exercise/dataPoints/' + id, exercise: { exerciseType: t, displayName: t, activeDuration: sec + 's', interval: { startTime: '2026-12-31T12:00:00Z', endTime: '2026-12-31T13:00:00Z', civilStartTime: { date } }, metricsSummary: { distanceMillimeters: mm } } });
+const thu = { year: 2026, month: 12, day: 31 }, run = L.healthWorkout(pt('r', 'RUNNING', thu, 1800, 4828032));
+assert.deepEqual(run, { id: 'r', date: '2026-12-31', n: 'RUNNING', min: 30, miles: 3, cardio: true }); assert.equal(L.healthWorkout({}), null);
+const H = { plan: L.PLAN, d: { '2026-12-30': { wt: 184 } } }, data = { workouts: [run, { ...run, id: 'w', date: '2026-12-28', n: 'Walk' }, { id: 's', date: '2027-01-01', n: 'Weights', min: 40, miles: 0, cardio: false }], steps: { '2026-12-30': 9000 }, weights: { '2026-12-30': 183, '2026-12-31': 182.6 } };
+assert.equal(L.applyHealth(H, data, 9), 4); assert.equal(L.applyHealth(H, data, 10), 0);
+assert(H.d['2026-12-31'].done && H.d['2026-12-31'].miles === 3 && H.d['2026-12-31'].wt === 182.6 && H.d['2026-12-30'].wt === 184 && H.d['2026-12-30'].steps === 9000);
+assert(!H.d['2026-12-28'].done && H.d['2027-01-01'].done); H.d['2026-12-31'].done = false; H.d['2026-12-31'].min = 25; delete H.d['2026-12-31'].minH; L.applyHealth(H, data, 11); assert(!H.d['2026-12-31'].done && H.d['2026-12-31'].min === 25);
+L.applyHealth(H, { workouts: [{ ...run, date: '2027-01-01', id: 'x', cardio: false }] }, 12); H.d['2027-01-01'].done = false; L.applyHealth(H, { workouts: [{ ...run, date: '2027-01-01', id: 'x', cardio: false }, { ...run, date: '2027-01-01', id: 'y', cardio: false }] }, 13); assert(H.d['2027-01-01'].done);
+L.removeHealth(H, 14); assert(H.d['2026-12-30'].wt === 184 && !H.d['2026-12-30'].steps && !H.d['2026-12-31'].wt && !H.d['2026-12-31'].miles && H.d['2026-12-31'].min === 25);
 console.log('lean self-test ok:', L.RECIPES.length, 'recipes,', Object.keys(L.FOODS).length, 'foods');

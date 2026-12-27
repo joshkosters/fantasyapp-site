@@ -290,3 +290,44 @@ function mergeState(a, b) {
   return { ...base, d };
 }
 const hasNewer = (mine, theirs) => num(mine.t) > num(theirs.t) || Object.entries(mine.d).some(([k, v]) => num(v.t) > num(theirs.d?.[k]?.t));
+
+/* ---------- Google Health (read only) ---------- */
+// one watch workout -> {id, date, n, min, miles, cardio}; null if the shape is not what we expect
+const HL_CARDIO = /RUN|WALK|TREADMILL|HIK|BIK|CYCL|SPIN|ELLIPTICAL|ROW|SWIM|STAIR|HIIT|CARDIO|INTERVAL/;
+function healthWorkout(pt) {
+  const e = pt.exercise, iv = e?.interval, d = iv?.civilStartTime?.date;
+  if (!pt.name || !iv?.startTime || !iv.endTime) return null;
+  const min = Math.round((parseFloat(e.activeDuration) || (new Date(iv.endTime) - new Date(iv.startTime)) / 1000) / 60);
+  if (!min) return null;
+  return { id: pt.name.split('/').pop(), date: d ? civilKey(d) : dateKey(new Date(iv.startTime)), n: String(e.displayName || 'Workout').slice(0, 40), min, miles: Math.round(num(e.metricsSummary?.distanceMillimeters) / 16093.44) / 100, cardio: HL_CARDIO.test(e.exerciseType || '') };
+}
+const civilKey = d => d.year + '-' + String(d.month).padStart(2, '0') + '-' + String(d.day).padStart(2, '0');
+// fold synced data into the days; typed-in values win, and running it twice changes nothing. Returns how many days changed.
+function applyHealth(S, { workouts = [], steps = {}, weights = {} }, now) {
+  const by = {};
+  for (const w of workouts) if (w) (by[w.date] ||= []).push(w);
+  let n = 0;
+  for (const k of new Set([...Object.keys(by), ...Object.keys(steps), ...Object.keys(weights)])) {
+    const old = S.d[k] || {}, d = { ...old }, ws = by[k];
+    if (steps[k]) d.steps = steps[k];
+    if (weights[k] && (!old.wt || old.wtH)) { d.wt = weights[k]; d.wtH = 1; }
+    if (ws) {
+      d.hw = ws.map(({ id, n, min, miles }) => ({ id, n, min, miles }));
+      const kind = TYPES[old.type || S.plan[wdi(parseKey(k))]].k, unseen = ws.filter(w => !old.hw?.some(o => o.id === w.id));
+      const car = ws.filter(w => w.cardio), tot = f => Math.round(car.reduce((a, w) => a + w[f], 0) * 100) / 100;
+      if (kind === 'car' && car.length) { if (!old.min || old.minH) { d.min = tot('min'); d.minH = 1; } if (tot('miles') && (!old.miles || old.milesH)) { d.miles = tot('miles'); d.milesH = 1; } }
+      // only a workout we have not seen can tick the day, so un-ticking it by hand sticks; a walk does not count as lifting or calisthenics
+      if (!old.done && kind !== 'res' && unseen.some(w => w.cardio === (kind === 'car'))) d.done = true;
+    }
+    if (JSON.stringify(d) !== JSON.stringify(old)) { S.d[k] = { ...d, t: now }; n++; }
+  }
+  return n;
+}
+// undo everything a sync added
+function removeHealth(S, now) {
+  for (const [k, d] of Object.entries(S.d)) if (d.hw || d.steps || d.wtH || d.minH || d.milesH) {
+    const { hw, steps, wtH, minH, milesH, ...rest } = d;
+    if (wtH) delete rest.wt; if (minH) delete rest.min; if (milesH) delete rest.miles;
+    S.d[k] = { ...rest, t: now };
+  }
+}
