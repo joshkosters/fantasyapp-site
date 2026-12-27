@@ -58,6 +58,7 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--mute)}la
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}.chips button{flex:none;padding:0 16px;background:var(--card);font-weight:600;border-radius:12px}.chips button[aria-pressed=true]{background:var(--accent);color:var(--onaccent)}
 .rec{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;text-align:left;width:100%;background:var(--card);border-radius:18px;padding:14px 16px}
 .rec .num{font-size:30px;text-align:right;color:light-dark(#14305a,#ffc72e)}.rec small{color:var(--mute);font-size:14px}.rec small:last-child{text-align:right}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.quick button{background:var(--well);padding:8px 14px;font-weight:600;text-align:left;overflow-wrap:anywhere}
 /* training */
 .ex{background:var(--card);border-radius:20px;padding:16px}.ex .cue{margin:6px 0 0}
 .sets{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
@@ -96,7 +97,7 @@ const SLOTS={b:'Breakfast',l:'Lunch',d:'Dinner',s:'Snacks'},DL=['Monday','Tuesda
 const fmt=(d,o={month:'short',day:'numeric'})=>d.toLocaleDateString('en-US',o),R=v=>Math.round(num(v)),C=v=>R(v).toLocaleString('en-US'),r1=v=>Math.round(v*10)/10;
 
 /* ---------- state: S.d[date] = {t, food:[{n,c,p,b,f,m}], water, wt, type, sets:{ex:{v,w,r}}, done, min, miles, ses} ---------- */
-const BLANK={t:0,goal:{cal:2100,p:150,water:100,lo:170,hi:175,start:185,ht:'',age:''},plan:[...PLAN],lv:{},list:{},foods:{},fav:{},d:{}};
+const BLANK={t:0,goal:{cal:2100,p:150,water:100,lo:170,hi:175,start:185,ht:'',age:''},plan:[...PLAN],lv:{},list:{},foods:{},meals:{},fav:{},d:{}};
 const fill=s=>({...BLANK,...s,goal:{...BLANK.goal,...s?.goal}});
 let S=fill({});try{S=fill(JSON.parse(localStorage.getItem('lean')||'{}'))}catch{}
 const today=()=>dateKey(new Date());
@@ -137,10 +138,17 @@ function vToday(){
 ${weightCard()}
 <section class="card"><h3 style="margin-bottom:12px">This week</h3><div class="stats"><div><b class="num">${ks.filter(k=>day(k).done).length}/${ks.filter(k=>typeOf(k)!='rest').length}</b><span class="mute sm">workouts</span></div><div><b class="num">${C(av(0))}</b><span class="mute sm">avg cal</span></div><div><b class="num">${av(1)}g</b><span class="mute sm">avg protein</span></div><div><b class="num">${ks.filter(k=>num(day(k).water)>=g.water).length}/7</b><span class="mute sm">water days</span></div></div></section></div>`}
 
+// saved meals: S.meals[id] = {n, m: slot, sv: servings it makes, items:[{n,c,p,b,f}]}
+const mealM=x=>sumM(x.items.map(entryMacros)).map(v=>v/x.sv);
+const usual=s=>Object.entries(S.meals).filter(([,x])=>x.m==s);
+const slotFood=(s,k)=>(day(k).food||[]).filter(e=>e.m==s);
+function quickRow(s){
+  const y=slotFood(s,dateKey(addDays(parseKey(sel),-1))),b=[...usual(s).map(([id,x])=>`<button data-a="meal" data-id="${id}" data-m="${s}">+ ${esc(x.n)}</button>`),...(y.length?[`<button data-a="again" data-m="${s}">Same as the day before</button>`]:[])];
+  return b.length?`<div class="quick">${b.join('')}</div>`:''}
 function vFood(){
   const fd=(day().food||[]).map((e,i)=>({...e,i}));
   return `${strip()}<div class="stack" style="margin-top:12px">${fuelCard()}${Object.entries(SLOTS).map(([s,l])=>{const it=fd.filter(e=>e.m==s);
-  return`<section class="card"><div class="row"><h3>${l}</h3><div class="row">${it.length?`<span class="mute sm">${C(sumM(it.map(entryMacros))[0])} cal</span>`:''}<button class="link" data-a="log" data-m="${s}" aria-label="Add to ${l}">Add</button></div></div>${it.map(e=>`<div class="li"><div class="t">${esc(e.n)}<small>${C(e.c)} cal, ${R(e.p)} g protein</small></div><button class="x" data-a="unlog" data-i="${e.i}" aria-label="Remove ${esc(e.n)}">×</button></div>`).join('')}</section>`}).join('')}</div>`}
+  return`<section class="card"><div class="row"><h3>${l}</h3><div class="row">${it.length?`<span class="mute sm">${C(sumM(it.map(entryMacros))[0])} cal</span>`:''}<button class="link" data-a="log" data-m="${s}" aria-label="Add to ${l}">Add</button></div></div>${it.map(e=>`<div class="li"><div class="t">${esc(e.n)}<small>${C(e.c)} cal, ${R(e.p)} g protein</small></div><button class="x" data-a="unlog" data-i="${e.i}" aria-label="Remove ${esc(e.n)}">×</button></div>`).join('')}${it.length?`<button class="link sm" data-a="savemeal" data-m="${s}">Save as a meal</button>`:quickRow(s)}</section>`}).join('')}</div>`}
 
 function vTrain(){
   const ty=typeOf(),t=TYPES[ty],d=day();
@@ -197,18 +205,24 @@ function recents(){const by={};for(const k of Object.keys(S.d).sort().slice(-60)
 let resL=[];
 function results(q){
   const w=q.toLowerCase().split(/\s+/).filter(Boolean),hit=n=>w.every(x=>n.toLowerCase().includes(x)),all=[
+    ...Object.entries(S.meals).filter(([,x])=>hit(x.n)).sort((a,b)=>(b[1].m==sheet.m)-(a[1].m==sheet.m)).map(([id,x])=>{const m=mealM(x);return{n:x.n,s:`Saved meal, ${C(m[0])} cal, ${R(m[1])} g protein`,meal:id}}),
     ...recents().filter(e=>hit(e.n)).slice(0,q?6:12).map(e=>({n:e.n,s:`${C(e.c)} cal, ${R(e.p)} g protein`,e})),
     ...Object.entries(S.foods).filter(([,f])=>hit(f.n)).map(([id,f])=>({n:f.n,s:`${C(f.c)} cal, ${R(f.p)} g protein, saved`,own:id})),
     ...RECIPES.filter(r=>hit(r.n)).map(r=>{const m=recipeMacros(r);return{n:r.n,s:`Recipe, ${m[0]} cal, ${m[1]} g protein`,r:r.id}}),
     ...Object.entries(FOODS).filter(([k,f])=>f[2]&&f[1]!='Spices & oils'&&hit(f[0])).concat(Object.entries(FOODS).filter(([k,f])=>f[2]&&f[1]=='Spices & oils'&&hit(f[0]))).map(([k,f])=>{const u=Object.keys(f[6])[0],m=foodMacros(k,1,u);return{n:f[0],s:`${C(m[0])} cal, ${R(m[1])} g protein per ${u}`,k}})];
   resL=all.slice(0,40);
-  $('#res').innerHTML=resL.map((x,i)=>`<div class="li"><button class="t" data-a="pick" data-i="${i}">${esc(x.n)}<small>${esc(x.s)}</small></button></div>`).join('')||`<p class="mute" style="padding:14px 0">Nothing matches “${esc(q)}”. Scan the barcode or type in the numbers.</p>`}
+  $('#res').innerHTML=resL.map((x,i)=>`<div class="li"><button class="t" data-a="pick" data-i="${i}">${esc(x.n)}<small>${esc(x.s)}</small></button>${x.meal||x.own?`<button class="x" data-a="forget" data-i="${i}" aria-label="Delete saved ${esc(x.n)}">×</button>`:''}</div>`).join('')||`<p class="mute" style="padding:14px 0">Nothing matches “${esc(q)}”. Scan the barcode or type in the numbers.</p>`}
 // one amount screen for every kind of food: base = macros for 1 of each unit
 function openAmount(n,units,qty=1){const m=sheet?.m||slotNow();sheet={m,n,units,qty,u:Object.keys(units)[0]};
   openSheet(n,`<div class="stack"><div class="g2"><label class="f">Amount<input id="aq" type="number" inputmode="decimal" min="0" step="any" value="${qty}"></label><label class="f">Unit<select id="au">${Object.keys(units).map(u=>`<option>${esc(u)}</option>`).join('')}</select></label></div><section class="card stats" id="am"></section><button class="btn block" data-a="logit">Add to ${SLOTS[m].toLowerCase()}, ${low(sel)}</button></div>`);amountPreview()}
 const amountM=()=>sheet.units[sheet.u].map(v=>v*sheet.qty);
 function amountPreview(){sheet.qty=Math.max(0,num($('#aq').value));sheet.u=$('#au').value;$('#am').innerHTML=['calories','protein','carbs','fat'].map((l,i)=>`<div><b class="num">${C(amountM()[i])}${i?'g':''}</b><span class="mute sm">${l}</span></div>`).join('')}
 function logFood(n,m){const e={n,c:R(m[0]),p:r1(m[1]),b:r1(m[2]),f:r1(m[3]),m:sheet?.m||slotNow()};put({food:[...(day().food||[]),e]});closeSheet();say(`Added ${n}`)}
+const addFoods=(l,m)=>put({food:[...(day().food||[]),...l.map(({n,c,p,b,f})=>({n,c,p,b,f,m}))]});
+function logMeal(id,m){const x=S.meals[id],t=mealM(x);
+  addFoods(x.sv>1?[{n:x.n,c:R(t[0]),p:r1(t[1]),b:r1(t[2]),f:r1(t[3])}]:x.items,m);if(!sh.hidden)closeSheet();say(`Added ${x.n}`)}
+function openSaveMeal(m){const it=slotFood(m);sheet={m};
+  openSheet('Save as a meal',`<form class="stack" data-form="meal"><p class="mute">${it.map(e=>esc(e.n)).join(', ')}</p><label class="f">Name<input name="n" maxlength="60" required value="${m=='s'?'Usual snack':'Usual '+SLOTS[m].toLowerCase()}"></label><label class="f">Servings it makes<input name="sv" type="number" inputmode="numeric" min="1" max="50" step="1" required value="1"></label><p class="mute sm">Leave this at 1 for a meal you eat all of. For a big batch, log everything that went in, then enter how many servings it makes. Adding it later counts one serving.</p><button class="btn block">Save meal</button></form>`)}
 function openQuick(pre={}){const m=sheet?.m||slotNow();sheet={m,code:pre.code};
   openSheet('Type it in',`<form class="stack" data-form="quick"><label class="f">What was it?<input name="n" maxlength="60" required value="${esc(pre.n)}" placeholder="Lunch special"></label><div class="g4">${[['c','Calories'],['p','Protein'],['b','Carbs'],['f','Fat']].map(([k,l])=>`<label class="f">${l}<input name="${k}" type="number" inputmode="decimal" min="0" step="any" ${k=='c'?'required':''} style="padding:0 8px"></label>`).join('')}</div><label class="li" style="border:0"><input type="checkbox" name="keep"${pre.code?' checked':''}> <span>Save for next time</span></label><button class="btn block">Log it</button></form>`)}
 
@@ -290,10 +304,16 @@ const A={
   log:b=>openLog(b.dataset.m),scan:openScan,quick:()=>openQuick(),close:closeSheet,
   unlog:b=>put({food:day().food.filter((_,i)=>i!=b.dataset.i)}),
   pick:b=>{const x=resL[b.dataset.i];
+    if(x.meal)return logMeal(x.meal,sheet.m);
     if(x.e)return openAmount(x.n,{'same as last time':entryMacros(x.e)});
     if(x.own){const f=S.foods[x.own];return openAmount(f.n,{serving:entryMacros(f)})}
     if(x.r)return openAmount(x.n,{serving:recipeMacros(RECIPES.find(r=>r.id==x.r))});
     const us={};for(const u in FOODS[x.k][6])us[u]=foodMacros(x.k,1,u);us.g=foodMacros(x.k,1,Object.keys(us)[0]).map(v=>v/FOODS[x.k][6][Object.keys(us)[0]]);openAmount(x.n,us,us.oz&&Object.keys(us)[0]=='oz'?4:1)},
+  meal:b=>logMeal(b.dataset.id,b.dataset.m),
+  again:b=>{const m=b.dataset.m;addFoods(slotFood(m,dateKey(addDays(parseKey(sel),-1))),m)},
+  savemeal:b=>openSaveMeal(b.dataset.m),
+  forget:b=>{const x=resL[b.dataset.i];if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Delete?';b.className='err sm';return}
+    if(x.meal)delete S.meals[x.meal];else delete S.foods[x.own];save();render();results($('#q').value)},
   logit:()=>{amountPreview();if(!sheet.qty)return $('#aq').focus();logFood(sheet.n,amountM())},
   rf:b=>{rf=b.dataset.k;const x=$('.chips').scrollLeft;render();$('.chips').scrollLeft=x},
   recipe:b=>openRecipe(b.dataset.id),
@@ -319,7 +339,7 @@ function keepScroll(fn){const y=sh.firstElementChild?.scrollTop||0;fn();sh.first
 document.addEventListener('click',ev=>{if(ev.target==sh)return closeSheet();const b=ev.target.closest('[data-a]');if(b)A[b.dataset.a]?.(b)});
 document.addEventListener('input',ev=>{const x=ev.target;if(x.id=='q')results(x.value);if(x.id=='aq'||x.id=='au')amountPreview()});
 document.addEventListener('change',ev=>{const x=ev.target,ds=x.dataset;
-  if('slot'in ds)sheet.m=x.value;
+  if('slot'in ds){sheet.m=x.value;results($('#q').value)}
   else if(ds.d)put({[ds.d]:Math.max(0,num(x.value))||''});
   else if(ds.w){const d=day(),e=ds.w,o=d.sets?.[e];put({sets:{...d.sets,[e]:{v:o?.v??verOf(e),r:o?.r||[],w:Math.max(0,num(x.value))}}})}
   else if('type'in ds)put({type:x.value,done:false});
@@ -330,6 +350,7 @@ document.addEventListener('submit',ev=>{const f=ev.target.dataset.form;if(!f)ret
   if(f=='wt'){put({wt:num(v.wt)});say('Weight saved')}
   if(f=='code'){const c=v.code.replace(/\D/g,'');if(c.length>5)lookup(c)}
   if(f=='item'){const n=v.n.trim();if(!n)return;S.list['x_'+n.toLowerCase().replace(/[^a-z0-9]+/g,'_')]={n,a:'Other',q:{}};save();render();$('[name=n]').focus()}
+  if(f=='meal'){const n=v.n.trim();if(!n)return;S.meals['m_'+Date.now()]={n,m:sheet.m,sv:Math.max(1,Math.round(num(v.sv))),items:slotFood(sheet.m).map(({n,c,p,b,f})=>({n,c,p,b,f}))};save();render();closeSheet();say(`Saved ${n}`)}
   if(f=='quick'){const e={n:v.n.trim()||'Food',c:num(v.c),p:num(v.p),b:num(v.b),f:num(v.f)};if(v.keep)S.foods[sheet.code?'bc_'+sheet.code:'f_'+Date.now()]=e;logFood(e.n,entryMacros(e))}});
 addEventListener('keydown',e=>{if(e.key=='Escape'&&!sh.hidden)closeSheet()});
 // left open overnight: move to the new day when the app comes back
