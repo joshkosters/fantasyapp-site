@@ -386,11 +386,11 @@ const calHit = (c, goal) => c >= goal * .8 && c <= goal * 1.05;
 // per day values, plus avg, hits and "of" for each measure. Today is unfinished: it never lowers a score and stays out of averages once there are other days
 function progress(S, keys, today) {
   const g = S.goal, start = Object.keys(S.d).filter(k => S.d[k].food?.length || S.d[k].water).sort()[0] || today;
-  const days = keys.map(k => { const d = S.d[k] || {}, type = d.type || S.plan[wdi(parseKey(k))]; return { k, type, cal: sumM((d.food || []).map(entryMacros))[0], water: num(d.water), steps: num(d.steps), done: !!d.done, rest: type === 'rest', past: k < today, live: k >= start }; });
+  const days = keys.map(k => { const d = S.d[k] || {}, type = d.type || S.plan[wdi(parseKey(k))]; return { k, type, cal: sumM((d.food || []).map(entryMacros))[0], p: sumM((d.food || []).map(entryMacros))[1], water: num(d.water), steps: num(d.steps), done: !!d.done, rest: type === 'rest', past: k < today, live: k >= start }; });
   const sum = (f, hit, counts, todayCounts) => {
     const seen = days.filter(d => d.k <= today && d[f] > 0), full = seen.filter(d => d.past), a = full.length ? full : seen, of = days.filter(d => d.past ? counts(d) : d.k === today && todayCounts && hit(d[f]));
-    return { avg: a.length ? a.reduce((n, d) => n + d[f], 0) / a.length : 0, hits: of.filter(d => hit(d[f])).length, of: of.length };
+    return { soFar: !full.length && !!seen.length, avg: a.length ? a.reduce((n, d) => n + d[f], 0) / a.length : 0, hits: of.filter(d => hit(d[f])).length, of: of.length };
   };
   const wk = days.filter(d => d.done || (d.past && d.live && !d.rest));
-  return { days, cal: sum('cal', v => calHit(v, g.cal), d => d.cal > 0, false), water: sum('water', v => v >= g.water, d => d.live, true), steps: sum('steps', v => v >= g.steps, d => d.steps > 0, true), work: { hits: wk.filter(d => d.done).length, of: wk.length } };
+  return { days, cal: sum('cal', v => calHit(v, g.cal), d => d.cal > 0, false), p: sum('p', v => v >= g.p, d => d.cal > 0, true), water: sum('water', v => v >= g.water, d => d.live, true), steps: sum('steps', v => v >= g.steps, d => d.steps > 0, true), work: { hits: wk.filter(d => d.done).length, of: wk.length } };
 }

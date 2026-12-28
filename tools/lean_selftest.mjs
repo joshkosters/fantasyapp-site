@@ -50,6 +50,6 @@ assert(!L.isBeer('Non-alcoholic beer') && L.isBeer('Beer'));
 assert.equal(L.periodKeys('month', '2027-02-10').length, 28); assert.deepEqual(L.periodKeys('week', '2027-01-03').filter((_, i) => i % 6 === 0), ['2026-12-28', '2027-01-03']);
 const f = c => [{ c, p: 1, b: 1, f: 1 }], PS = { plan: L.PLAN, goal: { cal: 2000, water: 75, steps: 8000 }, d: { '2026-12-26': { steps: 9000 }, '2026-12-28': { food: f(2000), water: 80, steps: 9000, done: true }, '2026-12-29': { food: f(900), water: 40, steps: 3000 }, '2026-12-31': { food: f(400), water: 75 } } };
 const pr = L.progress(PS, L.periodKeys('week', '2026-12-31'), '2026-12-31');
-assert.deepEqual(pr.cal, { avg: 1450, hits: 1, of: 2 }); assert.deepEqual(pr.water, { avg: 60, hits: 2, of: 4 }); assert.deepEqual(pr.steps, { avg: 6000, hits: 1, of: 2 }); assert.deepEqual(pr.work, { hits: 1, of: 3 });
+assert.deepEqual(pr.cal, { soFar: false, avg: 1450, hits: 1, of: 2 }); assert.deepEqual(pr.water, { soFar: false, avg: 60, hits: 2, of: 4 }); assert.deepEqual(pr.steps, { soFar: false, avg: 6000, hits: 1, of: 2 }); assert.deepEqual(pr.work, { hits: 1, of: 3 });
 assert.equal(L.progress(PS, ['2026-12-31'], '2026-12-31').cal.avg, 400); assert.equal(L.progress({ ...PS, d: {} }, L.periodKeys('week', '2026-12-31'), '2026-12-31').work.of, 0);
 console.log('lean self-test ok:', L.RECIPES.length, 'recipes,', Object.keys(L.FOODS).length, 'foods');
