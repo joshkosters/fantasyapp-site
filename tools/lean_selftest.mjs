@@ -1,7 +1,7 @@
 // node tools/lean_selftest.mjs : checks Lean's data and logic (site/lean/core.js)
 import fs from 'node:fs'; import assert from 'node:assert/strict';
 const src = fs.readFileSync(new URL('../site/lean/core.js', import.meta.url), 'utf8');
-const L = new Function(src + ';return {FOODS,RECIPES,AISLES,EX,TYPES,PLAN,CARDIO,EFF,recipeMacros,fmtQty,amounts,addToList,lastSets,readyToProgress,calorieTarget,weightAvg,mergeState,hasNewer,healthWorkout,applyHealth,removeHealth,TIPS,tipFor,planMonday,planEaten,planRows,planned,shopped,isBeer,beerStatus}')();
+const L = new Function(src + ';return {FOODS,RECIPES,AISLES,EX,TYPES,PLAN,CARDIO,EFF,recipeMacros,fmtQty,amounts,addToList,lastSets,readyToProgress,calorieTarget,weightAvg,mergeState,hasNewer,healthWorkout,applyHealth,removeHealth,TIPS,tipFor,planMonday,planEaten,planRows,planned,shopped,isBeer,beerStatus,periodKeys,progress}')();
 for (const [k, f] of Object.entries(L.FOODS)) {
   assert(!f[1] || L.AISLES.includes(f[1]), k + ' aisle');
   const est = 4 * f[3] + 4 * f[4] + 9 * f[5];
@@ -47,4 +47,9 @@ let bs = L.beerStatus(B, '2026-12-28'); assert(bs.day === 1 && bs.total === 182 
 bs = L.beerStatus(B, '2027-03-29'); assert(bs.past === 91 && bs.slips === 2 && bs.next.n === '120 days' && !bs.over); // across the clock change
 bs = L.beerStatus(B, '2027-06-27'); assert(bs.day === 182 && !bs.over); assert(L.beerStatus(B, '2027-06-28').over); assert.equal(L.beerStatus(B, '2026-12-27'), null);
 assert(!L.isBeer('Non-alcoholic beer') && L.isBeer('Beer'));
+assert.equal(L.periodKeys('month', '2027-02-10').length, 28); assert.deepEqual(L.periodKeys('week', '2027-01-03').filter((_, i) => i % 6 === 0), ['2026-12-28', '2027-01-03']);
+const f = c => [{ c, p: 1, b: 1, f: 1 }], PS = { plan: L.PLAN, goal: { cal: 2000, water: 75, steps: 8000 }, d: { '2026-12-26': { steps: 9000 }, '2026-12-28': { food: f(2000), water: 80, steps: 9000, done: true }, '2026-12-29': { food: f(900), water: 40, steps: 3000 }, '2026-12-31': { food: f(400), water: 75 } } };
+const pr = L.progress(PS, L.periodKeys('week', '2026-12-31'), '2026-12-31');
+assert.deepEqual(pr.cal, { avg: 1450, hits: 1, of: 2 }); assert.deepEqual(pr.water, { avg: 60, hits: 2, of: 4 }); assert.deepEqual(pr.steps, { avg: 6000, hits: 1, of: 2 }); assert.deepEqual(pr.work, { hits: 1, of: 3 });
+assert.equal(L.progress(PS, ['2026-12-31'], '2026-12-31').cal.avg, 400); assert.equal(L.progress({ ...PS, d: {} }, L.periodKeys('week', '2026-12-31'), '2026-12-31').work.of, 0);
 console.log('lean self-test ok:', L.RECIPES.length, 'recipes,', Object.keys(L.FOODS).length, 'foods');

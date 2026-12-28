@@ -372,3 +372,25 @@ function beerStatus(S, today) {
   const next = [...MILES.filter(m => m[0] < total), [total, 'The finish']].find(m => m[0] > past);
   return { total, past, day: Math.min(total, past + 1), over, slips, next: next && { n: next[1], in: next[0] - past } };
 }
+
+/* ---------- progress ---------- */
+// days shown for a period around a date: 1, Monday to Sunday, or the calendar month
+function periodKeys(mode, key) {
+  const d = parseKey(key);
+  if (mode === 'day') return [key];
+  if (mode === 'week') return Array.from({ length: 7 }, (_, i) => dateKey(addDays(monday(d), i)));
+  return Array.from({ length: new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate() }, (_, i) => dateKey(new Date(d.getFullYear(), d.getMonth(), i + 1)));
+}
+// calories are on target from 80% to 105% of the goal, so eating far too little does not count as a win
+const calHit = (c, goal) => c >= goal * .8 && c <= goal * 1.05;
+// per day values, plus avg, hits and "of" for each measure. Today is unfinished: it never lowers a score and stays out of averages once there are other days
+function progress(S, keys, today) {
+  const g = S.goal, start = Object.keys(S.d).filter(k => S.d[k].food?.length || S.d[k].water).sort()[0] || today;
+  const days = keys.map(k => { const d = S.d[k] || {}, type = d.type || S.plan[wdi(parseKey(k))]; return { k, type, cal: sumM((d.food || []).map(entryMacros))[0], water: num(d.water), steps: num(d.steps), done: !!d.done, rest: type === 'rest', past: k < today, live: k >= start }; });
+  const sum = (f, hit, counts, todayCounts) => {
+    const seen = days.filter(d => d.k <= today && d[f] > 0), full = seen.filter(d => d.past), a = full.length ? full : seen, of = days.filter(d => d.past ? counts(d) : d.k === today && todayCounts && hit(d[f]));
+    return { avg: a.length ? a.reduce((n, d) => n + d[f], 0) / a.length : 0, hits: of.filter(d => hit(d[f])).length, of: of.length };
+  };
+  const wk = days.filter(d => d.done || (d.past && d.live && !d.rest));
+  return { days, cal: sum('cal', v => calHit(v, g.cal), d => d.cal > 0, false), water: sum('water', v => v >= g.water, d => d.live, true), steps: sum('steps', v => v >= g.steps, d => d.steps > 0, true), work: { hits: wk.filter(d => d.done).length, of: wk.length } };
+}

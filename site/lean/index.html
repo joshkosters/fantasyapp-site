@@ -63,6 +63,16 @@ label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--mute)}la
 .tip{display:flex;align-items:center;gap:14px;background:light-dark(#fff3cd,#3b3416);padding:12px 16px}.tip p{flex:1;font-weight:500}.tip .link{white-space:nowrap}
 .waterfirst{background:var(--water);padding:10px 10px 10px 16px;min-height:68px}.waterfirst p{font-weight:600}.waterfirst .btn{background:var(--card)}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card);border-radius:16px;padding:4px}.seg button{border-radius:12px;font-weight:700;color:var(--mute)}.seg button[aria-pressed=true]{background:var(--accent);color:var(--onaccent)}summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer;color:light-dark(#1b5aa6,#9cc7f7)}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.g3 .btn{padding:0 6px}
+.seg.three{grid-template-columns:repeat(3,1fr)}
+.pn{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center}.pn button{font-size:24px}.pn button:disabled{opacity:.3}
+.pv{font-size:36px}.plot{position:relative;height:120px;display:flex;gap:2px;margin-top:14px;border-bottom:1px solid var(--line)}
+.plot button{flex:1;min-width:0;min-height:0;height:100%;border-radius:0;display:flex;align-items:flex-end;justify-content:center}.plot i{display:block;width:min(24px,100%);border-radius:4px 4px 0 0;background:light-dark(#9fb3cd,#5b7599)}.plot i.hit{background:var(--accent)}.plot i.over{background:light-dark(#c8452c,#f0785f)}
+.plot i.live{background:none;border:2px dashed light-dark(#6c85a6,#8ba6cc);border-bottom:0}.plot button[aria-pressed=true]{background:var(--well)}.plot button:focus-visible{outline-offset:-2px}
+.plot .goal{position:absolute;left:0;right:0;border-top:2px dashed light-dark(#5d6b7f,#9cadc3);pointer-events:none}.plot .goal span{position:absolute;right:0;bottom:3px;font-size:12px;font-weight:600;color:var(--mute);background:var(--card);padding:0 4px;border-radius:4px}
+.xl{display:flex;gap:2px;font-size:12px;color:var(--mute);margin-top:4px}.xl span{flex:1;min-width:0;text-align:center;white-space:nowrap;overflow:visible}.xl .now{color:var(--ink);font-weight:700}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin-top:10px}.key span{display:flex;align-items:center;gap:6px}.key i{width:12px;height:12px;border-radius:3px}.key i.dot{border-radius:50%}
+.cal7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:12px;justify-items:center;font-size:12px;color:var(--mute)}.cal7 button{width:min(40px,100%);aspect-ratio:1;min-width:0;min-height:0;border-radius:50%;font:700 17px/1 'Barlow Condensed',Figtree;color:var(--mute)}.cal7 .done{background:var(--accent);color:var(--onaccent)}.cal7 .miss{border:2px solid light-dark(#9aa8ba,#5d7494)}.cal7 button[aria-pressed=true]{outline:3px solid var(--maize);outline-offset:1px}
+.tb{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.tb th,.tb td{text-align:right;padding:8px 4px;border-top:1px solid var(--line);font-weight:500}.tb th:first-child,.tb td:first-child{text-align:left}.tb thead th{border:0;color:var(--mute);font-weight:600}
 /* training */
 .ex{background:var(--card);border-radius:20px;padding:16px}.ex .cue{margin:6px 0 0}
 .sets{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
@@ -90,22 +100,22 @@ video{width:100%;border-radius:18px;background:#000;aspect-ratio:4/3;object-fit:
 </style></head><body>
 <div id="app" class="w"></div><nav aria-label="Main"><div class="w" id="nav"></div></nav>
 <div id="rest" class="rest" hidden></div><div id="sheet" class="sheet" hidden></div><div id="run" hidden></div><div id="gate" hidden></div><p id="st" role="status"></p>
-<script src="core.js?v=5"></script>
+<script src="core.js?v=6"></script>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ic=(p)=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
-const I={today:'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',food:'<path d="M3 11h18a9 9 0 0 1-18 0zM8 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4"/>',train:'<path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"/>',recipes:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',gear:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',scan:'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 9v6M12 9v6M16 9v6"/>'};
+const I={chart:'<path d="M5 20v-7M12 20V5M19 20v-10"/>',today:'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',food:'<path d="M3 11h18a9 9 0 0 1-18 0zM8 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4"/>',train:'<path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"/>',recipes:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',gear:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',scan:'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 9v6M12 9v6M16 9v6"/>'};
 const SLOTS={b:'Breakfast',l:'Lunch',d:'Dinner',s:'Snacks'},DL=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const fmt=(d,o={month:'short',day:'numeric'})=>d.toLocaleDateString('en-US',o),R=v=>Math.round(num(v)),C=v=>R(v).toLocaleString('en-US'),r1=v=>Math.round(v*10)/10;
 
 /* ---------- state: S.d[date] = {t, food:[{n,c,p,b,f,m}], water, wt, type, sets:{ex:{v,w,r}}, done, min, miles, ses} ---------- */
-const BLANK={t:0,goal:{cal:2100,p:150,water:100,lo:170,hi:175,start:185,ht:'',age:'',mb:7,mm:14},beer:{from:'2026-12-28',to:'2027-06-28'},wk:{},plan:[...PLAN],lv:{},list:{},foods:{},meals:{},fav:{},d:{}};
+const BLANK={t:0,goal:{cal:2100,p:150,water:100,steps:8000,lo:170,hi:175,start:185,ht:'',age:'',mb:7,mm:14},beer:{from:'2026-12-28',to:'2027-06-28'},wk:{},plan:[...PLAN],lv:{},list:{},foods:{},meals:{},fav:{},d:{}};
 const fill=s=>({...BLANK,...s,goal:{...BLANK.goal,...s?.goal}});
 let S=fill({});try{S=fill(JSON.parse(localStorage.getItem('lean')||'{}'))}catch{}
 const today=()=>dateKey(new Date());
-let view='today',sel=today(),sheet=null,rf='all',tipSkip=0,rv='all',pw=null;
+let view='today',sel=today(),sheet=null,rf='all',tipSkip=0,rv='all',pw=null,pm='week',pk=today(),pd=null;
 const day=(k=sel)=>S.d[k]||{},typeOf=(k=sel)=>day(k).type||S.plan[wdi(parseKey(k))];
 const put=(patch,k=sel)=>{S.d[k]={...S.d[k],...patch,t:Date.now()};save();render()};
 const eaten=(k=sel)=>sumM((day(k).food||[]).map(entryMacros));
@@ -152,7 +162,7 @@ ${sel==today()?`<section class="card tip"><p>${tipFor(new Date(),t.k,tipSkip)}</
 ${beerCard()}
 ${S.hl?watchCard():''}
 ${weightCard()}
-<section class="card"><h3 style="margin-bottom:12px">This week</h3><div class="stats"><div><b class="num">${ks.filter(k=>day(k).done).length}/${ks.filter(k=>typeOf(k)!='rest').length}</b><span class="mute sm">workouts</span></div><div><b class="num">${C(av(0))}</b><span class="mute sm">avg cal</span></div><div><b class="num">${av(1)}g</b><span class="mute sm">avg protein</span></div><div><b class="num">${ks.filter(k=>num(day(k).water)>=g.water).length}/7</b><span class="mute sm">water days</span></div></div></section></div>`}
+<section class="card"><div class="row" style="margin-bottom:8px"><h3>This week</h3><button class="link" data-a="go" data-v="progress">See progress</button></div><div class="stats"><div><b class="num">${ks.filter(k=>day(k).done).length}/${ks.filter(k=>typeOf(k)!='rest').length}</b><span class="mute sm">workouts</span></div><div><b class="num">${C(av(0))}</b><span class="mute sm">avg cal</span></div><div><b class="num">${av(1)}g</b><span class="mute sm">avg protein</span></div><div><b class="num">${ks.filter(k=>num(day(k).water)>=g.water).length}/7</b><span class="mute sm">water days</span></div></div></section></div>`}
 
 // saved meals: S.meals[id] = {n, m: slot, sv: servings it makes, items:[{n,c,p,b,f}]}
 const mealM=x=>sumM(x.items.map(entryMacros)).map(v=>v/x.sv);
@@ -206,7 +216,7 @@ ${got.length?`<section class="card"><div class="row"><h3>In the cart</h3><button
 
 function vSettings(){
   const g=S.goal,F=(k,l,x='')=>`<label class="f">${l}<input type="number" inputmode="decimal" min="0" step="any" data-g="${k}" value="${esc(g[k])}" ${x}></label>`;
-  return `<div class="stack"><section class="card stack"><h3>Daily targets</h3><div class="g2">${F('cal','Calories')}${F('p','Protein, g')}${F('water','Water, oz')}</div></section>
+  return `<div class="stack"><section class="card stack"><h3>Daily targets</h3><div class="g2">${F('cal','Calories')}${F('p','Protein, g')}${F('water','Water, oz')}${F('steps','Steps')}</div></section>
 <section class="card stack"><div><h3>Work out my calories</h3><p class="mute sm" style="margin-top:4px">Add your height and age for an estimate that loses about 1 lb a week. It's a starting point: if your 7-day average hasn't moved in 3 weeks, drop 100 to 150.</p></div><div class="g2">${F('ht','Height, inches','placeholder="70"')}${F('age','Age')}</div><button class="btn soft" data-a="calc">Set my targets</button></section>
 <section class="card stack"><div><h3>Weight</h3><p class="mute sm" style="margin-top:4px">Your goal is a range, so normal day-to-day swings still count.</p></div>${F('start','Starting weight, lb')}<div class="g2">${F('lo','Goal, lowest lb')}${F('hi','Goal, highest lb')}</div></section>
 <section class="card stack"><div><h3>No beer</h3><p class="mute sm" style="margin-top:4px">Clear either date to hide it from Today.</p></div><div class="g2"><label class="f">Start<input type="date" data-beer="from" value="${esc(S.beer.from)}"></label><label class="f">Finish<input type="date" data-beer="to" value="${esc(S.beer.to)}"></label></div></section>
@@ -215,10 +225,37 @@ function vSettings(){
 <section class="card"><h3>Account</h3><p class="mute sm" style="margin:6px 0 12px">${me?`Signed in as ${esc(me)}. Everything syncs to any device you sign in on.`:'Not signed in. Your log is only on this device.'}</p>${me?'<button class="btn soft" data-a="signout">Sign out</button>':''}</section>
 <p class="mute sm" style="padding:0 4px">Food values are close estimates based on common nutrition data. Brands vary, so scan the barcode when you want exact numbers.</p></div>`}
 
+/* ---------- progress ---------- */
+const wd=k=>fmt(parseKey(k),{weekday:'short',month:'short',day:'numeric'});
+function plot(P,f,goal,cls,unit){
+  const ds=P.days,top=Math.max(goal*1.2,...ds.map(d=>d[f]))||1,wk=ds.length==7;
+  return `<div class="plot">${ds.map(d=>`<button data-a="pd" data-k="${d.k}" aria-pressed="${pd==d.k}" ${d.k>today()?'disabled':''} aria-label="${wd(d.k)}, ${d[f]?C(d[f])+' '+unit:'nothing logged'}"><i class="${d[f]?cls(d[f])||(d.k==today()?'live':''):''}" style="height:${d[f]?Math.max(2,d[f]/top*100):0}%"></i></button>`).join('')}<div class="goal" style="bottom:${goal/top*100}%"><span>Goal ${C(goal)}</span></div></div>
+<div class="xl" aria-hidden="true">${ds.map((d,i)=>`<span class="${d.k==today()?'now':''}">${wk?DL[i][0]:i%7==0?i+1:''}</span>`).join('')}</div>`}
+function pCard(P,title,f,goal,unit,score,cls,key){
+  const s=P[f],d=pd&&P.days.find(x=>x.k==pd),any=P.days.some(x=>x[f]);
+  if(!any)return `<section class="card"><h3>${title}</h3><p class="mute sm" style="margin-top:6px">${f=='steps'&&!S.hl?'Steps come from your Pixel Watch. Connect Google Health in Settings to see them here.':'Nothing here for these dates.'}</p></section>`;
+  return `<section class="card"><div class="row"><h3>${title}</h3><span class="mute sm">${s.of?score(s):''}</span></div><p style="margin-top:6px"><span class="num pv">${d?d[f]?C(d[f]):'–':C(s.avg)}</span> ${unit} <span class="mute sm">${d?wd(d.k)+(d.k==today()?', so far':''):'average a day'}</span></p>${plot(P,f,goal,cls,unit)}${key||''}</section>`}
+const sw=(c,l,dot='')=>`<span><i class="${dot}" style="${c}"></i>${l}</span>`,BG={hit:'background:var(--accent)',off:'background:light-dark(#9fb3cd,#5b7599)',over:'background:light-dark(#c8452c,#f0785f)'};
+function vProgress(){
+  const ks=periodKeys(pm,pk),P=progress(S,ks,today()),g=S.goal,last=ks.at(-1)>=today();
+  const label=pm=='day'?when(pk):pm=='week'?`${fmt(parseKey(ks[0]))} to ${fmt(parseKey(ks[6]))}`:fmt(parseKey(pk),{month:'long',year:'numeric'});
+  const top=`<div class="seg three" role="group" aria-label="Period">${[['day','Day'],['week','Week'],['month','Month']].map(([k,l])=>`<button data-a="pm" data-k="${k}" aria-pressed="${pm==k}">${l}</button>`).join('')}</div><div class="pn"><button data-a="pmove" data-n="-1" aria-label="Earlier">‹</button><h2>${label}</h2><button data-a="pmove" data-n="1" aria-label="Later" ${last?'disabled':''}>›</button></div>`;
+  if(pm=='day'){const d=P.days[0],t=TYPES[d.type],so=pk==today()?' so far':'',line=(l,v,goal,u,cls,note)=>`<section class="card"><div class="row"><h3>${l}</h3><span class="mute sm">${note}</span></div><p style="margin:6px 0 10px"><span class="num pv">${v?C(v):'–'}</span> <span class="mute">of ${C(goal)} ${u}${so}</span></p>${bar(v,goal,cls)}</section>`;
+    return `<div class="stack">${top}${line('Calories',d.cal,g.cal,'cal',d.cal>g.cal*1.05?'over':'',!d.cal?'Nothing logged':d.cal>g.cal*1.05?`${C(d.cal-g.cal)} over`:calHit(d.cal,g.cal)?'On target':`${C(g.cal-d.cal)} under`)}${line('Water',d.water,g.water,'oz','',d.water>=g.water?'Goal met':`${g.water-d.water} oz to go`)}${line('Steps',d.steps,g.steps,'steps','',d.steps>=g.steps?'Goal met':d.steps?`${C(g.steps-d.steps)} to go`:S.hl?'Not synced yet':'Not connected')}<section class="card"><div class="row"><h3>Workout</h3><span class="mute sm">${d.done?'✓ Done':d.rest?'Rest day':d.past?'Not done':'Not done yet'}</span></div><p style="margin-top:6px"><span class="num" style="font-size:28px">${t.n}</span></p>${day(pk).hw?.length?`<p class="mute sm">${watchLine(day(pk))}</p>`:''}</section></div>`}
+  const pad=pm=='month'?wdi(parseKey(ks[0])):0,sd=pd&&P.days.find(x=>x.k==pd);
+  return `<div class="stack">${top}
+${pCard(P,'Calories','cal',g.cal,'cal',s=>`On target ${s.hits} of ${s.of} day${s.of==1?'':'s'}`,v=>v>g.cal*1.05?'over':calHit(v,g.cal)?'hit':'',`<div class="key">${sw(BG.hit,'On target')}${sw(BG.over,'Over')}${sw(BG.off,'Well under')}</div>`)}
+${pCard(P,'Water','water',g.water,'oz',s=>`Goal met ${s.hits} of ${s.of} day${s.of==1?'':'s'}`,v=>v>=g.water?'hit':'')}
+<section class="card"><div class="row"><h3>Workouts</h3><span class="mute sm">${P.work.of?`${P.work.hits} of ${P.work.of} done`:'None due yet'}</span></div>${sd?`<p style="margin-top:6px"><b>${TYPES[sd.type].n}</b> <span class="mute sm">${wd(sd.k)}, ${sd.done?'done':sd.rest?'rest':sd.past?'not done':'not done yet'}</span></p>`:''}
+<div class="cal7">${DL.map(l=>`<span aria-hidden="true">${l[0]}</span>`).join('')}${'<span></span>'.repeat(pad)}${P.days.map(d=>`<button data-a="pd" data-k="${d.k}" class="${d.done?'done':d.past&&d.live&&!d.rest?'miss':''}" aria-pressed="${pd==d.k}" aria-label="${wd(d.k)}, ${TYPES[d.type].n}, ${d.done?'done':d.rest?'rest':d.past?'not done':'coming up'}" ${d.k>today()?'disabled':''}>${parseKey(d.k).getDate()}</button>`).join('')}</div><div class="key">${sw(BG.hit,'Done','dot')}${sw('border:2px solid light-dark(#9aa8ba,#5d7494)','Missed','dot')}</div></section>
+${pCard(P,'Steps','steps',g.steps,'steps',s=>`Goal met ${s.hits} of ${s.of} day${s.of==1?'':'s'}`,v=>v>=g.steps?'hit':'')}
+<p class="mute sm" style="padding:0 4px">Tap any day to see its numbers. Calories count as on target from ${C(g.cal*.8)} to ${C(g.cal*1.05)}.</p>
+<details class="card" style="padding:6px 18px"><summary>Show as a table</summary><table class="tb"><thead><tr><th scope="col">Day</th><th scope="col">Cal</th><th scope="col">Water</th><th scope="col">Steps</th><th scope="col">Workout</th></tr></thead><tbody>${P.days.filter(d=>d.k<=today()).reverse().map(d=>`<tr><td>${wd(d.k)}</td><td>${d.cal?C(d.cal):'–'}</td><td>${d.water||'–'}</td><td>${d.steps?C(d.steps):'–'}</td><td>${d.done?'Done':d.rest?'Rest':'–'}</td></tr>`).join('')}</tbody></table></details></div>`}
+
 const VIEWS={today:['Today',vToday],food:['Food',vFood],train:['Train',vTrain],recipes:['Recipes',vRecipes],list:['List',vList]};
 function render(){
   const n=Object.values(S.list).filter(x=>!x.got).length,dated=['today','food','train'].includes(view);
-  app.innerHTML=`<header class="hd row"><h1>${view=='settings'?'Settings':dated?when(sel):view=='list'?'Shopping list':'Recipes'}</h1><button class="av" data-a="go" data-v="${view=='settings'?'today':'settings'}" aria-label="${view=='settings'?'Close settings':'Settings'}">${view=='settings'?'<span style="font-size:24px">×</span>':ic(I.gear)}</button></header><main>${view=='settings'?vSettings():VIEWS[view][1]()}</main>`;
+  app.innerHTML=`<header class="hd row"><h1>${view=='progress'?'Progress':view=='settings'?'Settings':dated?when(sel):view=='list'?'Shopping list':'Recipes'}</h1>${view=='settings'||view=='progress'?`<button class="av" data-a="go" data-v="today" aria-label="Close ${view}"><span style="font-size:24px">×</span></button>`:`<div style="display:flex;gap:8px"><button class="av" data-a="go" data-v="progress" aria-label="Progress">${ic(I.chart)}</button><button class="av" data-a="go" data-v="settings" aria-label="Settings">${ic(I.gear)}</button></div>`}</header><main>${view=='settings'?vSettings():view=='progress'?vProgress():VIEWS[view][1]()}</main>`;
   $('#nav').innerHTML=Object.entries(VIEWS).map(([k,[l]])=>`<button data-a="go" data-v="${k}"${view==k?' aria-current="page"':''}>${ic(I[k])}${l}${k=='list'&&n?`<em>${n}</em>`:''}</button>`).join('')}
 
 /* ---------- sheets ---------- */
@@ -359,7 +396,9 @@ async function healthSync(){
 
 /* ---------- actions ---------- */
 const A={
-  go:b=>{view=b.dataset.v;render();scrollTo(0,0)},
+  go:b=>{view=b.dataset.v;if(view=='progress'){pk=today();pd=null}render();scrollTo(0,0)},
+  pm:b=>{pm=b.dataset.k;if(pd)pk=pd;pd=null;render()},pd:b=>{pd=pd==b.dataset.k?null:b.dataset.k;const y=scrollY,c=b.closest('.plot,.cal7').className,i=[...document.querySelectorAll('.'+c)].indexOf(b.closest('.'+c));render();scrollTo(0,y);document.querySelectorAll('.'+c)[i]?.querySelector(`[data-k="${b.dataset.k}"]`)?.focus({preventScroll:true})},
+  pmove:b=>{const d=parseKey(pk),n=+b.dataset.n;pk=dateKey(pm=='month'?new Date(d.getFullYear(),d.getMonth()+n,1):addDays(d,n*(pm=='week'?7:1)));if(pk>today())pk=today();pd=null;render()},
   day:b=>{sel=b.dataset.k;render()},week:b=>{sel=dateKey(addDays(parseKey(sel),+b.dataset.n));render()},
   water:b=>put({water:Math.max(0,num(day().water)+ +b.dataset.n)}),
   log:b=>openLog(b.dataset.m),scan:openScan,quick:()=>openQuick(),close:closeSheet,
