@@ -1,7 +1,7 @@
 // node tools/lean_selftest.mjs : checks Lean's data and logic (site/lean/core.js)
 import fs from 'node:fs'; import assert from 'node:assert/strict';
 const src = fs.readFileSync(new URL('../site/lean/core.js', import.meta.url), 'utf8');
-const L = new Function(src + ';return {FOODS,RECIPES,AISLES,EX,TYPES,PLAN,CARDIO,EFF,recipeMacros,fmtQty,amounts,addToList,lastSets,readyToProgress,calorieTarget,weightAvg,mergeState,hasNewer,healthWorkout,applyHealth,removeHealth,TIPS,tipFor,planMonday,planEaten,planRows,planned,shopped}')();
+const L = new Function(src + ';return {FOODS,RECIPES,AISLES,EX,TYPES,PLAN,CARDIO,EFF,recipeMacros,fmtQty,amounts,addToList,lastSets,readyToProgress,calorieTarget,weightAvg,mergeState,hasNewer,healthWorkout,applyHealth,removeHealth,TIPS,tipFor,planMonday,planEaten,planRows,planned,shopped,isBeer,beerStatus}')();
 for (const [k, f] of Object.entries(L.FOODS)) {
   assert(!f[1] || L.AISLES.includes(f[1]), k + ' aisle');
   const est = 4 * f[3] + 4 * f[4] + 9 * f[5];
@@ -42,4 +42,9 @@ const W = { list: {}, wk: { '2026-12-28': { fajitas: { sv: 4 }, shake: { sv: 2 }
 assert.equal(L.planRows(W, '2026-12-28')[0].left, 1.5); assert.equal(L.planned(L.planRows(W, '2026-12-28'), 'm'), 4);
 W.wk['2026-12-21'] = { fajitas: { sv: 4 } }; assert.equal(L.planRows(W, '2026-12-28')[0].left, 2.5); assert.equal(L.planRows(W, '2026-12-21')[0].left, 3);
 const faj = L.RECIPES.find(r => r.id === 'fajitas'); assert(!L.shopped(W, faj)); L.addToList(W.list, faj.ing.filter(i => L.FOODS[i[0]][1] !== 'Spices & oils')); assert(L.shopped(W, faj));
+const B = { beer: { from: '2026-12-28', to: '2027-06-28' }, d: { '2026-12-27': { beer: 1 }, '2026-12-30': { beer: 1 }, '2027-01-02': { food: [{ n: 'Light beer' }] }, '2027-01-03': { food: [{ n: 'Root beer' }] } } };
+let bs = L.beerStatus(B, '2026-12-28'); assert(bs.day === 1 && bs.total === 182 && bs.past === 0 && !bs.slips && bs.next.in === 7);
+bs = L.beerStatus(B, '2027-03-29'); assert(bs.past === 91 && bs.slips === 2 && bs.next.n === '120 days' && !bs.over); // across the clock change
+bs = L.beerStatus(B, '2027-06-27'); assert(bs.day === 182 && !bs.over); assert(L.beerStatus(B, '2027-06-28').over); assert.equal(L.beerStatus(B, '2026-12-27'), null);
+assert(!L.isBeer('Non-alcoholic beer') && L.isBeer('Beer'));
 console.log('lean self-test ok:', L.RECIPES.length, 'recipes,', Object.keys(L.FOODS).length, 'foods');

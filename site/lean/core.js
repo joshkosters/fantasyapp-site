@@ -359,3 +359,16 @@ function planEaten(S, mon, id) {
 const planRows = (S, mon) => Object.entries(S.wk[mon] || {}).map(([id, x]) => { const r = RECIPES.find(r => r.id === id); return r && { r, ...x, left: Math.max(0, Math.round((x.sv - planEaten(S, mon, id)) * 100) / 100) }; }).filter(Boolean);
 const planned = (rows, t) => rows.filter(x => x.r.t === t).reduce((a, x) => a + x.sv, 0);
 const shopped = (S, r) => r.ing.every(([k]) => FOODS[k][1] === 'Spices & oils' || S.list[k]);
+
+/* ---------- no-beer stretch: S.beer = {from, to}, "to" is the day it is finished. Slips are counted, never reset ---------- */
+const isBeer = n => /\bbeers?\b/i.test(n) && !/root|ginger|non.?alc|alcohol.?free/i.test(n);
+const beerDay = d => !!d && (!!d.beer || (d.food || []).some(e => isBeer(e.n)));
+const MILES = [[7, '1 week'], [14, '2 weeks'], [30, '30 days'], [60, '60 days'], [91, 'Halfway'], [120, '120 days'], [150, '150 days']];
+function beerStatus(S, today) {
+  const { from, to } = S.beer || {}, gap = (a, b) => Math.round((parseKey(b) - parseKey(a)) / 864e5);
+  if (!from || !to || to <= from || today < from) return null;
+  const total = gap(from, to), past = Math.min(total, gap(from, today)), over = today >= to;
+  const slips = Object.keys(S.d).filter(k => k >= from && k < to && k <= today && beerDay(S.d[k])).length;
+  const next = [...MILES.filter(m => m[0] < total), [total, 'The finish']].find(m => m[0] > past);
+  return { total, past, day: Math.min(total, past + 1), over, slips, next: next && { n: next[1], in: next[0] - past } };
+}

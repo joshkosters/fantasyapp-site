@@ -90,7 +90,7 @@ video{width:100%;border-radius:18px;background:#000;aspect-ratio:4/3;object-fit:
 </style></head><body>
 <div id="app" class="w"></div><nav aria-label="Main"><div class="w" id="nav"></div></nav>
 <div id="rest" class="rest" hidden></div><div id="sheet" class="sheet" hidden></div><div id="run" hidden></div><div id="gate" hidden></div><p id="st" role="status"></p>
-<script src="core.js?v=4"></script>
+<script src="core.js?v=5"></script>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app');
@@ -101,7 +101,7 @@ const SLOTS={b:'Breakfast',l:'Lunch',d:'Dinner',s:'Snacks'},DL=['Monday','Tuesda
 const fmt=(d,o={month:'short',day:'numeric'})=>d.toLocaleDateString('en-US',o),R=v=>Math.round(num(v)),C=v=>R(v).toLocaleString('en-US'),r1=v=>Math.round(v*10)/10;
 
 /* ---------- state: S.d[date] = {t, food:[{n,c,p,b,f,m}], water, wt, type, sets:{ex:{v,w,r}}, done, min, miles, ses} ---------- */
-const BLANK={t:0,goal:{cal:2100,p:150,water:100,lo:170,hi:175,start:185,ht:'',age:'',mb:7,mm:14},wk:{},plan:[...PLAN],lv:{},list:{},foods:{},meals:{},fav:{},d:{}};
+const BLANK={t:0,goal:{cal:2100,p:150,water:100,lo:170,hi:175,start:185,ht:'',age:'',mb:7,mm:14},beer:{from:'2026-12-28',to:'2027-06-28'},wk:{},plan:[...PLAN],lv:{},list:{},foods:{},meals:{},fav:{},d:{}};
 const fill=s=>({...BLANK,...s,goal:{...BLANK.goal,...s?.goal}});
 let S=fill({});try{S=fill(JSON.parse(localStorage.getItem('lean')||'{}'))}catch{}
 const today=()=>dateKey(new Date());
@@ -132,6 +132,12 @@ function weightCard(){
     ch=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block;margin-top:12px" role="img" aria-label="Weight from ${ys[0]} to ${ys.at(-1)} pounds, goal ${g.lo} to ${g.hi}"><rect x="0" width="${W}" y="${y(g.hi)}" height="${y(g.lo)-y(g.hi)}" rx="6" fill="#ffc72e" opacity=".38"/><text x="8" y="${(y(g.hi)+y(g.lo))/2+4}" font-size="12" font-weight="600" fill="currentColor">Goal ${g.lo}–${g.hi}</text><polyline points="${pts.map(p=>x(p[0]).toFixed(1)+','+y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${x(pts.at(-1)[0])}" cy="${y(ys.at(-1))}" r="5" fill="var(--accent)"/></svg><div class="row mute sm"><span>${fmt(new Date(pts[0][0]))}</span><span>${fmt(new Date(pts.at(-1)[0]))}</span></div>`}
   const msg=avg==null?`Starting around ${g.start} lb, aiming for ${g.lo}–${g.hi}. Weigh in a few mornings a week.`:avg<g.lo?`${r1(avg)} lb average is below your range. Raise your calorie target in Settings.`:avg<=g.hi?`${r1(avg)} lb average. You're in your range. Add about 400 calories a day to hold here.`:`${r1(avg)} lb average over 7 days, ${r1(avg-g.hi)} lb to your range.`;
   return `<section class="card"><h3>Weight</h3><p class="mute sm" style="margin-top:4px">${msg}</p>${ch}<form class="wts" data-form="wt"><input name="wt" type="number" inputmode="decimal" step="0.1" min="80" max="500" required value="${esc(day().wt)}" placeholder="Weight, lb" aria-label="Weight in pounds"><button class="btn soft">Save</button></form></section>`}
+function beerCard(){
+  const b=beerStatus(S,today());if(!b)return '';const d=day(),inR=sel>=S.beer.from&&sel<S.beer.to&&sel<=today(),logged=beerDay(d)&&!d.beer,sl=b.slips?`${b.slips} day${b.slips==1?'':'s'} with beer`:'';
+  return `<section class="card"><div class="row"><h3>No beer</h3><span class="mute sm">${b.over?'Finished':`until ${fmt(parseKey(S.beer.to))}`}</span></div>
+<p style="margin:8px 0 10px">${b.over?`<b>You did it.</b> ${b.total-b.slips} of ${b.total} days without beer.`:`<span class="num" style="font-size:34px">Day ${b.day}</span> of ${b.total}`}</p>${bar(b.past,b.total)}
+<p class="mute sm" style="margin-top:8px">${[b.next&&`${b.next.n} in ${b.next.in} day${b.next.in==1?'':'s'}`,sl].filter(Boolean).join(', ')}</p>
+${inR?logged?`<p class="sm" style="margin-top:8px">Beer logged ${low(sel)}. Your count keeps going.</p>`:`<button class="link sm" data-a="beer" style="margin-top:4px" aria-pressed="${!!d.beer}">${d.beer?`Undo beer ${low(sel)}`:`I had a beer ${low(sel)}`}</button>`:''}</section>`}
 const watchLine=d=>(d.hw||[]).map(w=>`${esc(w.n)}, ${w.min} min${w.miles?`, ${w.miles} mi`:''}`).join('; ');
 const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' hr ago':fmt(new Date(t))};
 function watchCard(){const d=day();return `<section class="card"><div class="row"><div><h3>Watch</h3><p class="mute sm" style="margin-top:4px">${S.hl.at?`Synced ${ago(S.hl.at)}`:'Not synced yet'}</p></div><button class="btn soft" data-a="hsync">Sync</button></div><p style="margin-top:10px"><span class="num" style="font-size:30px">${d.steps?C(d.steps):'–'}</span> steps</p>${d.hw?.length?`<p class="sm mute">${watchLine(d)}</p>`:''}</section>`}
@@ -143,6 +149,7 @@ function vToday(){
 ${sel==today()?`<section class="card tip"><p>${tipFor(new Date(),t.k,tipSkip)}</p><button class="link sm" data-a="tip" aria-label="Show another tip">Next tip</button></section>`:''}
 <section class="card k-${t.k}"><div class="row"><div><h2>${t.n}</h2><p class="sm" style="margin-top:4px">${d.done?'Done. Nice work.':t.ex?(sd?`${sd} of ${tot} sets done`:`${t.sub}, ${t.ex.length} exercises`):t.sub}</p></div>${t.k=='res'?'':`<button class="btn glass" data-a="go" data-v="train">${d.done?'View':sd?'Continue':'Start'}</button>`}</div></section>
 <section class="card waterc"><div class="lvl" style="height:${Math.min(100,w/g.water*100)}%"></div><div class="row"><h3>Water</h3><div><span class="num" style="font-size:30px">${w}</span> of ${g.water} oz</div></div><div class="wb"><button data-a="water" data-n="-8" aria-label="Remove 8 ounces">−8</button><button data-a="water" data-n="8">+8 oz</button><button data-a="water" data-n="16">+16 oz</button><button data-a="water" data-n="24">+24 oz</button></div></section>
+${beerCard()}
 ${S.hl?watchCard():''}
 ${weightCard()}
 <section class="card"><h3 style="margin-bottom:12px">This week</h3><div class="stats"><div><b class="num">${ks.filter(k=>day(k).done).length}/${ks.filter(k=>typeOf(k)!='rest').length}</b><span class="mute sm">workouts</span></div><div><b class="num">${C(av(0))}</b><span class="mute sm">avg cal</span></div><div><b class="num">${av(1)}g</b><span class="mute sm">avg protein</span></div><div><b class="num">${ks.filter(k=>num(day(k).water)>=g.water).length}/7</b><span class="mute sm">water days</span></div></div></section></div>`}
@@ -202,6 +209,7 @@ function vSettings(){
   return `<div class="stack"><section class="card stack"><h3>Daily targets</h3><div class="g2">${F('cal','Calories')}${F('p','Protein, g')}${F('water','Water, oz')}</div></section>
 <section class="card stack"><div><h3>Work out my calories</h3><p class="mute sm" style="margin-top:4px">Add your height and age for an estimate that loses about 1 lb a week. It's a starting point: if your 7-day average hasn't moved in 3 weeks, drop 100 to 150.</p></div><div class="g2">${F('ht','Height, inches','placeholder="70"')}${F('age','Age')}</div><button class="btn soft" data-a="calc">Set my targets</button></section>
 <section class="card stack"><div><h3>Weight</h3><p class="mute sm" style="margin-top:4px">Your goal is a range, so normal day-to-day swings still count.</p></div>${F('start','Starting weight, lb')}<div class="g2">${F('lo','Goal, lowest lb')}${F('hi','Goal, highest lb')}</div></section>
+<section class="card stack"><div><h3>No beer</h3><p class="mute sm" style="margin-top:4px">Clear either date to hide it from Today.</p></div><div class="g2"><label class="f">Start<input type="date" data-beer="from" value="${esc(S.beer.from)}"></label><label class="f">Finish<input type="date" data-beer="to" value="${esc(S.beer.to)}"></label></div></section>
 <section class="card stack"><h3>Weekly plan</h3>${DL.map((l,i)=>`<label class="f">${l}<select data-plan="${i}">${Object.entries(TYPES).map(([k,x])=>`<option value="${k}"${S.plan[i]==k?' selected':''}>${x.n}</option>`).join('')}</select></label>`).join('')}</section>
 <section class="card stack"><h3>Google Health</h3><p class="mute sm">Bring in workouts, steps and weight from your Pixel Watch and the Google Health app. Lean reads the last 14 days each time you tap Sync and saves workout names, minutes and miles, daily steps and weight with the rest of your log. Google's health permission also covers things like heart rate, but Lean doesn't read them. Lean can't change anything in Google Health. <a href="/privacy/" target="_blank" rel="noopener">Privacy</a></p>${S.hl?'<div class="g2"><button class="btn soft" data-a="hsync">Sync now</button><button class="btn soft" data-a="hoff">Disconnect</button></div><p class="mute sm">Disconnecting also removes everything Sync added.</p>':'<button class="btn" data-a="hsync">Connect Google Health</button>'}</section>
 <section class="card"><h3>Account</h3><p class="mute sm" style="margin:6px 0 12px">${me?`Signed in as ${esc(me)}. Everything syncs to any device you sign in on.`:'Not signed in. Your log is only on this device.'}</p>${me?'<button class="btn soft" data-a="signout">Sign out</button>':''}</section>
@@ -394,6 +402,7 @@ const A={
     const t=hTok;hTok=null;removeHealth(S,Date.now());S.hl=null;save();render();say('Disconnected');
     if(t)google.accounts.oauth2.revoke(t.v);else open('https://myaccount.google.com/connections','_blank','noopener')},
   water1:b=>{put({water:num(day().water)+8});b.closest('.waterfirst').innerHTML=`<p>Nice. ${day().water} of ${S.goal.water} oz today.</p>`},
+  beer:()=>{const v=!day().beer;put({beer:v});if(v)say('Logged. Your count keeps going')},
   tip:()=>{tipSkip++;render();$('[data-a=tip]').focus({preventScroll:true})},
   signout:()=>firebase.auth().signOut(),
 };
@@ -405,6 +414,7 @@ document.addEventListener('change',ev=>{const x=ev.target,ds=x.dataset;
   else if(ds.d)put({[ds.d]:Math.max(0,num(x.value))||'',[ds.d+'H']:0});
   else if(ds.w){const d=day(),e=ds.w,o=d.sets?.[e];put({sets:{...d.sets,[e]:{v:o?.v??verOf(e),r:o?.r||[],w:Math.max(0,num(x.value))}}})}
   else if('type'in ds)put({type:x.value,done:false});
+  else if(ds.beer){S.beer={...S.beer,[ds.beer]:x.value};save();if(S.beer.from&&S.beer.to&&S.beer.to<=S.beer.from)say('The finish needs to be after the start')}
   else if(ds.plan){S.plan[ds.plan]=x.value;save();render()}
   else if(ds.g){const v=Math.max(0,num(x.value));if(!v&&!['ht','age','mb','mm'].includes(ds.g))return render();S.goal[ds.g]=v||(ds.g[0]=='m'?0:'');if(S.goal.lo>S.goal.hi){S.goal[ds.g=='lo'?'hi':'lo']=v;render();say('Goal range adjusted to match')}save();if(ds.g[0]=='m')render()}
   else if(ds.got){const i=S.list[ds.got];if(x.checked)i.got=1;else delete i.got;save();render()}});
