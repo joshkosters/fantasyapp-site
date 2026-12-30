@@ -29,7 +29,7 @@ try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const log=(f,v=1)=>{const l=S.l[today()]||(S.l[today()]={k:0,n:0,r:0});l[f]+=v};
 const rate=(id,g)=>{const c=S.c[id]||{b:0};const b=g===0?0:g===1?Math.max(1,c.b):Math.min(6,Math.max(2,c.b+1));S.c[id]={b,d:today(STEPS[b]),t:Date.now()};log('k');save()};
-const answer=(id,ok)=>{const q=S.q[id]||(S.q[id]={r:0,n:0});q.n++;log('n');if(ok){q.r++;log('r')}else{const c=S.c[id]||{b:0};S.c[id]={b:0,d:today(),t:Date.now(),x:c.x}}save()};
+const answer=(id,ok)=>{if(!byId[id]){log('n');if(ok)log('r');return save()}const q=S.q[id]||(S.q[id]={r:0,n:0});q.n++;log('n');if(ok){q.r++;log('r')}else{const c=S.c[id]||{b:0};S.c[id]={b:0,d:today(),t:Date.now(),x:c.x}}save()};
 const seen=ts=>ts.filter(t=>S.c[t.id]).length;
 const due=()=>Object.keys(S.c).filter(k=>byId[k]&&S.c[k].d<=today()).sort((a,b)=>S.c[a].d<S.c[b].d?-1:S.c[a].d>S.c[b].d?1:S.c[a].b-S.c[b].b);
 const nextIn=(id,g)=>{const b=(S.c[id]||{b:0}).b,n=STEPS[g===0?0:g===1?Math.max(1,b):Math.min(6,Math.max(2,b+1))];return n?plural(n,'day'):'today'};
@@ -48,7 +48,7 @@ const makePdf=async(name,draw,btn)=>{
 const packPdf=(ts,blank)=>doc=>ts.forEach((t,i)=>{if(i)doc.addPage();SheetPDF.sheet(doc,t,sysOf[t.a],{blank})});
 
 // ---------- shared pieces ----------
-const topicRow=t=>{const c=S.c[t.id],d=!!t.how;return `<a class="item" href="#${d?'d-'+t.id:'t-'+t.id}"><span><b>${esc(t.n)}</b>${c?`<span class="bar" style="display:block;margin-top:8px;max-width:220px" role="img" aria-label="Memory level ${c.b} of 6"><i style="width:${Math.max(4,c.b/6*100)}%"></i></span>`:''}</span><span class="chev">${icon('next',20)}</span></a>`};
+const topicRow=t=>{if(t.dose)return `<a class="item" href="#top-${t.k}-${t.id}"><span><b>${esc(t.n)}</b><span class="mute sm">${esc(t.cl)}, ${SETS.find(s=>s[0]===t.k)[2].replace('Top','top')}</span></span><span class="chev">${icon('next',20)}</span></a>`;const c=S.c[t.id],d=!!t.how;return `<a class="item" href="#${d?'d-'+t.id:'t-'+t.id}"><span><b>${esc(t.n)}</b>${c?`<span class="bar" style="display:block;margin-top:8px;max-width:220px" role="img" aria-label="Memory level ${c.b} of 6"><i style="width:${Math.max(4,c.b/6*100)}%"></i></span>`:''}</span><span class="chev">${icon('next',20)}</span></a>`};
 const back=(href,label)=>`<a class="ic" style="margin-left:-10px;flex:none" href="${href}" aria-label="${label}">${icon('back')}</a>`;
 const segs=(opts,cur,attr)=>`<div class="seg" role="group">${opts.map(([v,l])=>`<button data-${attr}="${v}" aria-pressed="${v===cur}">${l}</button>`).join('')}</div>`;
 const figSvg=k=>{const f=FIGS[k];return `<svg viewBox="0 0 340 ${f.h}" role="img" aria-label="${esc(f.cap)}">${f.d.map(q=>q.r?`<rect x="${q.r[0]}" y="${q.r[1]}" width="${q.r[2]}" height="${q.r[3]}" fill="${q.c}"/>`:q.p?`<polyline points="${q.p.map(p=>p.join()).join(' ')}" fill="none" stroke="${q.c}" stroke-width="${q.w}" stroke-linecap="round" stroke-linejoin="round"${q.dash?' stroke-dasharray="3 3"':''}/>`:`<text x="${q.x}" y="${q.y}" font-size="${q.s}" fill="${q.c}" text-anchor="${q.a||'start'}"${q.b?' font-weight="700"':''}>${esc(q.t)}</text>`).join('')}</svg>`};
@@ -59,7 +59,7 @@ let hideKey=false, drugHide=false, area='all', drugGroup=null, libGroup='all';
 const V={};
 V.today=()=>{
   const dd=due(), started=Object.keys(S.c).length;
-  const tiles=GROUPS.map(g=>{const ts=T.filter(t=>g.s.includes(t.a));return {h:'#library-'+g.id,n:g.n,c:g.c,i:g.i,a:seen(ts),b:ts.length,u:'topics'}}).concat({h:'#drugs',n:'Drug cards',c:'black',i:'pill',a:seen(D),b:D.length,u:'cards'});
+  const tiles=GROUPS.map(g=>{const ts=T.filter(t=>g.s.includes(t.a));return {h:'#library-'+g.id,n:g.n,c:g.c,i:g.i,a:seen(ts),b:ts.length,u:'topics'}}).concat({h:'#drugs',n:'Drug cards',c:'black',i:'pill',a:seen(D),b:D.length,u:'classes, 300 drugs'});
   const n=Math.min(12,dd.length+Math.max(0,8-dd.length));
   app.innerHTML=`<div class="top"><div><p class="mute">${new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</p><h1>Today</h1></div><a class="ic" href="#library" aria-label="Search all topics">${icon('search')}</a></div>
   <div class="tiles">${tiles.map(t=>`<a class="tile" href="${t.h}" style="background:var(--${t.c})${t.c==='tan'?';color:var(--ink)':''}">${icon(t.i,28)}<b>${t.n}</b><span>${t.a?t.a+' of '+t.b+' studied':t.b+' '+t.u}</span></a>`).join('')}</div>
@@ -74,7 +74,7 @@ V.library=g=>{ if(g)libGroup=g;
   const out=$('#out'), C=2*Math.PI*30;
   const draw=()=>{const q=$('#find').value.trim().toLowerCase();
     if(q){const ws=q.split(/\s+/),score=x=>{const n=x.n.toLowerCase(),all=JSON.stringify(x).toLowerCase();return ws.every(w=>n.includes(w))?2:ws.every(w=>all.includes(w))?1:0};
-      const hit=[...T,...D].map(x=>[score(x),x]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).slice(0,40);
+      const hit=[...T,...D,...TOP].map(x=>[score(x),x]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).slice(0,40);
       out.innerHTML=hit.length?`<div class="list two">${hit.map(x=>topicRow(x[1])).join('')}</div>`:`<p class="card" style="margin-top:12px">Nothing matches "${esc(q)}". Try a shorter word, like a drug name or one symptom.</p>`;return}
     out.innerHTML=`<div class="list two">${SYSTEMS.filter(s=>inGroup(libGroup,s.id)).map(s=>{const ts=T.filter(t=>t.a===s.id),p=seen(ts)/ts.length;return `<a class="sys" href="#sys-${s.id}"><span><h2>${s.n}</h2><span class="mute sm">${plural(ts.length,'topic')}</span></span>${p?`<svg class="ring" viewBox="0 0 72 72" role="img" aria-label="${seen(ts)} of ${ts.length} studied"><circle cx="36" cy="36" r="30" fill="none" stroke="#e6dfd1" stroke-width="7"/><circle cx="36" cy="36" r="30" fill="none" stroke="${COLOR[s.k]}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 36 36)"/><text x="36" y="41" text-anchor="middle">${Math.round(p*100)}%</text></svg>`:`<span class="mute">${icon('next',20)}</span>`}</a>`}).join('')}</div>`};
   $('#find').oninput=draw;$$('[data-lib]').forEach(b=>b.onclick=()=>{libGroup=b.dataset.lib;$$('[data-lib]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});draw();
@@ -114,7 +114,7 @@ const question=(el,t,done)=>{const cs=shuffle(t.q.slice(1,5).map((x,i)=>({x,ok:!
     $('.res',el).innerHTML=`<div class="why"><b>${ok?'Correct.':'Not this one.'}</b> ${esc(t.q[5])}</div>`;if(done)done(ok)})};
 
 // ---------- practice ----------
-const ACTS=[['quiz','Mixed quiz','10 patient cases. Mixing topics makes recall stronger.'],['cards','Flashcards','Clue first, answer second, spaced over days.'],['match','Match','Pair five clues with their diagnosis.'],['order','Put it in order','Emergencies and procedures, step by step.'],['sort','Sort it','Split clues between look-alike conditions.'],['dump','Brain dump','Write all you remember, then check the gaps.'],['drugcards','Drug recall','Name the class, picture its risks, flip.']];
+const ACTS=[['quiz','Mixed quiz','10 patient cases. Mixing topics makes recall stronger.'],['cards','Flashcards','Clue first, answer second, spaced over days.'],['match','Match','Pair five clues with their diagnosis.'],['order','Put it in order','Emergencies and procedures, step by step.'],['sort','Sort it','Split clues between look-alike conditions.'],['dump','Brain dump','Write all you remember, then check the gaps.'],['drugcards','Drug recall','Name the class, picture its risks, flip.'],['topquiz','Top 100 quiz','Ten drugs, name the class. Then see use, dose and warning.']];
 V.practice=()=>{
   app.innerHTML=`<div class="top"><h1>Practice</h1></div>${segs([['all','All'],['im','Internal med'],['ob','OB/GYN'],['ld','Labor']],area,'area')}<div class="list two" style="margin-top:14px">${ACTS.map(a=>`<a class="item" href="#${a[0]}"><span><b>${a[1]}</b><span class="mute sm">${a[2]}</span></span><span class="chev">${icon('next',20)}</span></a>`).join('')}</div><div class="row" style="margin-top:16px">${pdfBtn('dr','Printable drills')}</div>`;
   $$('[data-area]').forEach(b=>b.onclick=()=>{area=b.dataset.area;$$('[data-area]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
@@ -168,16 +168,33 @@ V.dump=id=>{const t=byId[id]||shuffle(T.filter(t=>inGroup(area,t.a)))[0],el=run(
     $('#dn').onclick=()=>{const n=$$('.check').length,r=$$('.check[aria-pressed=true]').length;rate(t.id,r/n>=.7?2:r/n>=.4?1:0);finish(r,n,r/n>=.7?[]:[t],()=>V.dump())}}};
 
 // ---------- drugs ----------
-const dl_=d=>`<dl>${DROWS.map(([k,l])=>`<dt>${l}</dt><dd>${md(d[k])}</dd>`).join('')}</dl>`;
-V.drugs=(only)=>{const gs=[...new Set(D.map(d=>d.a))];if(only)drugGroup=byId[only]&&byId[only].a;if(!gs.includes(drugGroup))drugGroup=gs[0];
-  app.innerHTML=`<div class="top"><h1>Drug cards</h1></div>${segs(gs.map(g=>[g,g]),drugGroup,'dg')}<div class="row" style="justify-content:space-between;margin-top:10px"><button class="sw" id="dh" role="switch" aria-checked="${drugHide}">Hide key words<i></i></button>${pdfBtn('dp','All cards PDF')}</div><div id="dc" class="drugs"></div>`;
-  const draw=()=>{const e=$('#dc');e.classList.toggle('hide',drugHide);e.innerHTML=D.filter(d=>d.a===drugGroup).map(d=>`<article class="card drug" id="c-${d.id}"><h2>${esc(d.n)}</h2><p class="mute sm" style="margin-top:4px">${esc(d.ex)}</p>${dl_(d)}</article>`).join('')};draw();
+const dl_=(d,rows=DROWS)=>`<dl>${rows.map(([k,l])=>`<dt>${l}</dt><dd>${md(d[k])}</dd>`).join('')}</dl>`;
+const SETS=[['cls','Classes','Drug cards'],['im','Internal','Top 100: internal medicine'],['ob','OB/GYN','Top 100: OB/GYN'],['ld','Labor','Top 100: labor and delivery']];
+const TROWS=[['use','Use for'],['dose','Usual dose'],['w','Watch']];
+let drugSet='cls';
+V.drugs=only=>openDrugs('cls',only);
+V.top=a=>{const [k,id]=(a||'im').split('-');openDrugs(SETS.some(s=>s[0]===k)?k:'im',id)};
+const openDrugs=(set,only)=>{drugSet=set;const top=set!=='cls',list=top?TOP.filter(d=>d.k===set):D,gs=[...new Set(list.map(d=>d.a))],title=SETS.find(s=>s[0]===set)[2],hit=only&&list.find(d=>d.id===only);
+  if(hit)drugGroup=hit.a;if(!gs.includes(drugGroup))drugGroup=gs[0];
+  app.innerHTML=`<div class="top"><h1>${title}</h1></div><div class="seg" role="group" aria-label="Drug list">${SETS.map(s=>`<button data-set="${s[0]}" aria-pressed="${s[0]===set}">${s[1]}</button>`).join('')}</div>
+  <div class="chips" role="group" aria-label="Section">${gs.map(g=>`<button data-dg="${g}" aria-pressed="${g===drugGroup}">${g}</button>`).join('')}</div>
+  <div class="row" style="justify-content:space-between;align-items:center;margin-top:10px"><button class="sw" id="dh" role="switch" aria-checked="${drugHide}">Hide key words<i></i></button><div class="row">${top?`<a class="btn" href="#topquiz-${set}">Quiz me</a>`:''}${pdfBtn('dp',top?'PDF':'All cards PDF')}</div></div><div id="dc" class="drugs"></div>
+  ${top?'<p class="mute sm gap">Doses are usual starting points for adults unless the card says newborn. Check a drug reference, kidney function and your unit protocol before ordering.</p>':''}`;
+  const draw=()=>{const e=$('#dc');e.classList.toggle('hide',drugHide);e.innerHTML=list.filter(d=>d.a===drugGroup).map(d=>`<article class="card drug" id="c-${d.id}"><h2>${esc(d.n).replace(/\//g,'/<wbr>')}</h2><p class="mute sm" style="margin-top:4px">${esc(top?(d.br===d.n?'':d.br):d.ex)}</p>${top?`<p style="margin-top:6px"><mark>${esc(d.cl)}</mark></p>`:''}${dl_(d,top?TROWS:DROWS)}</article>`).join('')};draw();
   $('#dc').onclick=e=>{const m=e.target.closest('mark');if(m&&drugHide)m.classList.toggle('on')};
+  $$('[data-set]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.set==='cls'?'drugs':'top-'+b.dataset.set});
   $$('[data-dg]').forEach(b=>b.onclick=()=>{drugGroup=b.dataset.dg;$$('[data-dg]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
-  on('#dh',b=>{drugHide=!drugHide;b.setAttribute('aria-checked',drugHide);draw()});on('#dp',b=>makePdf('Pharmacology quick reference',doc=>SheetPDF.drugs(doc,D,'Pharmacology quick reference'),b));
-  const cur=$('[data-dg][aria-pressed=true]');cur.parentNode.scrollLeft=cur.offsetLeft-60;
-  if(only)setTimeout(()=>{const c=$('#c-'+only);if(c)c.scrollIntoView({block:'start'})},30);
+  on('#dh',b=>{drugHide=!drugHide;b.setAttribute('aria-checked',drugHide);draw()});on('#dp',b=>makePdf(title,doc=>top?SheetPDF.top(doc,list,title):SheetPDF.drugs(doc,D,'Pharmacology quick reference'),b));
+  $$('[data-set][aria-pressed=true],[data-dg][aria-pressed=true]').forEach(c=>c.parentNode.scrollLeft=c.offsetLeft-60);
+  if(hit)setTimeout(()=>{const c=$('#c-'+only);if(c)c.scrollIntoView({block:'start'})},30);
 };
+// Wrong choices never share a main word with the right class, so only one answer fits.
+const keyWords=c=>c.toLowerCase().match(/[a-z0-9]{4,}/g)||[];
+const topQuestion=d=>{const kw=keyWords(d.cl),wrong=[];for(const x of shuffle(TOP.filter(x=>x.k===d.k)))if(wrong.length<3&&x.cl!==d.cl&&!wrong.includes(x.cl)&&!keyWords(x.cl).some(w=>kw.includes(w)))wrong.push(x.cl);
+  const plain=s=>s.replace(/\*\*/g,'');return {...d,q:[`What class is ${d.n}${d.br===d.n?'':' ('+d.br+')'}?`,d.cl,...wrong,`Use: ${plain(d.use)}. Dose: ${plain(d.dose)}. Watch: ${plain(d.w)}.`]}};
+V.topquiz=set=>{const list=shuffle(TOP.filter(d=>set?d.k===set:area==='all'||d.k===area)).slice(0,10).map(topQuestion),miss=[];let r=0;
+  const go=i=>{if(i>=list.length)return finish(r,list.length,miss,()=>V.topquiz(set));const d=list[i],el=run('Top 100 quiz',i,list.length);
+    question(el,d,ok=>{ok?r++:miss.push(d);nextBtn(el,i===list.length-1,()=>go(i+1))})};go(0)};
 
 // ---------- progress ----------
 V.progress=()=>{const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const l=S.l[ymd(d)]||{};return {n:d.toLocaleDateString('en-US',{weekday:'short'}),q:l.n||0,k:l.k||0}});
@@ -195,7 +212,7 @@ V.progress=()=>{const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDat
 const NAV=[['today','Today','home'],['library','Topics','book'],['practice','Practice','play'],['drugs','Drugs','pill'],['progress','Progress','chart']];
 const render=()=>{document.body.classList.remove('run');const h=(location.hash.slice(1)||'today').split('-'),k=h[0],a=h.slice(1).join('-');
   const v=k==='d'?()=>V.drugs(a):V[k]?()=>V[k](a||undefined):V.today;v();
-  const tab={t:'library',sys:'library',d:'drugs',quiz:'practice',cards:'practice',match:'practice',order:'practice',sort:'practice',dump:'practice',drugcards:'practice'}[k]||(V[k]?k:'today');
+  const tab={t:'library',sys:'library',d:'drugs',quiz:'practice',cards:'practice',match:'practice',order:'practice',sort:'practice',dump:'practice',drugcards:'practice',top:'drugs',topquiz:'practice'}[k]||(V[k]?k:'today');
   $('nav').innerHTML=NAV.map(([id,n,i])=>`<a href="#${id}"${id==='practice'?' class="mid"':''}${tab===id?' aria-current="page"':''}>${id==='practice'?`<span>${icon(i)}</span>`:icon(i)}${n}</a>`).join('')};
 const route=()=>{render();window.scrollTo(0,0);app.focus({preventScroll:true})};
 addEventListener('hashchange',route);

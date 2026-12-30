@@ -1,0 +1,330 @@
+# im
+## Heart and vessels
+Atorvastatin|Lipitor|Statin|High LDL, ASCVD|10 to 80 mg daily|Muscle pain, **stop if rhabdo**, interacts with clarithromycin
+Rosuvastatin|Crestor|Statin|High LDL, ASCVD|5 to 40 mg daily|Max 10 mg if CrCl is under 30
+Simvastatin|Zocor|Statin|High LDL|10 to 40 mg at night|Max **20 mg with amlodipine**
+Pravastatin|Pravachol|Statin|High LDL, fewer interactions|40 to 80 mg daily|Weaker than atorvastatin
+Ezetimibe|Zetia|Cholesterol absorption blocker|Add to statin|10 mg daily|Few side effects, avoid in active liver disease
+Fenofibrate|Tricor|Fibrate|Triglycerides 500 or more|48 to 145 mg daily|Gallstones, avoid in severe kidney disease
+Amlodipine|Norvasc|Calcium channel blocker (dihydropyridine)|HTN, angina|2.5 to 10 mg daily|**Ankle swelling**
+Diltiazem|Cardizem|Calcium channel blocker (non-dihydropyridine)|AF rate control, angina|120 to 360 mg ER daily|**Avoid in HFrEF**, slow heart rate
+Lisinopril|Zestril|ACE inhibitor|HTN, HFrEF, diabetic kidney disease|10 to 40 mg daily|**Cough, angioedema**, high K, not in pregnancy
+Losartan|Cozaar|ARB|HTN, diabetic kidney disease|25 to 100 mg daily|High K, **not in pregnancy**
+Valsartan|Diovan|ARB|HTN, HFrEF|80 to 320 mg daily|High K, **not in pregnancy**
+Olmesartan|Benicar|ARB|HTN|20 to 40 mg daily|Rare **sprue-like diarrhea**
+Sacubitril/valsartan|Entresto|ARNI|HFrEF|24/26 to 97/103 mg BID|**36 h gap** from ACE inhibitors
+Metoprolol|Lopressor, Toprol XL|Beta-blocker (beta-1 selective)|HTN, AF, HFrEF (succinate)|25 to 200 mg a day|Bradycardia, do not stop suddenly
+Carvedilol|Coreg|Beta-blocker (alpha and beta)|HFrEF, HTN|3.125 to 25 mg BID|Take **with food**, dizziness
+Atenolol|Tenormin|Beta-blocker (beta-1 selective)|HTN, angina|25 to 100 mg daily|Lower dose in kidney disease, avoid in pregnancy
+Propranolol|Inderal|Beta-blocker (nonselective)|Migraine prevention, tremor|40 to 160 mg a day|**Avoid in asthma**
+Hydrochlorothiazide|Microzide|Thiazide diuretic|HTN|12.5 to 50 mg daily|**Low Na, low K**, gout
+Chlorthalidone|Thalitone|Thiazide diuretic|HTN, longer acting|12.5 to 25 mg daily|**Low K**, low Na
+Furosemide|Lasix|Loop diuretic|HF, edema|20 to 80 mg PO or IV|Low K and Mg, hearing loss
+Spironolactone|Aldactone|Aldosterone blocker|HFrEF, ascites, resistant HTN|12.5 to 50 mg daily|**High K**, breast tenderness
+Clonidine|Catapres|Central alpha-2 agonist|Resistant HTN|0.1 to 0.3 mg BID|**Rebound HTN** if stopped fast
+Hydralazine|Apresoline|Direct vasodilator|Resistant HTN, HFrEF with nitrate|25 to 100 mg TID|**Drug-induced lupus**, fast heart rate
+Isosorbide mononitrate|Imdur|Nitrate|Angina prevention|30 to 120 mg ER in the morning|Headache, **no PDE-5 inhibitors**
+Nitroglycerin|Nitrostat|Nitrate|Acute angina|0.4 mg SL every 5 min, max 3|**No PDE-5 inhibitors**, low BP
+Amiodarone|Pacerone|Class III antiarrhythmic|AF, VT|150 mg IV over 10 min; 200 mg daily long term|**Thyroid, lung, liver, eyes**
+Digoxin|Lanoxin|Cardiac glycoside|AF rate, HFrEF symptoms|0.125 to 0.25 mg daily|Toxic with **low K** or kidney disease
+## Blood
+Aspirin|Bayer|Antiplatelet (COX-1)|ASCVD, ACS|81 mg daily; 162 to 325 mg in ACS|GI bleed
+Clopidogrel|Plavix|Antiplatelet (P2Y12)|Stents, stroke, PAD|75 mg daily, load 300 to 600 mg|Bleeding, **avoid omeprazole**
+Ticagrelor|Brilinta|Antiplatelet (P2Y12)|ACS|180 mg, then 90 mg BID|**Dyspnea**, aspirin no more than 100 mg
+Apixaban|Eliquis|Factor Xa inhibitor|AF, DVT, PE|AF 5 mg BID; VTE 10 mg BID x 7 days, then 5 mg|2.5 mg BID in AF with 2 of 3: age 80+, 60 kg or less, Cr 1.5+
+Rivaroxaban|Xarelto|Factor Xa inhibitor|AF, DVT, PE|AF 20 mg; VTE 15 mg BID x 21 days, then 20 mg|15 and 20 mg doses **with food**
+Warfarin|Coumadin|Vitamin K antagonist|Mechanical valve, AF with MS|Start about 5 mg daily, by INR|INR 2 to 3, **many interactions**, not in pregnancy
+Enoxaparin|Lovenox|Low molecular weight heparin|DVT, PE, ACS, prevention|1 mg/kg BID; prevention 40 mg daily|CrCl under 30: **1 mg/kg daily**, prevention 30 mg
+Heparin|Heparin|Unfractionated heparin|PE, ACS, kidney failure|80 units/kg, then 18 units/kg/h for VTE|**HIT**, reverse with protamine
+## Endocrine
+Metformin|Glucophage|Biguanide|T2DM, prediabetes|500 mg daily up to 1,000 mg BID|Stop at **eGFR under 30**, low B12
+Empagliflozin|Jardiance|SGLT2 inhibitor|T2DM, HF, CKD|10 to 25 mg daily|Yeast infection, **DKA**, hold 3 days before surgery
+Dapagliflozin|Farxiga|SGLT2 inhibitor|T2DM, HF, CKD|5 to 10 mg daily|Yeast infection, **DKA**
+Semaglutide|Ozempic, Wegovy|GLP-1 agonist|T2DM, obesity|0.25 mg weekly, raise every 4 weeks|Nausea, **medullary thyroid cancer** history
+Tirzepatide|Mounjaro, Zepbound|GIP and GLP-1 agonist|T2DM, obesity|2.5 mg weekly, up to 15 mg|Nausea, **weakens oral contraceptives**
+Dulaglutide|Trulicity|GLP-1 agonist|T2DM|0.75 to 4.5 mg weekly|Nausea, pancreatitis
+Glipizide|Glucotrol|Sulfonylurea|T2DM, low cost|5 to 20 mg before breakfast|**Low glucose**, weight gain
+Sitagliptin|Januvia|DPP-4 inhibitor|T2DM|100 mg daily|Lower in CKD, do not pair with a GLP-1 drug
+Pioglitazone|Actos|Thiazolidinedione|T2DM, MASH|15 to 45 mg daily|**Avoid in HF**, fractures
+Insulin glargine|Lantus, Basaglar|Long-acting insulin|T1DM, T2DM|Start 10 units or 0.1 to 0.2 units/kg daily|Low glucose, never mix in one syringe
+Insulin lispro|Humalog|Rapid-acting insulin|Meals, correction|Start about 4 units per meal|Give **within 15 min of eating**
+Levothyroxine|Synthroid|Thyroid hormone|Hypothyroidism|1.6 mcg/kg daily, 12.5 to 25 mcg if elderly or CAD|Empty stomach, **4 h from iron and calcium**
+Methimazole|Tapazole|Thionamide|Graves disease|5 to 30 mg daily|**Agranulocytosis**, avoid in first trimester
+Alendronate|Fosamax|Bisphosphonate|Osteoporosis|70 mg weekly|Sit upright 30 min, jaw necrosis
+Testosterone|AndroGel|Androgen|Confirmed male hypogonadism|Gel 50 mg daily, or 75 to 100 mg IM weekly|**High hematocrit**, infertility, keep gel off others
+## Lung and allergy
+Albuterol|Ventolin, ProAir|Short-acting beta-2 agonist|Bronchospasm|2 puffs every 4 to 6 h|Tremor, fast heart, low K
+Budesonide/formoterol|Symbicort|Inhaled steroid + fast LABA|Asthma reliever and daily control, COPD|160/4.5: 2 puffs BID|**Rinse mouth**
+Fluticasone/salmeterol|Advair|Inhaled steroid + slow LABA|Asthma, COPD|1 inhalation BID (Diskus)|Not a rescue inhaler
+Tiotropium|Spiriva|Long-acting antimuscarinic|COPD, add-on asthma|18 mcg inhaled daily|Dry mouth, **urinary retention**
+Fluticasone/umeclidinium/vilanterol|Trelegy|Triple inhaler (ICS, LAMA, LABA)|COPD with flares|100/62.5/25 mcg daily|Pneumonia, thrush
+Montelukast|Singulair|Leukotriene blocker|Asthma add-on, allergies|10 mg at night|**Boxed warning: mood and suicidality**
+Fluticasone nasal|Flonase|Nasal steroid|Allergic rhinitis|1 to 2 sprays per nostril daily|Nosebleed, aim away from the septum
+Cetirizine|Zyrtec|Second-generation antihistamine|Allergies, hives|5 to 10 mg daily|Mild sleepiness
+Prednisone|Deltasone|Systemic steroid|COPD, asthma, autoimmune flares|40 mg daily x 5 days for COPD|High sugar, bone loss, **taper if over 3 weeks**
+Benzonatate|Tessalon|Cough suppressant|Cough|100 to 200 mg TID|**Swallow whole**, deadly in children
+## Gut
+Omeprazole|Prilosec|Proton pump inhibitor|GERD, ulcers, H. pylori|20 to 40 mg before breakfast|Low Mg and B12, C. difficile
+Pantoprazole|Protonix|Proton pump inhibitor|GERD, GI bleed|40 mg daily; 80 mg IV for bleed|Best PPI with clopidogrel
+Famotidine|Pepcid|H2 blocker|GERD, ulcers|20 to 40 mg BID|Confusion in CKD, lower dose
+Ondansetron|Zofran|5-HT3 blocker|Nausea|4 to 8 mg PO or IV every 8 h|**Long QT**, constipation
+Polyethylene glycol|MiraLAX|Osmotic laxative|Constipation|17 g daily|Bloating
+Lactulose|Enulose|Ammonia-lowering laxative|Hepatic encephalopathy|20 g (30 mL) BID to QID, goal 2 to 3 soft stools|Dehydration, high Na
+## Infection
+Amoxicillin|Amoxil|Aminopenicillin|Strep, sinusitis, CAP|500 mg TID; 1 g TID for CAP|Rash, allergy
+Amoxicillin/clavulanate|Augmentin|Penicillin + beta-lactamase inhibitor|Bites, sinusitis, CAP|875/125 mg BID|**Diarrhea**, liver injury
+Cephalexin|Keflex|First-generation cephalosporin|Cellulitis, UTI|500 mg every 6 h|Dose change in CKD
+Ceftriaxone|Rocephin|Third-generation cephalosporin|CAP, pyelonephritis, meningitis|1 to 2 g IV daily; 2 g every 12 h meningitis|Biliary sludge, no Pseudomonas cover
+Piperacillin/tazobactam|Zosyn|Antipseudomonal penicillin|Sepsis, abdominal, hospital infection|3.375 to 4.5 g IV every 6 to 8 h|Watch the kidneys **with vancomycin**
+Azithromycin|Zithromax|Macrolide|Atypical CAP|500 mg, then 250 mg x 4 days|**Long QT**
+Doxycycline|Vibramycin|Tetracycline|Lyme, MRSA skin, CAP|100 mg BID|Sunburn, esophagitis: **water, stay upright**
+Levofloxacin|Levaquin|Respiratory fluoroquinolone|CAP, Legionella, pyelonephritis|750 mg daily|**Tendon rupture**, long QT, aortic tear
+Ciprofloxacin|Cipro|Fluoroquinolone|Pyelonephritis, prostatitis|500 mg BID|**Tendon rupture**, poor pneumococcal cover
+TMP-SMX|Bactrim|Folate pathway blocker|UTI, MRSA, PCP|1 DS tablet BID|**High K**, SJS, raises INR
+Nitrofurantoin|Macrobid|Urinary antiseptic|Simple cystitis|100 mg BID x 5 days|**Not for pyelonephritis** or CrCl under 30
+Vancomycin|Vancocin|Glycopeptide|MRSA; oral for C. difficile|15 to 20 mg/kg IV every 8 to 12 h; 125 mg PO QID|Kidney injury, **infusion reaction**
+Metronidazole|Flagyl|Nitroimidazole|Anaerobes, abdominal|500 mg every 8 h|Metallic taste, **raises INR**
+Valacyclovir|Valtrex|Antiviral (herpes)|Shingles, HSV|1 g TID x 7 days for shingles|Dose change in CKD
+## Brain and mood
+Sertraline|Zoloft|SSRI|Depression, anxiety|50 to 200 mg daily|GI upset, **low Na**, sexual effects
+Escitalopram|Lexapro|SSRI|Depression, anxiety|10 to 20 mg daily, max 10 mg if elderly|**Long QT**, low Na
+Fluoxetine|Prozac|SSRI|Depression, OCD, bulimia|20 to 80 mg daily|Long half-life, **5 weeks off before an MAOI**
+Bupropion|Wellbutrin|Norepinephrine-dopamine blocker|Depression, quit smoking|150 to 300 mg XL daily|**Seizure**: avoid in eating disorders, epilepsy
+Duloxetine|Cymbalta|SNRI|Depression, nerve pain|30 to 60 mg daily|BP rise, avoid in liver disease
+Venlafaxine|Effexor XR|SNRI|Depression, anxiety|37.5 to 225 mg daily|**BP rise**, bad withdrawal
+Mirtazapine|Remeron|Tetracyclic antidepressant|Depression with poor sleep or appetite|15 to 45 mg at night|Weight gain, sleepiness
+Trazodone|Desyrel|Serotonin modulator|Insomnia (off-label), depression|25 to 100 mg at night for sleep|Low BP, **priapism**
+Buspirone|Buspar|5-HT1A partial agonist|Generalized anxiety|7.5 to 30 mg BID|Takes 2 to 4 weeks, not for as-needed use
+Hydroxyzine|Vistaril|First-generation antihistamine|Itch, anxiety|25 to 50 mg every 6 h as needed|Sedation, long QT, avoid in older adults
+Gabapentin|Neurontin|Gabapentinoid|Nerve pain, seizures|100 to 300 mg at night, up to 1,200 mg TID|Sedation, **lower dose in CKD**
+Levetiracetam|Keppra|Antiseizure (SV2A)|Seizures, status|500 to 1,500 mg BID; 60 mg/kg IV in status|**Irritability**, lower dose in CKD
+Sumatriptan|Imitrex|Triptan|Acute migraine|50 to 100 mg PO, or 6 mg SC|**No CAD, stroke** or uncontrolled HTN
+Donepezil|Aricept|Cholinesterase inhibitor|Alzheimer disease|5 to 10 mg at night|Slow heart rate, diarrhea
+## Pain, joints and prostate
+Acetaminophen|Tylenol|Analgesic (non-NSAID)|Pain, fever|650 to 1,000 mg every 6 h, max 3 to 4 g/day|**Liver**, max 2 g in cirrhosis
+Ibuprofen|Advil, Motrin|NSAID|Pain, inflammation|400 to 800 mg every 6 to 8 h|**Ulcer, kidney**, HF, MI risk
+Meloxicam|Mobic|NSAID|Arthritis|7.5 to 15 mg daily|**Ulcer, kidney**, HF
+Tramadol|Ultram|Weak opioid|Moderate pain|50 to 100 mg every 6 h, max 400 mg|**Seizure, serotonin syndrome**
+Allopurinol|Zyloprim|Xanthine oxidase inhibitor|Gout prevention|100 mg daily, raise to uric acid under 6|**Severe rash**, avoid with azathioprine
+Tamsulosin|Flomax|Alpha-1 blocker|BPH, ureteral stone|0.4 mg daily|Dizziness, **floppy iris** in cataract surgery
+# ob
+## Contraception
+Ethinyl estradiol/norethindrone|Loestrin, Junel|Combined pill (norethindrone)|Contraception, cramps|1 tablet daily|**Clots**: no aura, no smoking at 35+
+Ethinyl estradiol/norgestimate|Sprintec, Tri-Sprintec|Combined pill (norgestimate)|Contraception, acne|1 tablet daily|**Clots**, check BP
+Ethinyl estradiol/levonorgestrel|Aviane, Seasonale|Combined pill (levonorgestrel)|Contraception, extended cycles|1 tablet daily|**Clots**, spotting on long cycles
+Ethinyl estradiol/drospirenone|Yaz, Yasmin|Combined pill (drospirenone)|Contraception, PMDD, acne|1 tablet daily|**High K**, slightly more clots
+Drospirenone|Slynd|Progestin-only pill (24-hour window)|Contraception without estrogen|4 mg daily, 24 active and 4 inactive|**High K**, avoid in kidney disease
+Norethindrone 0.35 mg|Micronor, Camila|Progestin-only pill (3-hour window)|Contraception, breastfeeding|0.35 mg daily, no breaks|Late by **3 h**: backup 2 days
+Norelgestromin/ethinyl estradiol|Xulane|Contraceptive patch|Contraception|1 patch weekly x 3, 1 week off|**Clots**, contraindicated at BMI 30+
+Etonogestrel/ethinyl estradiol|NuvaRing|Vaginal ring|Contraception|1 ring x 3 weeks, 1 week out|**Clots**, out over 3 h: backup
+Medroxyprogesterone injection|Depo-Provera|Injectable progestin|Contraception|150 mg IM or 104 mg SC every 13 weeks|**Bone loss**, weight gain, slow return of fertility
+Etonogestrel implant|Nexplanon|Progestin implant|Contraception, over 99% effective|68 mg under the skin of the arm|**Irregular bleeding**, weaker with enzyme inducers
+Levonorgestrel IUD 52 mg|Mirena, Liletta|Hormonal IUD|Contraception, heavy periods|In place up to 8 years|Expulsion, perforation, spotting
+Copper IUD|Paragard|Nonhormonal IUD|Contraception, emergency use|In place up to 10 years|**Heavier periods**, avoid in Wilson disease
+Levonorgestrel 1.5 mg|Plan B|Emergency progestin|Emergency contraception|1.5 mg once **within 72 h**|Works less well at higher weight
+Ulipristal|Ella|Progesterone receptor modulator|Emergency contraception|30 mg once **within 120 h**|Wait 5 days to start hormones
+## Bleeding, fibroids and endometriosis
+Tranexamic acid|Lysteda|Antifibrinolytic|Heavy periods|1,300 mg TID up to 5 days|**No active or past clots**, no estrogen pill with it
+Medroxyprogesterone oral|Provera|Oral progestin (withdrawal bleed)|Amenorrhea, anovulatory bleeding|5 to 10 mg daily x 5 to 10 days|Rule out pregnancy
+Norethindrone acetate|Aygestin|Oral progestin (high dose)|Endometriosis, bleeding|5 to 15 mg daily|Bloating, mood, not a contraceptive label
+Conjugated estrogens IV|Premarin IV|IV estrogen|Acute heavy bleeding|25 mg IV every 4 to 6 h, up to 24 h|**Clots**, nausea, add a progestin after
+Naproxen|Aleve, Naprosyn|NSAID (long acting)|Cramps, heavy periods|500 mg, then 250 to 500 mg BID|**Ulcer, kidney**, avoid from 20 weeks
+Mefenamic acid|Ponstel|NSAID (fenamate)|Cramps|500 mg, then 250 mg every 6 h|GI upset, max 7 days or less
+Elagolix|Orilissa|GnRH antagonist|Endometriosis pain|150 mg daily up to 24 months|**Bone loss**, hot flashes, mood
+Relugolix/estradiol/norethindrone|Myfembree|GnRH antagonist with add-back|Fibroids, endometriosis|1 tablet daily up to 24 months|**Clots**, bone loss
+Leuprolide|Lupron Depot|GnRH agonist|Endometriosis, shrink fibroids|3.75 mg IM monthly|**Flare first**, then hot flashes, bone loss
+Megestrol|Megace|Progestin for hyperplasia|Hyperplasia, some endometrial cancer|40 to 320 mg a day|Weight gain, **clots**
+## Menopause and bone
+Estradiol patch|Climara, Vivelle-Dot|Transdermal estrogen|Hot flashes|0.025 to 0.1 mg/day patch|**Add progestogen if uterus**, less clot risk than oral
+Estradiol oral|Estrace|Oral estrogen|Hot flashes|0.5 to 2 mg daily|**Add progestogen if uterus**, clots
+Estradiol vaginal|Vagifem, Estrace cream|Vaginal estrogen|Dryness, recurrent UTI|10 mcg nightly x 2 weeks, then twice weekly|Very low absorption, no progestogen needed
+Conjugated estrogens|Premarin|Mixed estrogens|Hot flashes|0.3 to 0.625 mg daily|**Add progestogen if uterus**
+Micronized progesterone|Prometrium|Natural progesterone|Protect the lining|100 mg nightly, or 200 mg x 12 days a month|Sleepy, contains **peanut oil**
+Fezolinetant|Veozah|NK3 blocker|Hot flashes without hormones|45 mg daily|**Liver injury**: test before and during
+Elinzanetant|Lynkuet|NK1 and NK3 blocker|Hot flashes without hormones|120 mg at bedtime|Sleepiness, check liver tests
+Paroxetine 7.5 mg|Brisdelle|SSRI|Hot flashes|7.5 mg at night|**Avoid with tamoxifen**
+Venlafaxine|Effexor XR|SNRI|Hot flashes, fine with tamoxifen|37.5 to 75 mg daily|BP rise, taper off
+Ospemifene|Osphena|SERM for vaginal atrophy|Painful sex after menopause|60 mg daily with food|Hot flashes, **clots**
+Raloxifene|Evista|SERM for bone|Osteoporosis, lower breast cancer risk|60 mg daily|**Clots**, worse hot flashes
+Alendronate|Fosamax|Bisphosphonate|Osteoporosis|70 mg weekly|Upright 30 min, jaw necrosis
+Denosumab|Prolia|RANK ligand blocker|Osteoporosis|60 mg SC every 6 months|**Rebound fractures if stopped**, low Ca
+## Fertility and hormones
+Letrozole|Femara|Aromatase inhibitor|Ovulation induction in PCOS|2.5 to 7.5 mg daily, cycle days 3 to 7|Rule out pregnancy, twins less often than clomiphene
+Clomiphene|Clomid|SERM for ovulation|Ovulation induction|50 mg daily x 5 days|**Vision changes**, twins, hot flashes
+Follitropin|Gonal-f, Follistim|FSH injection|IVF, ovulation induction|Specialist dosed, often 75 to 225 units daily|**Ovarian hyperstimulation**, multiples
+Human chorionic gonadotropin|Ovidrel, Novarel|Ovulation trigger|Trigger ovulation|250 mcg SC once (Ovidrel)|Hyperstimulation, **false positive hCG**
+Cabergoline|Dostinex|Dopamine agonist|High prolactin|0.25 mg twice weekly, up to 1 mg|Nausea, low BP, valve disease at high dose
+Metformin|Glucophage|Biguanide|PCOS with metabolic risk|500 mg daily up to 1,000 mg BID|GI upset, low B12
+Spironolactone|Aldactone|Androgen and aldosterone blocker|Hair growth, acne in PCOS|50 to 100 mg BID|**Needs contraception**, high K
+Levothyroxine|Synthroid|Thyroid hormone|Hypothyroidism in pregnancy|Raise dose 25 to 30% at positive test|Check TSH **every 4 weeks** to mid-pregnancy
+## Vaginal infections and STIs
+Metronidazole oral|Flagyl|Nitroimidazole|BV, trichomonas, PID|500 mg BID x 7 days|Metallic taste, nausea
+Metronidazole gel|MetroGel-Vaginal|Vaginal nitroimidazole|BV|1 applicator nightly x 5 days|Not for trichomonas
+Clindamycin cream|Cleocin vaginal|Vaginal lincosamide|BV|1 applicator nightly x 7 days|**Weakens latex** for 5 days
+Tinidazole|Tindamax|Nitroimidazole (long half-life)|Trichomonas, BV|2 g once for trichomonas|Avoid in pregnancy
+Secnidazole|Solosec|Single-dose nitroimidazole|BV, trichomonas|2 g granules once|Yeast infection after
+Fluconazole|Diflucan|Oral azole|Yeast|150 mg once|**Avoid in pregnancy**, interactions
+Clotrimazole|Lotrimin, Gyne-Lotrimin|Topical azole|Yeast, **safe in pregnancy**|1% cream nightly x 7 days|Weakens latex, local burning
+Ibrexafungerp|Brexafemme|Glucan synthase inhibitor|Yeast, recurrent yeast|300 mg twice in 1 day|**Contraindicated in pregnancy**
+Boric acid|Boric acid suppository|Vaginal antiseptic|Resistant yeast or BV|600 mg vaginal nightly x 14 to 21 days|**Toxic if swallowed**, never in pregnancy
+Ceftriaxone|Rocephin|Third-generation cephalosporin|Gonorrhea, PID|500 mg IM once (1 g if 150 kg+)|Allergy, add chlamydia cover
+Doxycycline|Vibramycin|Tetracycline|Chlamydia, PID|100 mg BID x 7 days, PID 14 days|**Not in pregnancy**, sunburn
+Azithromycin|Zithromax|Macrolide|Chlamydia **in pregnancy**|1 g once|GI upset, test of cure at 4 weeks
+Benzathine penicillin G|Bicillin L-A|Long-acting penicillin|Syphilis|2.4 million units IM once, weekly x 3 if late|**Never IV**, fever reaction
+Valacyclovir|Valtrex|Antiviral (herpes)|Genital herpes|1 g BID x 7 to 10 days first; 500 mg BID x 3 days recurrent|500 mg BID **from 36 weeks** in pregnancy
+Imiquimod|Aldara|Immune activator|Genital warts|5% cream 3 nights a week, up to 16 weeks|Skin irritation, avoid in pregnancy
+## Bladder
+Nitrofurantoin|Macrobid|Urinary antiseptic|Cystitis, bacteriuria|100 mg BID x 5 to 7 days|**Avoid at 38 weeks on**, G6PD
+TMP-SMX|Bactrim|Folate pathway blocker|Cystitis|1 DS tablet BID x 3 days|**Avoid in first trimester and near term**
+Fosfomycin|Monurol|Cell wall blocker (single dose)|Cystitis, fine in pregnancy|3 g once|Diarrhea, not for pyelonephritis
+Cephalexin|Keflex|First-generation cephalosporin|UTI in pregnancy|500 mg BID to QID x 5 to 7 days|Allergy
+Mirabegron|Myrbetriq|Beta-3 agonist (raises BP)|Overactive bladder|25 to 50 mg daily|**BP rise**
+Vibegron|Gemtesa|Beta-3 agonist (BP neutral)|Overactive bladder|75 mg daily|Urinary retention
+Oxybutynin|Ditropan|Antimuscarinic|Overactive bladder|5 mg BID to TID, or 5 to 10 mg XL|Dry mouth, **confusion in older adults**
+## Prenatal care and early pregnancy
+Folic acid|Folate|B vitamin|Prevent neural tube defects|0.4 mg daily, **4 mg** if prior NTD|Start 1 to 3 months before conception
+Doxylamine/pyridoxine|Diclegis, Bonjesta|Antihistamine + vitamin B6|Nausea of pregnancy, first choice|2 tablets at night, up to 4 a day (10/10 mg)|Sleepiness
+Ondansetron|Zofran|5-HT3 blocker|Nausea, second line|4 to 8 mg every 8 h|Long QT, tiny cleft risk before 10 weeks
+Metoclopramide|Reglan|Dopamine blocker|Nausea of pregnancy|5 to 10 mg every 6 to 8 h|**Dystonia**, tardive dyskinesia
+Aspirin low dose|Baby aspirin|Antiplatelet (COX-1)|Prevent preeclampsia|81 mg daily from 12 weeks, best before 16|Bleeding, true allergy
+Ferrous sulfate|Feosol|Oral iron|Iron deficiency|325 mg (65 mg iron) daily or every other day|Constipation, dark stools
+Iron sucrose|Venofer|IV iron|Anemia late in pregnancy, oral iron fails|200 to 300 mg IV per visit|Low BP, avoid first trimester
+Progesterone vaginal|Endometrin, Crinone|Vaginal progesterone|Short cervix|200 mg nightly to 36+6 weeks|Discharge, sleepiness
+Insulin NPH|Humulin N|Intermediate insulin|Gestational diabetes|Often 0.1 to 0.2 units/kg at bedtime|**Low glucose**, needs rise until 36 weeks
+Labetalol oral|Trandate|Beta-blocker (alpha and beta)|Chronic HTN in pregnancy|100 to 200 mg BID, max 2,400 mg/day|**Avoid in asthma**
+Nifedipine ER|Procardia XL|Calcium channel blocker (dihydropyridine)|Chronic HTN in pregnancy|30 to 60 mg daily, max 120 mg|Headache, swelling
+Methyldopa|Aldomet|Central alpha-2 agonist|HTN in pregnancy, third choice|250 mg BID to TID|Sedation, **depression**, liver injury
+Enoxaparin|Lovenox|Low molecular weight heparin|VTE in pregnancy|1 mg/kg BID; prevention 40 mg daily|Stop **24 h before** planned epidural (full dose)
+Propylthiouracil|PTU|Thionamide|Graves in the first trimester|50 to 150 mg TID|**Liver failure**, agranulocytosis
+Rh immune globulin|RhoGAM|Anti-D antibody|Rh negative at 28 weeks|300 mcg IM|Useless if already sensitized
+Methotrexate|Trexall|Folate antagonist|Ectopic pregnancy|50 mg/m2 IM once, repeat if hCG falls under 15%|**No folic acid, NSAIDs or alcohol**
+Mifepristone|Mifeprex|Progesterone blocker|Early pregnancy loss|200 mg PO, then misoprostol|**Exclude ectopic**, remove IUD
+Misoprostol|Cytotec|Prostaglandin E1|Early pregnancy loss|800 mcg vaginal, may repeat|Cramps, heavy bleeding, fever
+## Vaccines
+Tdap|Boostrix, Adacel|Inactivated toxoid vaccine|Protect newborn from pertussis|0.5 mL IM at **27 to 36 weeks**, every pregnancy|Sore arm
+RSV vaccine|Abrysvo|Prefusion F vaccine|Protect newborn from RSV|0.5 mL IM at **32 to 36+6 weeks**, Sept to Jan|Only Abrysvo is for pregnancy
+Influenza vaccine|Fluzone and others|Inactivated flu vaccine|Any trimester|0.5 mL IM each season|**No nasal live vaccine**
+HPV vaccine|Gardasil 9|HPV L1 vaccine|Prevent cervical cancer|2 doses if started before 15, otherwise 3|Fainting, not given in pregnancy
+MMR vaccine|M-M-R II|Live viral vaccine|Rubella nonimmune, **after birth**|0.5 mL SC or IM|**Never in pregnancy**, wait 4 weeks to conceive
+## Cancer, breast, skin and mood
+Tamoxifen|Nolvadex|SERM for breast|ER+ breast cancer|20 mg daily, 5 to 10 years|**Clots, endometrial cancer**
+Anastrozole|Arimidex|Aromatase inhibitor|ER+ breast cancer after menopause|1 mg daily|**Bone loss**, joint pain
+Trastuzumab|Herceptin|HER2 antibody|HER2+ breast cancer|IV by weight every 1 to 3 weeks|**Heart failure**: check EF
+Carboplatin|Paraplatin|Platinum chemotherapy|Ovarian, endometrial cancer|Dosed by AUC, specialist only|**Low platelets**, allergy
+Olaparib|Lynparza|PARP inhibitor|BRCA ovarian or breast cancer|300 mg BID|Anemia, rare leukemia
+Clobetasol|Temovate|Super-potent topical steroid|Lichen sclerosus|0.05% ointment nightly, then taper|Skin thinning
+Dicloxacillin|Dynapen|Penicillinase-resistant penicillin|Mastitis|500 mg QID x 10 to 14 days|Allergy, no MRSA cover
+Sertraline|Zoloft|SSRI|Depression in pregnancy and postpartum|25 to 50 mg, up to 200 mg|Screen for **bipolar** first
+Zuranolone|Zurzuvae|GABA-A modulator|Postpartum depression|50 mg nightly x 14 days with fat|**No driving for 12 h**
+Buprenorphine|Subutex, Suboxone|Partial opioid agonist|Opioid use disorder in pregnancy|2 to 4 mg start, often 8 to 24 mg/day|Withdrawal if started too early, newborn withdrawal
+# ld
+## Uterotonics and bleeding
+Oxytocin|Pitocin|Oxytocin agonist|Induction, **first for PPH**|Labor 0.5 to 2 mU/min and up; PPH 10 to 40 units in fluid or 10 units IM|**Tachysystole**, low Na, no fast IV push
+Misoprostol|Cytotec|Prostaglandin E1|Ripening, PPH|Ripening 25 mcg vaginal; PPH 600 to 1,000 mcg|**No prior cesarean** for ripening, fever
+Dinoprostone|Cervidil, Prepidil|Prostaglandin E2|Cervical ripening|10 mg insert up to 12 h|Remove for tachysystole, **no prior cesarean**
+Methylergonovine|Methergine|Ergot|PPH|0.2 mg **IM** every 2 to 4 h|**Hypertension**, never IV push
+Carboprost|Hemabate|Prostaglandin F2-alpha|PPH|250 mcg IM every 15 to 90 min, max 8 doses|**Asthma**, diarrhea
+Tranexamic acid|Cyklokapron|Antifibrinolytic|PPH within 3 h|1 g IV over 10 min, repeat once after 30 min|Active clot, seizure
+Fibrinogen concentrate|RiaSTAP, Fibryga|Clotting factor I|PPH with fibrinogen under 200|Often 2 to 4 g IV by local protocol|Clots, off-label in many settings
+Prothrombin complex concentrate|Kcentra|Factors II, VII, IX, X|Warfarin reversal|25 to 50 units/kg by INR|**Clots**, give vitamin K too
+## Tocolysis, steroids and magnesium
+Magnesium sulfate|Magnesium sulfate|NMDA and calcium blocker|Eclampsia, severe preeclampsia, fetal brain|4 to 6 g IV over 20 to 30 min, then 1 to 2 g/h|**Lost reflexes, slow breathing**, avoid in myasthenia
+Calcium gluconate|Calcium gluconate|Magnesium antidote|Magnesium toxicity|1 g (10 mL of 10%) IV over 3 min or more|Slow heart rate if pushed fast
+Betamethasone|Celestone|Antenatal steroid (2 doses)|Fetal lungs, 24 to 33+6 weeks|12 mg IM x 2, 24 h apart|**High maternal glucose**
+Dexamethasone|Decadron|Antenatal steroid (4 doses)|Fetal lungs if no betamethasone|6 mg IM x 4, 12 h apart|High maternal glucose
+Nifedipine immediate release|Procardia|Calcium channel blocker (dihydropyridine)|Tocolysis, severe BP|Tocolysis 20 to 30 mg, then 10 to 20 mg every 4 to 6 h; BP 10 mg, then 20 mg|Low BP, headache
+Indomethacin|Indocin|NSAID|Tocolysis **under 32 weeks**|50 to 100 mg, then 25 mg every 6 h, max 48 h|**Ductus closure, low fluid**
+Terbutaline|Brethine|Beta-2 agonist|Tachysystole, version|0.25 mg SC|**Fast heart rate**, heart disease, not past 48 to 72 h
+Nitroglycerin|Nitro|Nitrate|Relax uterus: inversion, retained placenta|50 to 200 mcg IV|**Low BP**, very short acting
+## Blood pressure and heart
+Labetalol IV|Trandate|Beta-blocker (alpha and beta)|BP 160/110 or higher|20, 40, then 80 mg IV every 10 min, max 300 mg|**Asthma**, slow heart rate
+Hydralazine|Apresoline|Direct vasodilator|BP 160/110 or higher|5 to 10 mg IV every 20 min, max 20 mg|Low BP, fast heart rate
+Nicardipine|Cardene|IV calcium channel blocker|Resistant severe BP|5 mg/h IV, up to 15 mg/h|ICU level monitoring
+Esmolol|Brevibloc|Ultra-short beta-blocker|BP at intubation, fast rhythms|0.5 mg/kg IV, then 50 mcg/kg/min|**Fetal bradycardia**
+Enalapril|Vasotec|ACE inhibitor|**Postpartum** hypertension|5 to 20 mg daily|**Never before birth**, fine with breastfeeding
+Furosemide|Lasix|Loop diuretic|Pulmonary edema, postpartum BP|20 to 40 mg IV or PO|Low K, volume loss
+Phenylephrine|Neo-Synephrine|Alpha-1 agonist|**Low BP after a spinal or epidural**|50 to 100 mcg IV|Reflex slow heart rate
+Ephedrine|Akovaz|Mixed alpha and beta agonist|Low BP with slow heart rate|5 to 10 mg IV|Fast heart rate, crosses to fetus
+Norepinephrine|Levophed|Alpha-1 pressor with beta-1|Septic shock, some spinals|0.05 to 0.1 mcg/kg/min and up|Tissue injury if it leaks
+Epinephrine|Adrenalin|Nonselective adrenergic agonist|Anaphylaxis, arrest|0.3 to 0.5 mg IM; **1 mg IV in arrest**|Do not mix up the two doses
+Adenosine|Adenocard|AV node blocker|Maternal SVT|6 mg fast IV push, then 12 mg|**Asthma**, brief pause
+Amiodarone|Nexterone|Class III antiarrhythmic|VF or pulseless VT arrest|300 mg IV, then 150 mg|Fetal thyroid, still give in arrest
+## Infection
+Penicillin G|Pfizerpen|Natural penicillin|**GBS prophylaxis**|5 million units IV, then 2.5 to 3 million every 4 h|Allergy
+Ampicillin|Ampicillin|Aminopenicillin|IAI, GBS, PPROM|2 g IV every 6 h (IAI)|Rash, allergy
+Amoxicillin|Amoxil|Oral aminopenicillin|PPROM after 48 h of IV|250 mg every 8 h x 5 days|**Do not swap for Augmentin** (NEC)
+Cefazolin|Ancef|First-generation cephalosporin|**Cesarean**, GBS with mild allergy|2 g IV before incision, 3 g if 120 kg+|Severe penicillin allergy
+Gentamicin|Garamycin|Aminoglycoside|IAI, endometritis|5 mg/kg IV every 24 h|**Kidney, hearing**, myasthenia
+Clindamycin|Cleocin|Lincosamide|Endometritis, GBS if sensitive|900 mg IV every 8 h|**C. difficile**
+Vancomycin|Vancocin|Glycopeptide|GBS with severe allergy, clindamycin resistant|20 mg/kg IV every 8 h, max 2 g|Slow infusion, kidney
+Azithromycin|Zithromax|Macrolide|PPROM; add for cesarean in labor|1 g PO once for PPROM; 500 mg IV cesarean|Long QT
+Erythromycin|Ery-Tab|Macrolide (older)|PPROM alternative|250 mg IV every 6 h x 48 h, then 333 mg PO every 8 h|GI upset
+Metronidazole|Flagyl|Nitroimidazole|IAI with cesarean, 4th degree tear|500 mg IV|Nausea
+Ceftriaxone|Rocephin|Third-generation cephalosporin|Pyelonephritis in pregnancy|1 to 2 g IV daily|**No IV calcium in newborns** with it
+Piperacillin/tazobactam|Zosyn|Antipseudomonal penicillin|Severe sepsis, resistant IAI|3.375 to 4.5 g IV every 6 h|Allergy, kidney
+Cefoxitin|Mefoxin|Second-generation cephalosporin (anaerobes)|Third or fourth degree tear, single dose|1 to 2 g IV once|Severe penicillin allergy
+Acyclovir|Zovirax|Antiviral (herpes)|HSV from 36 weeks, severe HSV|400 mg PO TID; 5 to 10 mg/kg IV every 8 h|Hydrate, kidney
+Zidovudine|Retrovir|HIV NRTI|HIV in labor, viral load over 1,000|2 mg/kg IV over 1 h, then 1 mg/kg/h|Anemia
+Oseltamivir|Tamiflu|Neuraminidase inhibitor|Flu in pregnancy, do not wait for test|75 mg BID x 5 days|Nausea
+## Epidural, spinal and local
+Bupivacaine|Marcaine, Sensorcaine|Amide local (long acting)|Epidural, **spinal for cesarean**|Epidural 0.0625 to 0.125%; spinal about 10 to 12 mg|**Heart toxicity**, never 0.75% epidural in OB
+Ropivacaine|Naropin|Amide local (less motor block)|Labor epidural|0.1 to 0.2% infusion|Low BP
+Lidocaine|Xylocaine|Amide local (short acting)|Repair, epidural top-up|Max 4.5 mg/kg, 7 mg/kg with epinephrine|Ringing ears, seizure
+Chloroprocaine|Nesacaine|Ester local (fastest)|**Emergency cesarean** through epidural|3%, 15 to 20 mL in divided doses|Weakens later epidural morphine
+Lipid emulsion|Intralipid 20%|Local anesthetic antidote|Local anesthetic toxicity|1.5 mL/kg bolus, 100 mL if over 70 kg|Do not delay CPR
+## Opioids and sedation
+Fentanyl|Sublimaze|Opioid (short acting)|Labor pain, epidural mix|50 to 100 mcg IV every hour|Breathing, newborn sedation
+Sufentanil|Sufenta|Opioid (very potent)|Epidural and spinal mix|2.5 to 5 mcg spinal|**Itch**, fetal bradycardia
+Remifentanil|Ultiva|Opioid (ultra short acting)|Labor when epidural is not possible|PCA by anesthesia only|**Apnea**: one-to-one nursing
+Morphine|Duramorph|Opioid (long acting)|Pain after cesarean, therapeutic rest|100 to 150 mcg spinal; 10 to 15 mg IM rest|**Late slow breathing**, itch
+Hydromorphone|Dilaudid|Opioid (strong)|Severe pain after cesarean|0.2 to 0.5 mg IV|Breathing, sedation
+Oxycodone|Roxicodone|Oral opioid|Breakthrough pain after cesarean|5 mg every 4 to 6 h as needed|Few tablets, **infant sedation**
+Nalbuphine|Nubain|Opioid agonist-antagonist (kappa)|Labor pain, opioid itch|10 mg IV or IM; 2.5 to 5 mg for itch|**Withdrawal** in opioid dependence
+Butorphanol|Stadol|Opioid agonist-antagonist (partial)|Labor pain|1 to 2 mg IV or IM every 4 h|**Withdrawal**, sinusoidal-like tracing
+Naloxone|Narcan|Opioid blocker|Opioid overdose in the mother|0.04 to 0.4 mg IV, repeat|Not routine for newborns
+Methadone|Dolophine|Full opioid agonist|Opioid use disorder|Continue home dose, often split in pregnancy|**Long QT**, newborn withdrawal
+Nitrous oxide|Nitronox|Inhaled analgesic|Labor pain|50% with oxygen, self-held mask|Dizzy, nausea, **B12 deficiency**
+Ketamine|Ketalar|NMDA blocker|Failed block, bleeding mother|10 to 20 mg IV; 1 to 1.5 mg/kg induction|BP rise, vivid dreams
+Propofol|Diprivan|IV anesthetic (GABA)|General anesthesia|2 to 2.5 mg/kg IV|**Low BP**
+Etomidate|Amidate|IV anesthetic (heart stable)|Unstable mother|0.2 to 0.3 mg/kg IV|Adrenal suppression
+Succinylcholine|Anectine|Depolarizing muscle blocker|Rapid intubation|1 to 1.5 mg/kg IV|**High K, malignant hyperthermia**
+Rocuronium|Zemuron|Nondepolarizing muscle blocker|Rapid intubation|1 to 1.2 mg/kg IV|**Lasts longer with magnesium**
+Sugammadex|Bridion|Rocuronium reversal|Reverse rocuronium|2 to 4 mg/kg, 16 mg/kg rescue|**Weakens hormonal contraception** 7 days
+Midazolam|Versed|Benzodiazepine|Seizure, anxiety after birth|10 mg IM for status; 1 to 2 mg IV|Breathing, amnesia
+Levetiracetam|Keppra|Antiseizure (SV2A)|Seizure if magnesium cannot be used|1,000 to 1,500 mg IV; 60 mg/kg in status|Irritability
+## Stomach and comfort
+Sodium citrate|Bicitra|Nonparticulate antacid|**Before cesarean**|30 mL PO|Bad taste
+Famotidine|Pepcid|H2 blocker|Before cesarean, reflux|20 mg IV or PO|Headache
+Metoclopramide|Reglan|Dopamine blocker|Nausea, empty the stomach|10 mg IV slowly|**Dystonia**
+Ondansetron|Zofran|5-HT3 blocker|Nausea|4 mg IV|Long QT, headache
+Promethazine|Phenergan|Phenothiazine|Nausea, therapeutic rest|12.5 to 25 mg IM or PO|**Tissue injury IV**, sedation
+Diphenhydramine|Benadryl|First-generation antihistamine|Allergy, dystonia|25 to 50 mg IV or PO|Sedation
+Acetaminophen|Tylenol|Analgesic (non-NSAID)|Pain, fever in labor|650 to 1,000 mg every 6 h, max 4 g|Liver
+Ibuprofen|Motrin|NSAID|**Postpartum** cramps and pain|600 mg every 6 h|Not before birth, kidney injury
+Ketorolac|Toradol|NSAID (injectable)|Pain after cesarean|15 to 30 mg IV every 6 h, max 5 days|Bleeding, kidney
+Docusate|Colace|Stool softener|After birth or tear repair|100 mg BID|Weak effect, add PEG for deep tears
+Polyethylene glycol|MiraLAX|Osmotic laxative|**After 3rd or 4th degree tear**|17 g daily or BID|Loose stools
+Simethicone|Gas-X|Anti-gas agent|Gas after cesarean|80 mg QID|Very safe
+## Blood, clots, sugar and Rh
+Rh immune globulin|RhoGAM|Anti-D antibody|Rh negative mother, positive baby|300 mcg **within 72 h**|More if large fetal bleed
+Heparin|Heparin|Unfractionated heparin|Near delivery, kidney failure|5,000 to 10,000 units SC every 12 h|HIT, reverse with protamine
+Enoxaparin|Lovenox|Low molecular weight heparin|After cesarean at high risk|40 mg SC daily, higher in obesity|Neuraxial timing: **12 h or 24 h**
+Protamine|Protamine|Heparin antidote|Heparin bleeding|1 mg per 100 units heparin, max 50 mg|Low BP, allergy
+Iron sucrose|Venofer|IV iron|Postpartum anemia|200 to 300 mg IV per dose|Low BP
+Insulin regular IV|Humulin R|Short-acting insulin|Diabetes in labor|About 0.5 to 2 units/h, glucose 70 to 125|**Cut the dose after birth**
+## Newborn
+Phytonadione|Vitamin K1|Vitamin K|**Prevent newborn bleeding**|0.5 to 1 mg IM within 6 h|Oral form protects less
+Erythromycin eye ointment|Ilotycin|Topical eye macrolide|Prevent gonococcal eye infection|1 cm ribbon in each eye within 24 h|Does not prevent chlamydia well
+Hepatitis B vaccine|Engerix-B, Recombivax|Recombinant surface antigen vaccine|Every newborn 2 kg or more|0.5 mL IM within 24 h|Mother positive: **within 12 h**
+Hepatitis B immune globulin|HyperHEP B|Hepatitis B antibody|Baby of an HBsAg+ mother|0.5 mL IM **within 12 h**|Different thigh from the vaccine
+Dextrose gel 40%|Glutose|Buccal glucose|Low newborn glucose|0.2 g/kg (0.5 mL/kg) in the cheek|Feed after, recheck
+Epinephrine for newborn|Adrenalin 0.1 mg/mL|Newborn resuscitation pressor|HR under 60 after breaths and compressions|0.02 mg/kg IV (0.2 mL/kg)|**Ventilate well first**
+Nirsevimab|Beyfortus|RSV antibody|Baby in RSV season, no maternal vaccine|50 mg IM under 5 kg, 100 mg at 5 kg+|Rare allergy
+Poractant alfa|Curosurf|Surfactant|Preterm lung disease|2.5 mL/kg into the airway, specialist only|Brief slow heart rate, low oxygen
+Caffeine citrate|Cafcit|Methylxanthine|Apnea of prematurity|20 mg/kg load, then 5 to 10 mg/kg daily|Fast heart rate
+## Postpartum unit
+Sertraline|Zoloft|SSRI|Postpartum depression, breastfeeding|25 to 50 mg daily, up to 200 mg|Screen for **bipolar** first
+Buprenorphine|Subutex|Partial opioid agonist|Opioid use disorder|Continue home dose through birth|**No nalbuphine or butorphanol**
+Medroxyprogesterone injection|Depo-Provera|Injectable progestin|Contraception before discharge|150 mg IM|Bone loss, irregular bleeding
+MMR vaccine|M-M-R II|Live viral vaccine|Rubella nonimmune mother|0.5 mL SC or IM before discharge|Fine with breastfeeding, **avoid conceiving 4 weeks**
+Benzocaine spray|Dermoplast|Topical anesthetic|Perineal soreness|Spray 3 to 4 times a day|Rare **methemoglobinemia**

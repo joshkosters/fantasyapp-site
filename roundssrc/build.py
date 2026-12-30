@@ -42,13 +42,23 @@ drugs=[]
 for l in open('drugs.txt').read().strip().split('\n'):
     c=[x.strip() for x in l.split('|')]; assert len(c)==8,(c[0],len(c)); assert all(x.count('**')%2==0 for x in c),c[0]
     drugs.append(dict(id='d'+str(len(drugs)+1),**dict(zip(('n','a','ex','how','use','ae','no','tip'),c))))
+top=[]
+for l in open('top.txt').read().strip().split('\n'):
+    if l.startswith('## '): grp=l[3:]
+    elif l.startswith('# '): lst=l[2:]; num=0
+    else:
+        c=l.split('|'); assert len(c)==6 and l.count('**')%2==0,l; num+=1
+        top.append(dict(id=lst+str(num),k=lst,a=grp,**dict(zip(('n','br','cl','use','dose','w'),c))))
+for k in('im','ob','ld'):
+    ns=[t['n'] for t in top if t['k']==k]; assert len(ns)==len(set(ns))==100,(k,len(ns))
 ids=[t['id'] for t in topics]; assert len(ids)==len(set(ids))
 ex=open('../site/rounds-study-guide/extras.js').read()
 for x in re.findall(r"topic:'(\w+)'",ex): assert x in ids,x
 for t in topics:
     if 'f' in t: assert 'F.'+t['f']+'=' in ex,t['f']
-allt=json.dumps([topics,drugs],ensure_ascii=False)+ex
+allt=json.dumps([topics,drugs,top],ensure_ascii=False)+ex
 okc=set(map(chr,range(32,127)))|set('≥≤→↑↓±×°–—·•½²µéöü’‘“”≠\n')
 print('unsupported',{c for c in allt if c not in okc})
 open('../site/rounds-study-guide/data.js','w').write('window.TOPICS='+'[\n'+',\n'.join(json.dumps(t,ensure_ascii=False) for t in topics)+'\n];\nwindow.DRUGS=[\n'+',\n'.join(json.dumps(t,ensure_ascii=False) for t in drugs)+'\n];\n')
+open('../site/rounds-study-guide/top.js','w').write('window.TOP=[\n'+',\n'.join(json.dumps(t,ensure_ascii=False) for t in top)+'\n];\n')
 from collections import Counter; print(len(topics),Counter(t['a'] for t in topics),len(drugs))

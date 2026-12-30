@@ -1,6 +1,6 @@
 // Rounds: offline support. Network first for the page, cache fallback.
-const C = 'rounds-v1';
-const CORE = ['', 'manifest.webmanifest', 'icon-192.png', 'icon-180.png', 'systems.js', 'data.js', 'extras.js', 'app.js', 'pdf.js', 'fonts.js', 'jspdf.umd.min.js'].map(f => '/rounds-study-guide/' + f);
+const C = 'rounds-v2';
+const CORE = ['', 'manifest.webmanifest', 'icon-192.png', 'icon-180.png', 'systems.js', 'data.js', 'top.js', 'extras.js', 'app.js', 'pdf.js', 'fonts.js', 'jspdf.umd.min.js'].map(f => '/rounds-study-guide/' + f);
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(CORE)).catch(() => {})); });
 self.addEventListener('activate', e => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k.startsWith('rounds-') && k !== C) await caches.delete(k);

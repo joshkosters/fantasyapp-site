@@ -64,6 +64,7 @@ table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.35}th,td{
 .score{font-size:64px;line-height:1;font-weight:800}
 /* drugs */
 .drugs{display:grid;gap:12px;margin-top:14px}@media(min-width:760px){.drugs{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}.drug dl{margin:12px 0 0;display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px 10px;font-size:15px;line-height:1.4}.drug dt{color:var(--mute)}.drug dd{margin:0}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:12px -16px 0;padding:0 16px}.chips button{flex:none;min-height:44px;padding:0 14px;border-radius:22px;box-shadow:inset 0 0 0 1.5px #a89f8c;font-weight:600;font-size:15px}.chips [aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
 /* progress */
 .stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stat .card{color:#fff}.stat .score{font-size:44px}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;height:170px;align-items:end;margin-top:18px}.days>div{display:grid;gap:6px;justify-items:center;height:100%;grid-template-rows:auto 1fr auto;font-size:13px}.days .col{display:flex;gap:3px;align-items:flex-end;height:100%}.days i{width:9px;border-radius:3px 3px 0 0;background:var(--brown);min-height:2px}.days i+i{background:var(--tan)}
@@ -78,6 +79,7 @@ table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.35}th,td{
 <div id="toast" role="status"></div>
 <script src="systems.js"></script>
 <script src="data.js"></script>
+<script src="top.js"></script>
 <script src="extras.js"></script>
 <script src="app.js"></script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>

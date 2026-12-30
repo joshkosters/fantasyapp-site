@@ -95,6 +95,17 @@
     for(const d of list){const h=card(d,0,0);let c=y[0]<=y[1]?0:1;if(y[c]+h>H-24){c=1-c;if(y[c]+h>H-24){doc.addPage();head();y=[60,60];c=0}}
       card(d,MX+c*(w+10),y[c],h);y[c]+=h+10}}
 
+  function top(doc,list,title){
+    const X=[MX,MX+150,MX+262,MX+410],CW=[144,106,142,130],s=8.6;let y,grp;
+    const head=()=>{doc.setFillColor(COL.im);doc.rect(0,0,W,48,'F');doc.setFont('Fig','bold');doc.setFontSize(18);doc.setTextColor('#ffffff');doc.text(title,MX,31);
+      doc.setFont('Fig','normal');doc.setFontSize(7.5);doc.setTextColor(MUTE);doc.text('Study aid, usual adult doses unless marked newborn. Confirm before patient care.',MX,H-9);
+      doc.setFont('Fig','bold');doc.setFontSize(8.5);doc.setTextColor(COL.ob);['Drug and class','Use for','Usual dose','Watch'].forEach((t,i)=>doc.text(t,X[i],62));y=68};
+    head();
+    for(const d of list){const cells=yy=>[rich(doc,d.n,X[0],yy,CW[0],s+.8,{bold:true})+rich(doc,(d.br===d.n?'':d.br+'. ')+d.cl,X[0],yy==null?null:yy+rich(doc,d.n,0,null,CW[0],s+.8,{bold:true}),CW[0],s-.6,{color:MUTE}),...['use','dose','w'].map((k,i)=>rich(doc,d[k],X[i+1],yy,CW[i+1],s))];
+      const h=Math.max(...cells(null))+7,g=d.a!==grp;if(y+h+(g?20:0)>H-22)doc.addPage(),head();
+      if(g){grp=d.a;doc.setFont('Fig','bold');doc.setFontSize(11.5);doc.setTextColor(COL.im);doc.text(grp,MX,y+13);y+=19}
+      cells(y+3);y+=h;doc.setDrawColor(LINE);doc.setLineWidth(.5);doc.line(MX,y,W-MX,y)}}
+
   function drills(doc,orders,sorts){
     let y;const head=t=>{doc.setFillColor(COL.im);doc.rect(0,0,W,48,'F');doc.setFont('Fig','bold');doc.setFontSize(18);doc.setTextColor('#ffffff');doc.text(t,MX,31);y=64};
     const shuffle=(a,id)=>{a=a.slice();let h=hash(id);for(let i=a.length-1;i>0;i--){h=(h*1103515245+12345)>>>0;const j=(h>>>8)%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -117,5 +128,5 @@
       y[c]=yy+11}
     if(Math.max(...y)>H-10)throw new Error('contents overflow '+y)}
 
-  root.SheetPDF={create,cover,sheet,drugs,drills,rich,choices,COL};
+  root.SheetPDF={create,cover,sheet,drugs,top,drills,rich,choices,COL};
 })(typeof window==='undefined'?globalThis:window);
