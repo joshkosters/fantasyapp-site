@@ -1,0 +1,563 @@
+# bc | gy | Contraception
+G Match the method to the patient's risks, then to her preference.
+P Most effective: **implant, IUDs, sterilization** (under 1% failure) ; Then **DMPA**, then pill, patch, ring ; Then condoms
+S Ask about: **migraine with aura, smoking, BP, clots, breast cancer, breastfeeding**
+D BP before estrogen ; Rule out pregnancy ; Pelvic exam only for an IUD ; Test for STIs on the day of insertion if at risk
+T **LNG IUD**: up to 8 years, lighter periods ; **Copper IUD**: 10 years, no hormones, heavier periods ; **Implant**: 3 to 5 years by label, irregular bleeding ; **DMPA**: every 13 weeks ; Emergency: **copper or LNG 52 mg IUD**, ulipristal within 120 h, levonorgestrel within 72 h
+W **No estrogen**: aura, age 35+ and 15+ cigarettes a day, prior VTE or stroke, BP 160/100+, current breast cancer, **under 3 weeks postpartum** ; Avoid IUD insertion with active PID or purulent cervicitis ; Rifampin and enzyme inducers weaken pills and the implant
+M Estrogen = **clot risk**. If she clots, smokes at 35+, or sees auras, go **progestin or copper**.
+X Smoker age 38 who wants the pill
+Q A patient 10 days postpartum is breastfeeding and wants contraception today. Which is contraindicated? || Combined pill || Etonogestrel implant || Progestin-only pill || Levonorgestrel IUD || Postpartum clot risk peaks in the first 3 weeks, so estrogen is contraindicated.
+
+# aub | gy | Abnormal uterine bleeding
+G Bleeding that is off in timing, amount or length. Rule out pregnancy, then cancer.
+P Structural: **Polyp, Adenomyosis, Leiomyoma, Malignancy** ; Nonstructural: **Coagulopathy, Ovulatory, Endometrial, Iatrogenic**
+S Heavy, prolonged, irregular or between periods ; Anovulatory: skipped, then heavy
+D **hCG, CBC, TSH**, vWD screen if heavy since menarche ; **Transvaginal ultrasound** ; **Endometrial biopsy**: age 45+, or younger with obesity, PCOS or failed therapy
+T Stable: **LNG IUD**, combined pill, tranexamic acid, NSAIDs ; Acute heavy: **IV estrogen**, high-dose pills or progestin, tranexamic acid ; Unstable: tamponade, D&C ; Done with childbearing: ablation or hysterectomy
+W Any **postmenopausal bleeding** is cancer until proven otherwise ; Do not ablate before a biopsy
+M **PALM-COEIN**: PALM you can see, COEIN you cannot.
+X Irregular heavy bleeding in a 47-year-old
+Q A 48-year-old has 6 months of irregular heavy bleeding. hCG and TSH are normal. Next step? || Endometrial biopsy || Start combined pills || Hysterectomy || Reassure, perimenopause || AUB at 45 or older needs endometrial sampling before treatment.
+
+# fibroid | gy | Fibroids and adenomyosis
+G Fibroids are muscle lumps. Adenomyosis is lining buried in the muscle.
+P Estrogen dependent ; Fibroids more common in **Black women**, nulliparity ; Adenomyosis: parous, age 35 to 50
+S Fibroids: **heavy periods, pressure, firm irregular uterus** ; Adenomyosis: heavy **painful** periods, **soft, boggy, symmetric** uterus
+D **Transvaginal ultrasound** ; Saline sonogram for submucosal ; MRI for planning
+T No symptoms: observe ; **LNG IUD**, pills, tranexamic acid ; GnRH antagonist (relugolix or elagolix combination) ; **Myomectomy** to keep fertility ; Embolization ; Hysterectomy cures both
+W Pregnancy: red degeneration causes pain, treat with **acetaminophen**, short NSAID course only before 20 weeks ; Growth after menopause: consider sarcoma
+M **Fib**roid = **f**irm. A**d**enomyosis = **d**oughy.
+X Enlarged, firm, irregular uterus with heavy bleeding
+Q A 42-year-old with three children has painful heavy periods and a soft, globular, tender uterus. Diagnosis? || Adenomyosis || Leiomyoma || Endometrial cancer || Endometriosis || Uniform, boggy and tender points to adenomyosis. Fibroids feel firm and irregular.
+
+# endo | gy | Endometriosis
+G Lining-like tissue outside the uterus bleeds, scars and hurts.
+P Retrograde menstruation, family history, early menarche
+S **3 Ds**: dysmenorrhea, dyspareunia, dyschezia ; **Infertility** ; Fixed retroverted uterus, uterosacral nodules
+D **Clinical diagnosis is enough to start treatment** ; Ultrasound or MRI for endometrioma and deep disease ; Laparoscopy with biopsy confirms
+T **NSAIDs + hormonal suppression** (continuous pill, progestin, LNG IUD) ; Next: GnRH antagonist or agonist with add-back ; Surgery: excision ; Infertility: IVF
+W Normal exam and imaging **do not exclude it** ; GnRH drugs thin bone
+M Ovary holds a **chocolate cyst** (endometrioma).
+X Painful periods, painful sex and trouble conceiving
+Q A 25-year-old has painful periods and deep dyspareunia. Exam and ultrasound are normal. Best next step? || Start NSAIDs and a hormonal contraceptive || Diagnostic laparoscopy || Hysterectomy || CA-125 || Treat on clinical suspicion. Surgery is for failed therapy, unclear diagnosis or infertility.
+
+# pcos | gy | Polycystic ovary syndrome
+G High androgens and insulin resistance stop regular ovulation.
+P Insulin resistance, genetics, obesity
+S **Irregular periods, hirsutism, acne**, infertility, acanthosis
+D **Rotterdam 2 of 3**: irregular ovulation, high androgens, polycystic ovaries or high **AMH** (adults) ; Exclude: **TSH, prolactin, 17-OH progesterone**
+T **Combined pill** (protects the lining, lowers androgens) ; Add spironolactone after 6 months **with contraception** ; Metformin or GLP-1 RA for metabolic risk ; Fertility: **letrozole**
+W Unopposed estrogen: **endometrial cancer** risk, needs progestin ; Screen for diabetes (OGTT), lipids, sleep apnea, depression
+M **L**etrozole for the **l**ittle one, pill for the **p**eriod.
+X Irregular periods, chin hair and acanthosis nigricans
+Q A 29-year-old with PCOS wants to get pregnant. First-line ovulation drug? || Letrozole || Clomiphene || Metformin alone || Spironolactone || Letrozole gives higher live birth rates than clomiphene in PCOS.
+
+# amen | gy | Amenorrhea and infertility
+G Walk down the axis: brain, pituitary, ovary, uterus.
+P Secondary: **pregnancy**, PCOS, **hypothalamic** (stress, low weight), prolactin, thyroid, ovarian insufficiency, Asherman ; Primary: **Turner**, Müllerian agenesis
+S **Primary**: no menses by 15, or 3 years after breast budding ; **Secondary**: none for 3 months (6 if irregular)
+D **hCG first**, then TSH, prolactin, **FSH, estradiol** ; High FSH = ovary ; Low or normal FSH = brain ; Infertility: semen analysis, ovulation, **HSG**
+T Treat the cause ; Hypothalamic: restore energy balance ; Ovarian insufficiency: **hormone therapy until about 50** ; Turner: estrogen, growth hormone, cardiac checks
+W Infertility workup: after **12 months**, **6 months at 35+**, right away at 40+ ; Turner: coarctation, bicuspid valve
+M No uterus + normal ovaries = **Müllerian agenesis** (46,XX). No uterus + testes = **androgen insensitivity** (46,XY, scant pubic hair).
+X Short stature, webbed neck and no periods at 16
+Q A 34-year-old has 8 months of amenorrhea and hot flashes. hCG is negative. FSH is 65 twice. Diagnosis? || Primary ovarian insufficiency || PCOS || Hypothalamic amenorrhea || Asherman syndrome || High FSH before 40 means the ovary is failing. Check karyotype, FMR1 and adrenal antibodies.
+
+# meno | gy | Menopause
+G Ovaries stop. One year without a period confirms it.
+P Average age **51** ; Earlier in smokers
+S **Hot flashes, night sweats**, poor sleep, vaginal dryness, urinary symptoms
+D **Clinical over 45: no FSH needed** ; Under 45: hCG, TSH, prolactin, FSH
+T **Hormone therapy** best for hot flashes: under 60 or within **10 years** of menopause ; **Uterus present: add a progestogen** ; Vaginal symptoms only: **vaginal estrogen** ; Nonhormonal: SSRI/SNRI, gabapentin, **fezolinetant or elinzanetant**
+W Avoid systemic estrogen: breast cancer, unexplained bleeding, VTE, stroke, MI, active liver disease ; Transdermal has less clot risk ; Fezolinetant: check **liver tests**
+M Has a uterus? Estrogen needs a **partner**.
+X Hot flashes and 14 months with no period at 52
+Q A healthy 53-year-old, 2 years past menopause with a uterus, has severe hot flashes. Best therapy? || Transdermal estradiol plus micronized progesterone || Estradiol alone || Vaginal estrogen cream || Raloxifene || Unopposed estrogen causes endometrial hyperplasia. Vaginal estrogen does not treat hot flashes.
+
+# vag | gy | Vaginitis
+G pH, smell and a microscope slide sort out the big three.
+P BV: loss of lactobacilli ; Candida: antibiotics, diabetes, pregnancy ; Trichomonas: **sexually transmitted**
+S BV: thin gray, **fishy** ; Yeast: **itch, thick white** ; Trich: frothy yellow-green, **strawberry cervix**
+D Wet mount, pH, KOH, NAAT ; BV: **Amsel 3 of 4**
+T BV: **metronidazole 500 mg BID x 7 days** ; Yeast: **fluconazole 150 mg once**, topical azole x 7 days **if pregnant** ; Trich: **metronidazole 500 mg BID x 7 days** in women, 2 g once in men, treat partners
+W Treat **symptomatic BV in pregnancy** ; Recurrent BV: consider treating the male partner (oral metronidazole + topical clindamycin) ; Trich: retest at 3 months
+M Yeast is the only one with a **normal pH**.
+C Finding|BV|Candida|Trich ;; pH|Over 4.5|4 to 4.5|Over 4.5 ;; Slide|Clue cells|Hyphae|Moving trichomonads ;; Whiff|Positive|Negative|Often positive ;; Partner|Consider if recurrent|No|Yes
+X Fishy odor, pH 5 and clue cells
+Q A 20-week pregnant patient has itching, thick white discharge and pH 4.0. Best treatment? || Topical clotrimazole for 7 days || Oral fluconazole 150 mg || Metronidazole || Boric acid || Topical azoles are preferred in pregnancy. Boric acid is toxic to the fetus.
+
+# pid | gy | Pelvic inflammatory disease
+G Infection climbs from the cervix to the tubes and scars them.
+P **Chlamydia, gonorrhea**, anaerobes, Mycoplasma genitalium
+S Lower belly pain, **cervical motion, uterine or adnexal tenderness**, discharge, fever ; Fitz-Hugh-Curtis: RUQ pain
+D **Clinical, low threshold to treat** ; hCG, NAAT, HIV, syphilis ; Ultrasound if abscess suspected
+T Outpatient: **ceftriaxone 500 mg IM + doxycycline 14 days + metronidazole 14 days** ; Inpatient: ceftriaxone + doxycycline + metronidazole IV
+W Admit: **pregnant, abscess, vomiting, severe, failed oral, surgical emergency possible** ; Leave an IUD in place, reassess at 48 to 72 h ; Later: **infertility, ectopic, chronic pain**
+M **Chandelier sign**: touching the cervix sends her to the ceiling.
+X Pelvic pain, discharge and cervical motion tenderness
+Q A 22-year-old has PID symptoms on day 2 of outpatient therapy with fever 39 C and a 7 cm complex adnexal mass. Next step? || Admit for IV antibiotics and consider drainage || Change to azithromycin || Add fluconazole || Recheck in 2 weeks || This is a tubo-ovarian abscess. Larger abscesses (often 7 to 8 cm or more) commonly need drainage.
+
+# ovary | gy | Ovarian cysts and torsion
+G Most cysts resolve. A twisted ovary is a race against the clock.
+P Functional: follicular, corpus luteum ; **Dermoid**: teeth, fat, hair ; Torsion: mass **5 cm or more**, ovulation induction, pregnancy
+S Torsion: **sudden one-sided pain, nausea, vomiting** ; Rupture: sudden pain after sex or exercise
+D **hCG**, then **ultrasound with Doppler** ; Torsion: enlarged edematous ovary, whirlpool sign
+T Torsion: **urgent laparoscopy, untwist and keep the ovary** ; Rupture, stable: pain control ; Rupture, unstable: surgery ; Simple cyst under 5 cm, premenopausal: no follow-up
+W **Normal Doppler flow does not exclude torsion** ; Worrying: solid parts, thick septa, ascites, postmenopausal
+M Pain + puke + mass = **twist**.
+X Sudden unilateral pelvic pain and vomiting with a 7 cm mass
+Q A 23-year-old has sudden right pelvic pain and vomiting. hCG is negative. Ultrasound shows a 7 cm ovary with some blood flow. Next? || Diagnostic laparoscopy || Discharge with NSAIDs || Repeat scan in 6 weeks || IV antibiotics || Flow can persist early in torsion. The clinical picture decides, and delay loses the ovary.
+
+# cervix | gy | Cervical screening and cancer
+G Persistent high-risk HPV slowly turns cells into cancer.
+P **HPV 16 and 18** ; Smoking, HIV, early sex, many partners
+S Early: none ; Later: **bleeding after sex**, discharge
+D HPV test, cytology, **colposcopy with biopsy** ; Visible lesion: **biopsy, not a Pap**
+T CIN 2 or 3: **excision (LEEP)** or ablation, observe CIN 2 in some young patients ; Early cancer: hysterectomy or cone ; Advanced: **chemoradiation**
+W Screening: **age 21 to 29 cytology every 3 y** ; **30 to 65: HPV every 5 y (preferred)**, cotest every 5 y, or cytology every 3 y ; ACS starts at **25** with HPV ; Self-collected HPV is accepted ; Vaccine: routine at 11 to 12, catch up to 26
+M Pap at **21**, HPV at **30**, stop at **65** if well screened.
+X Bleeding after sex and a friable cervical mass
+Q A 32-year-old has a visible, friable cervical lesion. Her Pap last year was normal. Next step? || Biopsy the lesion || Repeat Pap || HPV test in 1 year || LEEP now || A visible lesion gets a biopsy. Cytology can miss an invasive cancer.
+
+# ca | gy | Endometrial and ovarian cancer
+G One bleeds early and gets caught. The other hides.
+P Endometrial: **unopposed estrogen**, obesity, PCOS, tamoxifen, Lynch ; Ovarian: age, **BRCA**, Lynch, nulliparity
+S Endometrial: **postmenopausal bleeding** ; Ovarian: **bloating, early fullness**, pelvic pain, ascites
+D Endometrial: **biopsy**, or ultrasound (4 mm or less is reassuring, with limits) ; Ovarian: ultrasound, **CA-125** after menopause
+T Endometrial: **hysterectomy + BSO** ± radiation, chemo or immunotherapy ; Hyperplasia: progestin or hysterectomy if atypia ; Ovarian: **debulking + platinum-taxane**, PARP inhibitor for BRCA
+W **No ovarian cancer screening** at average risk ; Pills lower the risk of both ; Do not biopsy an ovarian mass through the skin ; Ultrasound thickness is less reliable in **Black patients**: biopsy persistent bleeding
+M Young with a mass: check **hCG, AFP, LDH** (germ cell).
+X Spotting 8 years after menopause
+Q A 64-year-old has 3 months of bloating, early fullness and ascites. Best first imaging? || Pelvic ultrasound || Colonoscopy || Hysterosalpingogram || PET scan || Vague GI symptoms with ascites in an older woman suggest ovarian cancer. Start with ultrasound and CA-125.
+
+# breast | gy | Breast masses and cancer
+G Every breast lump needs an answer: exam, imaging, tissue.
+P Cancer: age, **BRCA**, family history, long estrogen exposure ; Most common: **invasive ductal**
+S **Fibroadenoma**: young, rubbery, mobile ; **Fibrocystic**: cyclic, tender ; Cancer: hard, fixed, skin dimpling ; **Bloody discharge**: papilloma
+D Under 30: **ultrasound** ; 30 and over: **diagnostic mammogram + ultrasound** ; **Core needle biopsy**
+T Lumpectomy + radiation = mastectomy for survival ; ER+: **tamoxifen** (premenopausal), **aromatase inhibitor** (post) ; HER2+: **trastuzumab** ; Triple negative: chemo ± immunotherapy
+W Screening (USPSTF): **mammogram every 2 years, 40 to 74** ; Inflammatory cancer looks like mastitis that does not improve ; Paget: scaly nipple ; Tamoxifen: clots, endometrial cancer
+M Negative mammogram + a lump you can feel = **still biopsy**.
+X Rubbery, mobile, painless lump in a 22-year-old
+Q A 44-year-old has a firm fixed lump. Her mammogram is negative. Next step? || Ultrasound and core biopsy || Reassure || Repeat mammogram in 1 year || Tamoxifen || Mammograms miss some cancers. A suspicious lump needs tissue.
+
+# floor | gy | Prolapse and incontinence
+G Weak support lets organs drop and urine leak.
+P **Vaginal birth**, age, obesity, chronic cough
+S **Stress**: leak with cough ; **Urge**: sudden need, night ; **Overflow**: dribbling, large residual ; Prolapse: bulge, pressure
+D UA, **post-void residual**, cough stress test, POP-Q exam
+T All: **pelvic floor training**, weight loss, bladder training ; Stress: pessary, **midurethral sling** ; Urge: **mirabegron or vibegron**, antimuscarinic, botulinum toxin ; Prolapse: **pessary** or surgery
+W Antimuscarinics: confusion in older adults ; Mirabegron: raises BP
+M Cystocele = **front** wall. Rectocele = **back** wall.
+X Leaks urine when she coughs or laughs
+Q A 78-year-old with mild dementia has urge incontinence that persists after bladder training. Best drug? || Vibegron || Oxybutynin || Tolterodine || Diphenhydramine || Beta-3 agonists avoid the cognitive effects of antimuscarinics.
+
+# prenatal | pn | Prenatal care timeline
+G Know what happens at each week and why.
+P Due date: **LMP + 280 days**, confirmed by **first-trimester ultrasound** ; Folic acid **0.4 mg**, 4 mg if prior neural tube defect
+S Fundus: **pubis at 12**, **umbilicus at 20** weeks ; Movement: 18 to 20 weeks ; Fetal heart by Doppler: 10 to 12 weeks
+D First visit: CBC, type and screen, rubella, **HIV, syphilis, HBsAg, hepatitis C**, urine culture, GC/CT ; **10 weeks on: cell-free DNA** ; 11 to 14: nuchal translucency ; 15 to 22: AFP ; **18 to 22: anatomy scan** ; **24 to 28: glucose, CBC** ; **36 to 37: GBS**
+T **28 weeks: Rh immune globulin** if Rh negative ; **27 to 36: Tdap** ; **RSV vaccine 32 to 36** (Sept to Jan) ; Flu any time ; **Aspirin 81 mg from 12 weeks** if preeclampsia risk
+W **No live vaccines** (MMR, varicella) ; No ACEi, isotretinoin, valproate, warfarin ; Repeat syphilis test in third trimester and at birth
+M GTPAL: Gravida, **T**erm, **P**reterm, **A**bortions, **L**iving.
+X Fundus at the umbilicus
+Q A patient at 29 weeks is Rh negative with a negative antibody screen. What does she need now? || Rh immune globulin 300 mcg and Tdap || MMR vaccine || GBS culture || Nothing until delivery || Rh immune globulin is due at 28 weeks and Tdap at 27 to 36 weeks. GBS waits until 36 weeks.
+
+# loss | pn | Early pregnancy loss
+G Bleeding before 20 weeks. The cervix and the ultrasound name the type.
+P **Chromosomal abnormality** in about half ; Age, smoking, uncontrolled diabetes, APS
+S Bleeding, cramping ; Many have no symptoms
+D Ultrasound, hCG trend, **Rh type** ; Loss confirmed: **CRL 7 mm+ with no heartbeat**, or **sac 25 mm+ with no embryo**
+T Threatened: watch ; Loss confirmed, her choice: **expectant, medical or aspiration** ; Medical: **mifepristone 200 mg, then misoprostol 800 mcg** vaginally ; Heavy bleeding or infection: **aspiration** ; Septic: IV antibiotics + aspiration
+W Rh negative **under 12 weeks**: ACOG (2024) no longer advises routine Rh immune globulin, SMFM still suggests offering it ; Recurrent = 2 or more losses: APS, karyotype, uterine cavity, thyroid
+M Is the cervix **open**? Then it is inevitable, incomplete or septic.
+C Type|Cervix|Tissue passed|Ultrasound ;; Threatened|Closed|No|Viable ;; Inevitable|Open|No|In uterus ;; Incomplete|Open|Some|Remnants ;; Complete|Closed|All|Empty ;; Missed|Closed|No|No heartbeat
+X First-trimester bleeding, closed cervix, normal fetal heartbeat
+Q At 9 weeks a patient has bleeding, an open cervix and tissue at the os. She is soaking 2 pads an hour and is pale. Best treatment? || Uterine aspiration || Expectant management || Methotrexate || Cerclage || Incomplete loss with heavy bleeding or instability needs prompt aspiration.
+
+# ectopic | pn | Ectopic pregnancy
+G A pregnancy outside the uterus can rupture and kill.
+P Prior ectopic, **PID, tubal surgery**, smoking, IVF, pregnancy with an IUD ; 90% or more in the **tube**
+S **Pain, bleeding, missed period** ; Rupture: shoulder pain, syncope, shock
+D **hCG + transvaginal ultrasound** ; Empty uterus with hCG above about **3,500** is suspicious ; Unclear: repeat hCG in **48 h**
+T Stable and eligible: **methotrexate**, check hCG days 4 and 7 (**15% drop**) ; Unstable, ruptured or not eligible: **surgery** ; Rh immune globulin if Rh negative
+W Methotrexate poor fit: **fetal heartbeat, hCG over 5,000, over 3.5 to 4 cm** ; Do not use if breastfeeding, liver, kidney or blood disease ; Stop folic acid during treatment
+M Positive hCG + pain = **ectopic until proven otherwise**.
+X Missed period, one-sided pain and an empty uterus
+Q At 7 weeks a patient has hCG 6,200, an empty uterus, free fluid, BP 86/50 and HR 124. Next step? || Emergency surgery || Methotrexate || Repeat hCG in 48 h || MRI pelvis || Unstable with free fluid means rupture. Go to the OR with blood available.
+
+# gtd | pn | Gestational trophoblastic disease
+G Placental tissue grows wild and makes huge amounts of hCG.
+P **Complete mole**: 46,XX, all paternal, no fetus ; **Partial**: 69 chromosomes, some fetal parts ; Extremes of age
+S Bleeding, **uterus large for dates**, severe vomiting, **preeclampsia before 20 weeks**
+D **Very high hCG** ; Ultrasound: **snowstorm** ; Chest x-ray, TSH, type and screen
+T **Suction curettage** ; Rh immune globulin if needed ; Weekly **hCG until negative**, then monthly for up to 3 months or so ; Plateau or rise: **methotrexate or dactinomycin**
+W **Reliable contraception** while tracking hCG ; Choriocarcinoma spreads to **lung**, very curable
+M Complete = **completely dad**, no baby parts.
+X Snowstorm ultrasound with hCG 220,000
+Q Six weeks after a molar evacuation, hCG has risen for 3 checks. Ultrasound shows no pregnancy. Diagnosis? || Gestational trophoblastic neoplasia || Normal decline || Retained IUD || Ovarian torsion || Rising or plateaued hCG after a mole defines GTN. Stage it and start chemotherapy.
+
+# hyperem | pn | Nausea and hyperemesis
+G Common sickness, but weight loss and ketones make it hyperemesis.
+P High hCG and **GDF15**, twins, molar pregnancy, prior history
+S Starts **before 9 weeks** ; Hyperemesis: **5% weight loss**, dehydration
+D Electrolytes, ketones, TSH, liver tests, ultrasound ; **Low K, low Cl alkalosis**
+T **Doxylamine + pyridoxine** first ; Then diphenhydramine, metoclopramide, promethazine, **ondansetron** ; IV fluids, replace K and Mg ; Steroids last, after 10 weeks
+W **Thiamine before dextrose** (Wernicke) ; New vomiting **after 9 weeks**: look for another cause ; Mild low TSH is usually hCG effect, no antithyroid drugs
+M **Thiamine first**, sugar second.
+X Vomiting, ketones and 6% weight loss at 9 weeks
+Q A patient at 11 weeks has had 4 weeks of vomiting. What do you give before dextrose fluids? || Thiamine || Folate || Vitamin K || Magnesium only || Glucose without thiamine can set off Wernicke encephalopathy.
+
+# gdm | pn | Gestational diabetes
+G Placental hormones block insulin in the second half of pregnancy.
+P Obesity, prior GDM or 4,000 g baby, PCOS, family history
+S None ; Polyhydramnios, large baby
+D **24 to 28 weeks**: 50 g screen (**130 to 140** cutoff), then **100 g 3-h test: 2 abnormal** ; Limits: 95 / 180 / 155 / 140 ; Early test if high risk
+T Diet and activity, then **insulin** (preferred) ; Metformin is an option ; Goals: **fasting under 95, 1 h under 140, 2 h under 120**
+W Baby: **shoulder dystocia, low glucose after birth** ; Diet-controlled: deliver **39 to 40+6** ; Well controlled on drugs: **39 to 39+6** ; Postpartum: **75 g OGTT at 4 to 12 weeks**, then every 1 to 3 years ; Offer cesarean if estimated weight is **4,500 g** or more
+M **95, 140, 120**: fasting, 1 hour, 2 hours.
+X 3-hour glucose test with two high values at 27 weeks
+Q After 2 weeks of diet, a patient with GDM has fasting values of 104 to 110. Next step? || Start bedtime basal insulin || Continue diet 4 more weeks || Glyburide || Induce labor || Fasting values above 95 need treatment. NPH or another basal insulin at night targets fasting glucose.
+
+# preec | pn | Preeclampsia and eclampsia
+G A sick placenta damages blood vessels across the mother's body.
+P First pregnancy, prior preeclampsia, chronic HTN, diabetes, twins, lupus, APS, kidney disease
+S Headache, **vision changes, RUQ pain**, swelling, hyperreflexia
+D **140/90 twice, 4 h apart, after 20 weeks** + protein (**300 mg/day or P/C 0.3**) ; Or HTN + severe feature without protein ; **Severe**: 160/110, platelets under 100,000, Cr over 1.1, liver enzymes 2x, pulmonary edema, headache, vision
+T 160/110 for 15 min: treat **within 30 to 60 min** with **IV labetalol, IV hydralazine or oral nifedipine** ; Severe features: **magnesium 4 to 6 g, then 1 to 2 g/h** through 24 h postpartum ; Deliver: **37 weeks** without, **34 weeks** with severe features
+W Eclampsia: **magnesium, left side, airway**, then deliver ; Toxicity: **lost reflexes, then slow breathing**. Give **calcium gluconate 1 g IV** ; Can start **up to 6 weeks postpartum** ; Methylergonovine is contraindicated
+M Prevent it: **aspirin 81 mg** between 12 and 28 weeks, best before 16.
+X Severe headache, spots in vision and BP 168/112 at 35 weeks
+Q On magnesium, a patient loses her patellar reflexes. RR is 9. What do you do? || Stop magnesium and give calcium gluconate || Lower the rate and recheck in 4 h || Give naloxone || Give another 2 g bolus || Lost reflexes come before respiratory arrest. Stop the drip, give calcium and support breathing.
+
+# hellp | pn | HELLP syndrome
+G Severe preeclampsia that attacks blood and liver.
+P Small vessel damage shreds red cells and uses up platelets
+S **RUQ or epigastric pain**, nausea, malaise ; BP can be **normal at first**
+D **Hemolysis** (LDH 600+, schistocytes) ; **AST or ALT over 2x** ; **Platelets under 100,000**
+T **Magnesium + BP control** ; **34 weeks or more, or unstable: deliver now** ; Under 34 and stable: steroids, deliver in 24 to 48 h ; Platelets for cesarean if under 50,000
+W **Liver hematoma or rupture**: shoulder pain, shock ; Often worse for 48 h after birth ; Low glucose and high ammonia: think **acute fatty liver**
+M The name is the labs: **H**emolysis, **E**levated **L**iver enzymes, **L**ow **P**latelets.
+X RUQ pain, platelets 62,000 and AST 240 at 33 weeks
+Q At 35 weeks: RUQ pain, BP 150/96, platelets 58,000, AST 310, LDH 900. Best plan? || Magnesium and delivery || Expectant care to 37 weeks || Cholecystectomy || Discharge with labetalol || HELLP at 34 weeks or later is an indication for prompt delivery.
+
+# rh | pn | Rh alloimmunization
+G An Rh-negative mother makes antibodies that attack the next Rh-positive baby.
+P Exposure: birth, miscarriage, trauma, amniocentesis, version
+S Fetus: anemia, **hydrops** ; Newborn: severe jaundice
+D Type and **antibody screen** at first visit and 28 weeks ; Sensitized: titers, then **MCA Doppler** at critical titer (often 1:16) ; Large bleed: **Kleihauer-Betke** or flow cytometry
+T **Rh immune globulin 300 mcg at 28 weeks and within 72 h of birth** if baby is Rh positive ; Also after bleeding, trauma or procedures ; Severe fetal anemia: **intrauterine transfusion**
+W 300 mcg covers **30 mL of fetal whole blood** ; Already sensitized (anti-D positive): it **does not help**
+M **28** weeks, **72** hours.
+X Rh-negative mother with a positive anti-D titer
+Q An Rh-negative patient at 26 weeks has a car crash with abdominal trauma. Besides monitoring, she needs: || Rh immune globulin plus a Kleihauer-Betke test || Nothing until 28 weeks || Rh immune globulin only after birth || Intrauterine transfusion || Trauma can cause a fetal bleed. Give the standard dose and use the test to see if more is needed.
+
+# previa | pn | Placenta previa and accreta | previa
+G The placenta lies over the exit, or grows too deep to let go.
+P **Prior cesarean**, multiparity, smoking, IVF ; Previa + prior cesarean = **accreta** risk
+S **Painless bright red bleeding** after 20 weeks ; Soft, nontender uterus
+D **Transvaginal ultrasound** (safe) ; **No digital exam** until previa is excluded ; Low-lying: edge under **20 mm** from the os
+T Stable: observe, steroids if preterm, Rh immune globulin ; Previa: **cesarean at 36 to 37+6** ; Accreta: planned **cesarean hysterectomy at 34 to 35+6** ; Unstable: emergency cesarean
+W Most low placentas at 20 weeks **move away**, recheck at 32 ; **Vasa previa**: bleeding when membranes rupture + fetal bradycardia or sinusoidal tracing, emergency cesarean
+M **P**revia = **P**ainless. A**brupt**ion = pain.
+X Painless bright red bleeding at 31 weeks
+Q Membranes rupture with a gush of blood and the fetal heart rate drops to 70. The mother is stable. Diagnosis? || Vasa previa || Placenta previa || Abruption || Uterine rupture || Fetal vessels crossing the os have torn. The blood is fetal, so deliver right away.
+
+# abrupt | pn | Placental abruption
+G The placenta peels off early and bleeds behind itself.
+P **Hypertension**, prior abruption, **trauma, cocaine**, smoking, rapid loss of fluid
+S **Sudden pain, bleeding, firm tender uterus**, frequent small contractions ; Bleeding may be **hidden**
+D **Clinical** ; Ultrasound misses many ; **Fibrinogen** 200 or less = severe ; Type and cross, coagulation tests
+T Unstable mother or fetus: **deliver now** ; Stable near term: deliver ; Stable preterm: steroids, watch closely ; Demise and stable: **vaginal birth** ; Replace blood and fibrinogen
+W Leading obstetric cause of **DIC** ; After trauma: monitor at least **4 h**, 24 h if contractions, bleeding or pain
+M A hard, **board-like** belly is a bleed you cannot see.
+X Painful bleeding, rigid uterus and cocaine use
+Q At 34 weeks a patient has pain, a rigid uterus, light bleeding and late decelerations. Ultrasound is normal. Next? || Emergency delivery || Repeat ultrasound tomorrow || Tocolysis || Discharge || A normal ultrasound does not exclude abruption. A nonreassuring fetus needs delivery.
+
+# torch | pn | Infections in pregnancy
+G Mother's illness can be mild while the baby's is severe.
+P **CMV**: most common congenital, toddlers' saliva and urine ; Toxoplasmosis: cat feces, raw meat ; Parvovirus: daycare ; Listeria: deli meat, soft cheese
+S Baby: CMV **periventricular calcifications, hearing loss** ; Toxo **scattered calcifications, eye disease** ; Rubella **PDA, cataract, deafness** ; Syphilis **snuffles, rash** ; Parvo **hydrops**
+D Maternal IgM and IgG with avidity, amniotic PCR, fetal ultrasound
+T Toxo: spiramycin early, then pyrimethamine-sulfadiazine ; HSV: **acyclovir from 36 weeks** ; Varicella exposure, not immune: **VariZIG within 10 days** ; Hep B viral load over 200,000: **tenofovir from 28 weeks**
+W **Active genital HSV or prodrome in labor: cesarean** ; Listeria: ampicillin ; HIV: see HIV sheet
+M C**MV** = around the **V**entricles. Toxo = **T**hroughout.
+X Newborn with periventricular calcifications and hearing loss
+Q A patient at 39 weeks is in labor with vulvar tingling like her usual herpes outbreaks. No lesions are seen. Best plan? || Cesarean delivery || Vaginal delivery || IV acyclovir, then vaginal delivery || Wait 24 h || Prodromal symptoms mean the virus may be shedding. Cesarean lowers neonatal transmission.
+
+# fgr | pn | Growth restriction, fluid and twins
+G Watch the small baby, the odd fluid level and the shared placenta.
+P FGR: **placental** disease, smoking, infection, aneuploidy ; Low fluid: rupture, kidney problem ; High fluid: diabetes, swallowing problem
+S **Fundal height off by 3 cm or more**
+D FGR: weight or abdominal girth **under 10th percentile** ; **Umbilical artery Doppler** ; Low: AFI 5 or less, or pocket **under 2 cm** ; High: AFI **24+** or pocket 8+ ; Twins: lambda sign = **2 placentas**, T sign = 1
+T FGR: weekly testing, delivery by Doppler ; **Reversed flow: 30 to 32 weeks, absent: 33 to 34 weeks** ; Twins di-di: **38 weeks**, mono-di: 34 to 37+6, mono-mono: cesarean 32 to 34
+W **Twin-twin transfusion**: mono-di, scan every 2 weeks from 16, laser ; First twin breech: cesarean
+M Late flow **absent**, act soon. Late flow **reversed**, act sooner.
+X Fundal height 28 cm at 33 weeks in a smoker
+Q Monochorionic twins at 20 weeks: one has no fluid, the other has a 10 cm pocket. Diagnosis? || Twin-twin transfusion syndrome || Normal variation || Gestational diabetes || Placental abruption || Unequal blood flow in a shared placenta starves the donor and overloads the recipient. Laser treats it.
+
+# insuff | pn | Cervical insufficiency
+G The cervix opens quietly in the second trimester.
+P Prior cone or LEEP, prior loss, trauma, uterine anomaly
+S **Painless dilation**, pressure, spotting at 16 to 24 weeks
+D **Transvaginal cervical length**: short = **25 mm or less** before 24 weeks ; Exclude infection and labor
+T History of painless losses: **cerclage at 12 to 14 weeks** ; Prior preterm birth + short cervix: cerclage or **vaginal progesterone** ; Short cervix, no history: **vaginal progesterone** ; Dilated on exam: exam-indicated cerclage
+W **No cerclage** with infection, bleeding, labor or ruptured membranes ; Remove at **36 to 37 weeks** ; Do not place for short cervix in twins alone
+M Pain = labor. **No pain** = insufficiency.
+X Painless 3 cm dilation at 20 weeks
+Q A patient with no prior preterm birth has a cervical length of 17 mm at 20 weeks. Best treatment? || Vaginal progesterone || Cerclage at once || Bed rest || Nifedipine || Vaginal progesterone lowers early preterm birth in singletons with a short cervix.
+
+# labor | ld | Stages of labor | labor
+G Regular contractions that change the cervix, in three stages.
+P **Power, passenger, passage**
+S True labor: regular, stronger, **cervix changes** ; False: irregular, eases with rest
+D Exam: **dilation, effacement, station** (0 = ischial spines) ; Membranes, position, fetal heart
+T Latent: comfort, move, eat lightly by local policy ; Active: check about every 2 to 4 h ; Second: **push at full dilation** ; Third: **oxytocin 10 units, controlled traction, uterine tone** ; Delay cord clamping **30 to 60 s** or longer
+W Placenta over **30 min** = retained, remove manually ; Separation: gush, cord lengthens, uterus rises and firms
+M Active starts at **6** cm. Think "**six is when it clicks**."
+C Stage|Starts|Ends|Prolonged if ;; 1 latent|Regular contractions|6 cm|Over 16 h ;; 1 active|6 cm|10 cm|Under 1 cm in 2 h ;; 2|10 cm|Birth|Pushing over 3 h first birth, 2 h later births ;; 3|Birth|Placenta|Over 30 min
+X Regular contractions with cervical change from 6 to 7 cm
+Q A first-time mother is 4 cm after 10 hours of contractions. Mother and fetus look well. Best plan? || Supportive care, still in latent labor || Cesarean for arrest || Forceps || Terbutaline || Active labor starts at 6 cm. Slow latent labor alone is not a reason for cesarean.
+
+# cardinal | ld | Cardinal movements and fetal position
+G The head turns to fit the widest part of each pelvic level.
+P Inlet widest side to side, outlet widest front to back
+S **LOA** = baby's occiput toward mother's left front, most common easy position ; **OP** = back labor, slow second stage
+D Feel sutures: **posterior fontanelle = small triangle**, anterior = large diamond ; Ultrasound if unsure ; Station -5 to +5
+T Order: **engagement, descent, flexion, internal rotation, extension, external rotation, expulsion** ; OP in second stage: **manual rotation**, position changes ; Support perineum, check for **nuchal cord**
+W Turtle sign after head = **shoulder dystocia** ; Caput crosses sutures, **cephalohematoma does not**
+M **E**very **D**arn **F**ool **I**n **E**gypt **E**ats **E**ggs.
+X Head delivers by extending under the pubic bone
+Q After the head is born it turns to face the mother's thigh. Which movement is this? || External rotation (restitution) || Internal rotation || Flexion || Engagement || The head realigns with the shoulders as they rotate to the front-back diameter.
+
+# fhr | ld | Fetal heart rate tracings | decels
+G Read the strip the same way every time: rate, variability, accels, decels.
+P Baseline **110 to 160** ; Moderate variability **6 to 25** = well oxygenated ; Accel: 15 x 15 (10 x 10 before 32 weeks)
+S **Early**: mirrors contraction, head compression ; **Late**: after the peak, placental insufficiency ; **Variable**: abrupt, cord compression
+D **Category I**: normal ; **Category II**: everything in between ; **Category III**: absent variability + recurrent late, recurrent variable or bradycardia, **or sinusoidal**
+T I: routine care ; II: **reposition, fluid bolus, stop oxytocin, fix hypotension**, amnioinfusion for variables ; III: resuscitate and **expedite delivery** if no response ; Tachysystole that persists: **terbutaline 0.25 mg SC**
+W **No routine oxygen** unless the mother is hypoxic (ACOG 2025) ; Tachysystole = **over 5 contractions in 10 min**, averaged over 30 ; Sinusoidal = severe fetal anemia
+M **VEAL CHOP**: Variable-Cord, Early-Head, Accel-Okay, Late-Placenta.
+X Gradual decels whose low point comes after the contraction peak
+Q On oxytocin a patient has 7 contractions in 10 minutes and recurrent late decelerations with moderate variability. First step? || Stop oxytocin and reposition || Emergency cesarean || Oxygen by mask || Increase oxytocin || Tachysystole starves the placenta. Remove the cause first. Moderate variability is reassuring.
+
+# induce | ld | Induction and cervical ripening
+G Start labor when staying pregnant is riskier than delivery.
+P Reasons: **41+ weeks**, hypertension, diabetes, ruptured membranes, FGR ; Elective at **39 weeks** is an option
+S Unfavorable cervix: firm, closed, posterior
+D **Bishop score**: dilation, effacement, station, consistency, position. **Over 8 favorable, 6 or less unfavorable**
+T Unfavorable: **misoprostol 25 mcg** vaginal every 3 to 6 h (or low-dose oral), dinoprostone, or **balloon catheter**, alone or combined ; Favorable: **oxytocin + amniotomy**
+W **Prior cesarean: no misoprostol** (rupture) ; Not for: previa, prior classical cesarean, transverse lie, active HSV ; Failed induction: at least **12 to 18 h of oxytocin after rupture** without reaching active labor ; Oxytocin risks: tachysystole, **low sodium**
+M Bishop = "**Call PEDS**": Consistency, Position, Effacement, Dilation, Station.
+X Bishop score 3 at 41 weeks
+Q A patient with one prior low transverse cesarean needs induction. Cervix is closed. Best ripening method? || Balloon catheter || Misoprostol 25 mcg || Misoprostol 100 mcg || Amniotomy || Misoprostol raises uterine rupture risk with a scar. Mechanical ripening is preferred.
+
+# dystocia | ld | Slow and arrested labor
+G Labor stalls because of power, passenger or passage.
+P Weak contractions, **OP position**, large baby, narrow pelvis, infection
+S No cervical change or descent
+D Adequate = **200 or more Montevideo units** by pressure catheter ; **Active arrest**: 6 cm or more + ruptured membranes + no change after **4 h adequate or 6 h oxytocin** with inadequate contractions
+T Active and slow: **oxytocin + amniotomy** ; Active arrest: **cesarean** ; Second stage: **manual rotation, operative vaginal delivery**, then cesarean ; Prolonged pushing: over **3 h** first birth, **2 h** later births
+W **No cesarean for slow latent labor** alone ; Watch for infection, hemorrhage and tears with long labor
+M **6 - 4 - 6**: 6 cm, 4 h adequate, 6 h inadequate.
+X 7 cm, ruptured, 220 Montevideo units, no change for 5 hours
+Q A patient has been 5 cm for 5 hours with 150 Montevideo units and intact membranes. Fetus is fine. Best step? || Oxytocin and amniotomy || Cesarean for arrest || Vacuum delivery || Discharge || She is under 6 cm with inadequate contractions, so arrest criteria are not met. Augment.
+
+# ptl | ld | Preterm labor
+G Labor from 20 to 36+6 weeks. Buy 48 hours to help the baby.
+P **Prior preterm birth**, short cervix, twins, infection, smoking
+S Contractions, pressure, back pain, discharge
+D Contractions + **cervical change or 2 cm or more** ; Fetal fibronectin (before exam), **cervical length** ; UA, GBS, STI tests
+T **Betamethasone 12 mg IM x 2, 24 h apart**: 24 to 33+6 weeks, consider 34 to 36+6 if none before ; **Magnesium under 32 weeks** for brain protection ; **Nifedipine or indomethacin** for up to 48 h ; **GBS prophylaxis**
+W **Indomethacin: not after 32 weeks** (ductus closure, low fluid) ; Terbutaline: not beyond 48 to 72 h ; No tocolysis: infection, abruption, severe preeclampsia, demise ; Caution with nifedipine + magnesium
+M **S**teroids, **M**agnesium, **A**ntibiotics, **T**ocolysis: be **SMAT**.
+X Contractions with cervical change at 30 weeks
+Q At 29 weeks a patient is 3 cm with regular contractions. Which full set is best? || Betamethasone, magnesium, GBS prophylaxis, tocolytic || Betamethasone only || Immediate cesarean || Bed rest and fluids || All four apply under 32 weeks when delivery looks likely and there is no infection or abruption.
+
+# prom | ld | PROM and PPROM
+G Water breaks before labor. Term means deliver, preterm means weigh the risks.
+P Infection, smoking, prior PPROM, bleeding, polyhydramnios
+S Gush or slow leak of fluid
+D **Sterile speculum: pooling, nitrazine blue (pH over 6.5), ferning** ; Ultrasound fluid ; **Avoid digital exams**
+T **37+ weeks: deliver** (oxytocin), brief waiting is an option ; **34 to 36+6: deliver or expectant**, shared decision ; **24 to 33+6: wait** with steroids and **7 days ampicillin/amoxicillin + a macrolide**, magnesium under 32
+W **Deliver at any age** for infection, abruption, distress, cord prolapse ; Avoid amoxicillin-clavulanate (NEC) ; False nitrazine: blood, semen, BV
+M **PFN**: **P**ooling, **F**erning, **N**itrazine.
+X Pooling and ferning at 30 weeks without contractions
+Q At 31 weeks a patient has PPROM, temp 38.8 C, fetal tachycardia and a tender uterus. Best plan? || Antibiotics and delivery || Expectant care to 34 weeks || Tocolysis for 48 h || Cerclage || Intraamniotic infection means delivery at any gestational age. It is not by itself a reason for cesarean.
+
+# gbs | ld | GBS prophylaxis
+G Treat the colonized mother in labor to protect the newborn.
+P Colonizes about 1 in 4 pregnant patients
+S Mother: none ; Newborn: sepsis, pneumonia, meningitis in the first week
+D **Vaginal-rectal swab at 36 to 37+6 weeks**, good for 5 weeks
+T **Penicillin G 5 million units IV, then 2.5 to 3 million every 4 h** ; Low-risk allergy: **cefazolin** ; High-risk allergy: **clindamycin** if sensitive, otherwise **vancomycin** ; Goal: started **4 h or more** before birth
+W Treat **without a swab**: GBS in urine this pregnancy, **prior affected baby** ; Unknown status: treat if under 37 weeks, ruptured **18 h or more**, or temp **38.0 C** or more ; **Not needed**: planned cesarean before labor with intact membranes
+M Unknown? Treat for **early, eighteen, elevated** temperature.
+X Positive vaginal-rectal culture at 36 weeks
+Q A patient in labor at 39 weeks had GBS in her urine at 12 weeks, treated then. No swab was done. What now? || IV penicillin G || Swab and wait || No treatment || Oral amoxicillin || GBS bacteriuria at any point means heavy colonization. Treat in labor.
+
+# iai | ld | Intraamniotic infection
+G Infection of the fluid, membranes and placenta during labor.
+P Long rupture, long labor, many exams, internal monitors
+S **Maternal fever**, fetal tachycardia, uterine tenderness, foul fluid
+D **39.0 C once, or 38.0 to 38.9 C + one more sign**: WBC over 15,000, purulent fluid, fetal heart over 160
+T **Ampicillin 2 g IV every 6 h + gentamicin** ; Cesarean: **add clindamycin or metronidazole** ; Acetaminophen ; **Move toward delivery**
+W **Not a reason for cesarean by itself** ; Raises risk of **atony and hemorrhage** ; Tell the newborn team ; Epidural can raise temperature too
+M **AMP it up, GENT it down**: ampicillin + gentamicin.
+X Fever 38.6 and fetal heart rate 175 after 20 hours ruptured
+Q A patient in labor at 7 cm has temp 38.5 C, fetal heart 170 and WBC 18,000. Best plan? || Ampicillin and gentamicin, continue labor || Immediate cesarean || Acetaminophen only || Oral azithromycin || Treat the infection and aim for vaginal birth. Cesarean only for obstetric reasons.
+
+# shoulder | ld | Shoulder dystocia
+G The front shoulder is stuck behind the pubic bone. You have minutes.
+P Large baby, **diabetes**, prior dystocia, operative delivery. **Most have no risk factor**
+S **Turtle sign**: head delivers, then pulls back
+D Clinical: gentle traction fails
+T **Call for help, note the time, stop pushing** ; **McRoberts + suprapubic pressure** ; **Deliver posterior arm** ; Rotate: **Rubin II, Woods screw** ; All fours (Gaskin) ; Last: Zavanelli
+W **Never fundal pressure** ; No hard or twisting traction ; Baby: **brachial plexus (Erb)**, clavicle fracture, hypoxia ; Mother: hemorrhage, tears ; Document times and maneuvers
+M **HELPERR**: Help, Evaluate episiotomy, Legs, Pressure, Enter, Remove arm, Roll.
+X Head retracts against the perineum after delivery
+Q The head delivers and pulls back. You have called for help. First maneuver? || McRoberts with suprapubic pressure || Fundal pressure || Zavanelli || Strong downward traction || These two resolve many cases. Fundal pressure wedges the shoulder tighter.
+
+# cord | ld | Umbilical cord prolapse
+G The cord falls ahead of the baby and gets squeezed.
+P **Rupture with a high head**, breech, transverse, polyhydramnios, preterm, second twin
+S **Sudden prolonged deceleration or variables right after rupture**
+D **Feel a pulsating cord** on vaginal exam
+T **Lift the presenting part off the cord and keep your hand there** ; Knee-chest or steep Trendelenburg ; **Emergency cesarean** ; Bridge: fill bladder with about 500 mL, terbutaline
+W Do not push the cord back in ; Keep handling low (spasm) ; Vaginal delivery only if it is immediate ; Prevent: check **engagement before amniotomy**
+M **Hand in, help, hips up, head to OR**.
+X Bradycardia right after water breaks, with a loop in the vagina
+Q Just after amniotomy the heart rate drops to 60 and you feel a pulsing cord. First action? || Elevate the head with your hand and call for cesarean || Remove hand and get an ultrasound || Replace the cord || Start oxytocin || Relieving pressure restores flow. Keep the hand in place until delivery.
+
+# rupture | ld | TOLAC and uterine rupture
+G Labor after cesarean usually works, but the scar can tear.
+P Rupture: **classical scar**, prostaglandins, short interval, induction
+S **Fetal bradycardia or decels first**, sudden pain, **loss of station**, bleeding, shock
+D Clinical emergency
+T TOLAC candidate: **one (or two) low transverse scars**, with emergency cesarean available ; Success 60 to 80% ; Rupture: **emergency laparotomy**, repair or hysterectomy
+W **No TOLAC**: classical or T incision, prior rupture, extensive fundal surgery ; Rupture risk **about 0.5 to 0.9%** with one low scar ; **No misoprostol** ; Prior classical: cesarean at **36 to 37 weeks**
+M Best predictor of success: a **prior vaginal birth**.
+X Laboring after cesarean, sudden pain, head no longer felt
+Q During TOLAC, fetal heart falls to 70 and the head moves from +1 to -3. Next step? || Emergency laparotomy || Increase oxytocin || Vacuum delivery || Amnioinfusion || Loss of station with bradycardia means uterine rupture.
+
+# opdel | ld | Operative and cesarean delivery
+G Instruments or surgery when birth must happen soon.
+P Reasons: prolonged second stage, fetal distress, mother cannot push
+S Needs: **fully dilated, ruptured, engaged, position known**, empty bladder, anesthesia, consent
+D Station **+2 or lower** for low procedures
+T Vacuum: over the **flexion point**, pull with contractions ; Forceps: fewer failures, more tears ; Cesarean: **cefazolin 2 g** (3 g if 120 kg or more) **before incision**, add azithromycin if in labor or ruptured ; Compression devices, early walking
+W **No vacuum under 34 weeks** ; Stop after about **3 pop-offs** or no progress ; Vacuum: **subgaleal bleed**, cephalohematoma ; Forceps: facial nerve injury
+M Subgaleal = **crosses sutures, boggy, baby can bleed out**.
+X Boggy scalp swelling that crosses sutures, with a pale newborn
+Q Hours after vacuum birth a newborn has a growing, fluctuant scalp swelling across sutures and HR 190. Diagnosis? || Subgaleal hemorrhage || Caput succedaneum || Cephalohematoma || Normal molding || This space can hold much of a newborn's blood volume. It is an emergency.
+
+# breech | ld | Breech and malpresentation
+G Anything other than head first needs a plan by 37 weeks.
+P Preterm, previa, uterine anomaly, polyhydramnios, multiparity
+S Head felt at the fundus, heart tones above the umbilicus
+D Leopold maneuvers, **ultrasound** ; Types: **frank** (hips flexed, knees straight), complete, footling
+T **External cephalic version from 37 weeks**, with **terbutaline**, about 50 to 60% success ; Fails: **cesarean at 39 weeks** ; Selected vaginal breech only with experience
+W Before version: ultrasound, **NST**, OR ready ; After: NST + **Rh immune globulin** ; No version if vaginal birth is contraindicated ; Transverse: cesarean ; Face: mentum **anterior** can deliver, **posterior** cannot
+M **F**rank = **F**eet by the **F**ace.
+X Hard round head at the fundus at 37 weeks
+Q A healthy patient at 37 weeks has a frank breech baby, normal fluid and a reactive NST. What do you offer? || External cephalic version || Cesarean today || Induction || Forceps at term || Version from 37 weeks lowers cesarean rates and leaves time to turn back on its own.
+
+# pain | ld | Labor pain relief
+G An epidural works best. Any request is reason enough.
+P First stage: **T10 to L1** ; Second stage: adds **S2 to S4** (pudendal)
+S Watch BP, block level, itching, headache
+D Check **platelets** (70,000 or more is usually acceptable) and **anticoagulant timing**
+T **Epidural or combined spinal-epidural** at any dilation ; IV opioid early ; Nitrous oxide ; **Pudendal block** for second stage ; General anesthesia only in emergencies
+W **Hypotension**: left tilt, fluids, **phenylephrine** ; Not for: coagulopathy, infection at site, high ICP ; Wait **12 h after low-dose**, **24 h after high-dose LMWH** ; Spinal headache: worse sitting up, **blood patch**
+M Epidurals do **not** raise the cesarean rate.
+X Headache worse on sitting up, 1 day after an epidural
+Q Ten minutes after an epidural, BP is 78/44 with fetal decelerations. Best drug? || Phenylephrine || Labetalol || Magnesium || Naloxone || Sympathetic block drops BP and placental flow. Treat with position, fluids and phenylephrine.
+
+# afe | ld | Amniotic fluid embolism and maternal arrest
+G Sudden collapse of heart, lungs and clotting around birth.
+P Immune-type reaction to amniotic material ; Labor, birth, or within 30 min after
+S **Sudden hypoxia, hypotension, then DIC**
+D **Clinical diagnosis**, no lab confirms it
+T **High-quality CPR, move the uterus to the left by hand** ; Oxygen, airway, norepinephrine ; **Delivery by 5 min if no pulse returns** (20 weeks or more) ; Massive transfusion ; ECMO if available
+W Usual ACLS drugs and shock doses ; IV **above the diaphragm** ; If on magnesium: stop it, give **calcium** ; Think also: PE, high spinal, local anesthetic toxicity, hemorrhage
+M Arrest at 20+ weeks: **4 minutes to decide, 5 to deliver**.
+X Hypoxia, cardiac arrest and oozing IV sites minutes after birth
+Q A patient at 38 weeks arrests in labor. CPR and left uterine displacement are under way with no pulse at 4 minutes. Next? || Resuscitative cesarean where she is || Transport to the OR first || Stop CPR to check fetal heart || Wait for ultrasound || Emptying the uterus relieves the vena cava. Do it on the spot, without waiting for fetal checks.
+
+# newborn | ld | Newborn at delivery and tears
+G Warm, dry, breathe. Then look after the mother's perineum.
+P Apgar at **1 and 5 min**: Appearance, Pulse, Grimace, Activity, Respiration (0 to 2 each)
+S Good: crying, pink center, flexed ; Tears: **1st** skin, **2nd** muscle, **3rd** anal sphincter, **4th** rectal mucosa
+D **Rectal exam** before and after repair ; HR by listening or ECG
+T Baby: dry, stimulate, skin to skin ; **HR under 100 or gasping: positive pressure ventilation by 60 s** ; HR under 60 after 30 s of good breaths: **compressions 3:1** ; Everyone: **vitamin K, eye ointment, hepatitis B vaccine** ; 3rd or 4th tear: repair + one antibiotic dose, stool softener
+W Meconium: **no routine suction**, vigorous or not ; Do not wait for the Apgar to start help ; No enemas after 3rd or 4th degree repair
+M In newborns, **ventilation** is the key step.
+X Limp, not breathing, heart rate 80 at birth
+Q After drying and stimulating, a term newborn is apneic with HR 80 and meconium-stained fluid. Next? || Positive pressure ventilation || Intubate and suction || Chest compressions || Epinephrine || Start breaths within the first minute. Compressions wait until HR is under 60 despite good ventilation.
+
+# pph | pp | Postpartum hemorrhage
+G Over 1,000 mL lost, or any loss with symptoms, within 24 hours.
+P **Tone 70 to 80%**, **Trauma**, **Tissue**, **Thrombin**
+S **Soft boggy uterus** = atony ; Firm uterus + bleeding = tear ; Tachycardia comes before low BP
+D Measure blood loss ; Exam for tears, placenta, inversion ; CBC, **fibrinogen**, type and cross
+T **Massage + oxytocin** 10 to 40 units in fluid ; **Tranexamic acid 1 g IV within 3 h** ; **Methylergonovine 0.2 mg IM**, **carboprost 250 mcg IM**, misoprostol ; **Balloon or vacuum device** ; Surgery: B-Lynch, artery ligation, embolization, **hysterectomy**
+W **Methylergonovine: not in hypertension** ; **Carboprost: not in asthma** ; Fibrinogen under 200 predicts severe bleeding ; Late PPH (24 h to 12 weeks): retained tissue, infection
+M **4 Ts**: Tone, Trauma, Tissue, Thrombin.
+X Boggy uterus and heavy bleeding after a long induction
+Q A patient with asthma and preeclampsia has atony despite massage and oxytocin. Safest next drugs? || Tranexamic acid and misoprostol || Methylergonovine || Carboprost || Methylergonovine and carboprost || Asthma rules out carboprost. Hypertension rules out methylergonovine.
+
+# inversion | pp | Uterine inversion and retained placenta
+G The uterus turns inside out, or the placenta will not leave.
+P Pulling the cord on a relaxed uterus, fundal placenta, accreta
+S Inversion: **round mass in the vagina, no fundus felt**, shock out of proportion ; Retained: over **30 min**
+D Clinical
+T Inversion: **stop oxytocin, leave the placenta on, push the fundus back** right away ; Relax: **nitroglycerin**, terbutaline or anesthesia ; Then restart **oxytocin** ; Retained: **manual removal**, curettage
+W Do not remove the placenta before replacing the uterus ; No clean plane on removal: suspect **accreta**, stop
+M **Relax it, replace it, contract it**.
+X Fleshy vaginal mass, no fundus and shock after birth
+Q During cord traction a red mass fills the vagina and BP falls. The placenta is attached. First step? || Push the uterus back with the placenta in place || Remove the placenta first || Increase oxytocin || Pack the vagina || Removing the placenta first increases bleeding. Replace, then contract.
+
+# endomet | pp | Postpartum fever and endometritis
+G Uterine infection is the top cause of fever after birth.
+P **Cesarean** (biggest risk), long labor, IAI, retained tissue
+S Fever **38.0 C+**, **uterine tenderness**, foul lochia, days 2 to 10
+D Clinical ; CBC, urine, blood cultures if septic ; Ultrasound if no response
+T **Clindamycin + gentamicin** IV until afebrile **24 to 48 h**, no oral course after ; Add ampicillin if GBS + or no response
+W Still febrile at 48 to 72 h: abscess, retained tissue, **septic pelvic thrombophlebitis** (add heparin) ; Shock with little fever and very high WBC: **group A strep**, Clostridium
+M **W**s in order: **Wind, Water, Womb, Wound, Walking, Weaning**.
+X Fever and a tender uterus 3 days after cesarean
+Q On day 3 after cesarean a patient has fever, uterine tenderness and foul lochia. Best treatment? || Clindamycin plus gentamicin || Oral cephalexin || Vancomycin alone || Azithromycin || This covers gram-negatives and anaerobes, the usual mixed infection.
+
+# mastitis | pp | Lactation and mastitis
+G Swollen ducts first. Infection only sometimes follows.
+P Oversupply, missed feeds, nipple trauma ; **S. aureus**
+S **One-sided red, hot, painful wedge + fever** ; Engorgement: both sides, no fever ; Abscess: **fluctuant lump**
+D Clinical ; Ultrasound if no better in 48 h ; Milk culture if severe or recurrent
+T **Keep feeding on demand** (no overemptying), ice, NSAIDs ; Bacterial: **dicloxacillin or cephalexin 10 to 14 days** ; MRSA risk: TMP-SMX (not with a jaundiced or preterm baby) or clindamycin ; Abscess: **drain** + antibiotics, keep feeding
+W **No breastfeeding**: infant galactosemia, HTLV, active untreated TB, chemo ; HIV: shared decision if viral load is suppressed ; HSV: not from a breast with lesions ; Not improving: rule out **inflammatory cancer**
+M **Feed, ice, ibuprofen** first. Antibiotics if fever lasts past a day.
+X Fever and a red wedge on one breast 3 weeks postpartum
+Q A breastfeeding patient on cephalexin for mastitis has a 3 cm fluctuant mass. Best next step? || Ultrasound-guided drainage, keep breastfeeding || Stop breastfeeding || Mastectomy || Another 2 weeks of cephalexin || An abscess needs drainage. Milk removal should continue.
+
+# ppd | pp | Postpartum mood disorders
+G Blues pass. Depression stays. Psychosis is an emergency.
+P **Prior depression**, bipolar disorder, poor support, hard birth
+S **Blues**: days 2 to 14, tearful, still functions ; **Depression**: 2+ weeks, low mood, guilt, poor bonding ; **Psychosis**: first 2 weeks, delusions, confusion
+D **EPDS** (10 to 13+ positive) or PHQ-9 ; TSH ; **Ask about bipolar history** ; Ask directly about safety of mother and baby
+T Blues: support, sleep ; Depression: **therapy ± sertraline** ; Severe: **zuranolone 50 mg nightly x 14 days** ; Psychosis: **admit, never leave alone with baby**, antipsychotic + lithium, ECT
+W An SSRI alone in **bipolar** can trigger mania ; Zuranolone: sedation, **no driving for 12 h** ; Screen in pregnancy and postpartum
+M Blues under **2 weeks**. Depression over **2 weeks**. Psychosis: **now**.
+X Believes the baby is possessed, 6 days after birth
+Q A patient 9 days postpartum is not sleeping, is confused and hears commands about her baby. Best step? || Emergency psychiatric admission || Start sertraline and follow up in 2 weeks || Reassure, baby blues || Outpatient therapy || Postpartum psychosis carries a real risk of suicide and infanticide.
+
+# ppother | pp | Fourth trimester and late complications
+G Most maternal deaths happen after birth. Follow up early.
+P Clots, cardiomyopathy, stroke, infection, mental health
+S **Warning signs**: chest pain, dyspnea, seizure, severe headache, heavy bleeding, leg swelling
+D BP check **within 72 h if severe, 7 to 10 days** for other hypertensive disorders ; Contact by **3 weeks**, full visit by **12 weeks**
+T Hypertension 150/100: **nifedipine, labetalol or enalapril** (all fine with breastfeeding) ; **Sheehan**: replace cortisol, then thyroid ; Thyroiditis: beta-blocker, then levothyroxine if needed ; VTE: LMWH or warfarin
+W **Sheehan**: hemorrhage, then **no milk, no periods**, fatigue ; Thyroiditis: high phase at 1 to 6 months, low phase after ; Avoid DOACs with breastfeeding
+M Sheehan = **S**hock then **s**ilent pituitary.
+X Could not breastfeed after a massive hemorrhage
+Q Four months after a major hemorrhage a patient has fatigue, no periods and never made milk. Diagnosis? || Sheehan syndrome || Postpartum thyroiditis || Prolactinoma || Asherman syndrome || Pituitary infarction causes multiple hormone loss. Replace cortisol before thyroid hormone.

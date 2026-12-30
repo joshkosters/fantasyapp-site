@@ -1,0 +1,831 @@
+# acs | cv | Acute coronary syndrome | stemi
+G Plaque ruptures, a clot forms, and heart muscle runs out of oxygen.
+P **UA**: no troponin rise ; **NSTEMI**: troponin rises, partial occlusion ; **STEMI**: full-thickness ischemia, full occlusion
+S Pressure-like chest pain over 20 min, spreads to arm or jaw, with sweating ; **Atypical** in women, older adults and diabetics: dyspnea, nausea, fatigue ; Inferior MI: bradycardia and hypotension
+D **ECG within 10 minutes** ; High-sensitivity **troponin**, repeated at 1 to 3 h ; II, III, aVF = **RCA** ; V1 to V4 = **LAD** ; I, aVL, V5, V6 = **circumflex**
+T STEMI: **PCI within 90 min** of contact (120 min if transferred), otherwise fibrinolysis ; **Aspirin 162 to 325 mg** chewed + ticagrelor or prasugrel + heparin ; High-intensity statin, beta-blocker if stable, ACE inhibitor if EF is 40% or less ; Dual antiplatelet therapy for at least **12 months** by default
+W **No nitrates** in RV infarct or recent PDE-5 inhibitor use ; Prasugrel is contraindicated with prior **stroke or TIA** ; Days 3 to 7: papillary muscle, septal or free wall **rupture** ; Weeks later: Dressler pericarditis
+M Inferior MI? Get **right-sided leads** before you give nitro.
+X Crushing chest pain, sweating, ST elevation in II, III and aVF
+Q A 61-year-old has chest pressure, BP 84/50, clear lungs, distended neck veins and ST elevation in II, III and aVF. What should you avoid? || Nitroglycerin || Aspirin || IV normal saline || Heparin || This is an RV infarct. Output depends on preload, so nitrates can crash the pressure. Give fluids and get right-sided leads.
+
+# cad | cv | Stable angina
+G Fixed plaque narrows a coronary artery, so demand outstrips supply on exertion.
+P Symptoms usually need about **70% stenosis** (50% in the left main) ; Risks: smoking, diabetes, HTN, lipids, family history
+S Substernal pressure with **exertion**, gone in minutes with **rest or nitroglycerin**
+D Stress test or **coronary CT angiography** at intermediate risk ; Exercise ECG only if the baseline ECG is readable and the patient can walk ; Angiography is the definitive test
+T **Beta-blocker** first for symptoms, or a calcium channel blocker ; Sublingual **nitroglycerin** as needed ; Aspirin + high-intensity statin ; Add ranolazine or a long-acting nitrate if still symptomatic
+W New, worsening or resting pain = **unstable angina**, send to ED ; Vasospastic (Prinzmetal) angina: use a **CCB**, avoid nonselective beta-blockers
+M Three typical features: **substernal, exertional, relieved** by rest or nitro.
+X Chest pressure climbing stairs that stops within 5 minutes of rest
+Q A 34-year-old smoker has chest pain at 4 AM with transient ST elevation and clean coronaries. Best long-term drug? || Amlodipine || Propranolol || Clopidogrel || Ranolazine || This is vasospastic angina. Calcium channel blockers prevent spasm. Nonselective beta-blockers can worsen it.
+
+# hf | cv | Heart failure
+G The heart cannot fill or eject well enough, so fluid backs up.
+P **HFrEF**: EF 40% or less, weak pump, S3 ; **HFpEF**: EF 50% or more, stiff ventricle, S4 ; Causes: CAD, HTN, valves, alcohol, viral
+S Left: **dyspnea, orthopnea, PND**, crackles ; Right: **JVD, edema**, hepatomegaly
+D **BNP or NT-proBNP** (reads low in obesity) ; **Echo** for EF ; CXR: cephalization, Kerley B lines, effusions
+T HFrEF four pillars: **ARNI (or ACEi/ARB), beta-blocker, MRA, SGLT2 inhibitor** ; HFpEF: **SGLT2 inhibitor** + diuretic + BP control ; Loop diuretics relieve congestion, no survival benefit ; ICD if EF stays 35% or less after 3 months of therapy
+W Acute pulmonary edema: sit up, **BiPAP, IV furosemide, nitrates** ; Avoid NSAIDs, diltiazem, verapamil and pioglitazone in HFrEF ; Wait **36 h** between an ACE inhibitor and ARNI (angioedema)
+M Evidence-based beta-blockers: **B**isoprolol, **C**arvedilol, **M**etoprolol succinate. Think "Be Calm, Muscle."
+X Orthopnea, S3 gallop, pitting edema, high BNP
+Q A patient with an EF of 30% takes sacubitril/valsartan, metoprolol succinate and spironolactone. What adds survival benefit? || Dapagliflozin || Diltiazem || Furosemide || Digoxin || SGLT2 inhibitors are the fourth pillar, with or without diabetes. Furosemide and digoxin help symptoms but not survival.
+
+# af | cv | Atrial fibrillation and flutter | af
+G Chaotic atrial firing gives an irregular pulse and a stasis clot risk.
+P HTN, valve disease, HF, alcohol, **hyperthyroidism**, sleep apnea
+S Palpitations, fatigue, dyspnea, or nothing ; **Irregularly irregular** pulse
+D ECG: **no P waves**, irregular RR ; Flutter: **sawtooth** waves, often 150/min ; Check **TSH**, echo, electrolytes
+T Unstable: **synchronized cardioversion** ; Rate: **beta-blocker or diltiazem** (no diltiazem in HFrEF) ; Early rhythm control or ablation is reasonable for many ; **DOAC** if CHA2DS2-VASc is 2 or more (men) or 3 or more (women)
+W Mechanical valve or moderate to severe mitral stenosis: **warfarin**, not a DOAC ; Over 48 h or unknown onset: **3 weeks anticoagulation or TEE** before cardioversion, then 4 weeks after
+M Three questions every time: **Stable? Rate or rhythm? Clot risk?**
+X Irregularly irregular pulse with no P waves
+Q A stable patient has had AF for an unknown time and wants cardioversion. What comes first? || 3 weeks of anticoagulation or a TEE || Immediate electrical cardioversion || Aspirin for 1 week || Adenosine || Past 48 hours, a left atrial clot may have formed. Anticoagulate 3 weeks or exclude clot by TEE, then continue at least 4 weeks after.
+
+# block | cv | Bradycardia and AV blocks | block
+G Conduction slows or fails between the atria and ventricles.
+P Aging conduction system, inferior MI, **beta-blockers, CCBs, digoxin**, Lyme disease, hyperkalemia
+S Often silent ; Syncope, fatigue, dizziness, low BP
+D **1st degree**: PR over 200 ms ; **Mobitz I**: PR lengthens, then a beat drops ; **Mobitz II**: constant PR, sudden drop ; **3rd degree**: P waves and QRS unrelated
+T 1st degree and Mobitz I: **observe**, stop the culprit drug ; Mobitz II and 3rd degree: **pacemaker** ; Unstable: **atropine 1 mg IV**, then pacing, dopamine or epinephrine
+W Mobitz II can fall into complete block without warning ; Atropine often fails in Mobitz II and 3rd degree, so set up pacing early
+M Longer, longer, longer, drop: that is a **Wenckebach**.
+X P waves march through with no relation to the QRS
+Q A 72-year-old with syncope has a constant PR interval and occasional dropped QRS complexes. Definitive treatment? || Permanent pacemaker || Observation || Oral atropine || Amiodarone || Mobitz II sits below the AV node and can progress to complete block, so it needs a pacemaker.
+
+# svtvt | cv | SVT, VT and long QT | vt
+G Fast rhythms: narrow is usually above the ventricle, wide is VT until proven otherwise.
+P SVT: **AV node reentry** ; VT: scar from old **MI**, cardiomyopathy ; Torsades: long QT from drugs, **low K or low Mg**
+S Sudden palpitations, presyncope, or arrest
+D SVT: narrow, regular, 150 to 250/min ; VT: **wide, regular** ; Torsades: **twisting** polymorphic VT
+T SVT stable: **vagal maneuvers, then adenosine 6 mg**, then 12 mg ; VT stable: **amiodarone or procainamide** ; Unstable with a pulse: **synchronized cardioversion** ; Pulseless VT or VF: **defibrillate** + CPR + epinephrine ; Torsades: **magnesium 2 g IV**
+W WPW with AF: **no** adenosine, beta-blocker, CCB or digoxin. Use procainamide or cardiovert ; QT stretchers: macrolides, fluoroquinolones, ondansetron, methadone, antipsychotics
+M WPW: short PR, **delta wave**, wide QRS.
+X Regular narrow tachycardia at 190 that stops with a modified Valsalva
+Q A patient on methadone and azithromycin develops polymorphic VT with a pulse and stable pressure. First drug? || IV magnesium || Amiodarone || Adenosine || Procainamide || Torsades comes from a long QT. Magnesium is first. Amiodarone and procainamide lengthen the QT further.
+
+# htn | cv | Hypertension
+G Chronically high pressure that quietly damages heart, brain, kidneys and eyes.
+P 90 to 95% **primary** ; Secondary: **renal artery stenosis, aldosteronism**, CKD, sleep apnea, pheochromocytoma, OCPs, NSAIDs
+S Usually none ; Look for retinopathy, S4, renal bruit
+D Stage 1: **130 to 139 / 80 to 89** ; Stage 2: **140/90 or higher** ; Confirm **out of office** ; Labs: BMP, UA, urine albumin to creatinine ratio, lipids, A1c, ECG
+T Goal **under 130/80** ; First line: **thiazide, ACEi/ARB, or long-acting CCB** ; Stage 2: start **two drugs**, ideally one pill ; Stage 1 at low risk: lifestyle for 3 to 6 months first ; CKD with albuminuria: **ACEi or ARB**
+W Emergency = over 180/120 **with organ damage**: IV drug, lower about **25% in the first hour** ; High BP without organ damage: adjust oral drugs, do not drop fast ; Pregnancy: **no ACEi or ARB**
+M High BP + low potassium? Check **aldosterone and renin**.
+X Resistant high BP with low potassium
+Q A 45-year-old has BP 162/98 on two readings plus home confirmation. A1c and kidneys are normal. Best start? || Amlodipine plus lisinopril || Metoprolol alone || Lifestyle only for 6 months || Lisinopril plus losartan || Stage 2 calls for two first-line drugs from different classes. Never pair an ACE inhibitor with an ARB.
+
+# valves | cv | Valvular disease | murmurs
+G A stiff valve blocks flow, a floppy valve leaks it.
+P AS: calcification or **bicuspid valve** ; MS: **rheumatic fever** ; MR: prolapse, ischemia ; AR: root dilation, endocarditis
+S **AS**: syncope, angina, dyspnea ; **MS**: dyspnea, AF, hemoptysis ; **AR**: wide pulse pressure, bounding pulses
+D **Echo** for all ; AS: harsh systolic crescendo-decrescendo to **carotids** ; MR: holosystolic to **axilla** ; AR: early diastolic, left sternal border ; MS: opening snap + diastolic rumble ; MVP: midsystolic **click**
+T Severe symptomatic AS: **valve replacement** (TAVR or surgery) ; MS: balloon valvuloplasty, warfarin if AF ; MR and AR: surgery when symptomatic or the LV fails ; MVP: reassure, beta-blocker for palpitations
+W Severe AS: **caution with nitrates** and vasodilators ; Most murmurs get louder with more blood. **HCM and MVP** do the opposite
+M Right-sided murmurs get louder on **inspiration**, left-sided on **expiration**.
+X Exertional syncope with a harsh systolic murmur radiating to the carotids
+Q A systolic murmur gets louder when the patient stands and softer with squatting. Cause? || Hypertrophic cardiomyopathy || Aortic stenosis || Mitral regurgitation || Tricuspid regurgitation || Less preload worsens outflow obstruction in HCM, so standing makes it louder. AS gets softer.
+
+# cm | cv | Cardiomyopathies
+G Diseased heart muscle that is too floppy, too thick or too stiff.
+P **Dilated**: alcohol, viral, peripartum, doxorubicin ; **Hypertrophic**: autosomal dominant sarcomere gene ; **Restrictive**: amyloid, sarcoid, hemochromatosis ; **Takotsubo**: emotional stress, apical ballooning
+S Dilated: HF signs, S3 ; HCM: **exertional syncope or sudden death** in a young athlete ; Restrictive: right-sided HF
+D **Echo** ; HCM: septum 15 mm or thicker ; Amyloid: **low voltage ECG with thick walls**
+T Dilated: HFrEF therapy ; HCM: **beta-blocker** or verapamil, keep hydrated, consider mavacamten, ICD if high risk ; Restrictive: treat the cause, gentle diuresis
+W HCM: avoid **dehydration, nitrates, diuretics and digoxin** ; Peripartum: last month of pregnancy to 5 months after birth
+M HCM hates an **empty ventricle**.
+X Young athlete collapses mid-game, murmur louder with Valsalva
+Q A woman 3 weeks postpartum has orthopnea, edema and an EF of 30%. Diagnosis? || Peripartum cardiomyopathy || Pulmonary embolism || Takotsubo cardiomyopathy || Normal postpartum change || New HF with a low EF late in pregnancy or within 5 months of birth, with no other cause, is peripartum cardiomyopathy.
+
+# ie | cv | Infective endocarditis
+G Bacteria grow on a valve and shower emboli through the body.
+P IV drug use: **S. aureus, tricuspid** ; Subacute on a damaged valve: **viridans strep** ; Early prosthetic: S. epidermidis ; Colon cancer link: **S. gallolyticus (bovis)**
+S **Fever + new murmur** ; Splinter hemorrhages, Janeway lesions (painless), Osler nodes (painful), Roth spots
+D **3 sets of blood cultures** before antibiotics ; **TEE** is more sensitive than TTE ; Duke criteria
+T Empiric: **vancomycin + ceftriaxone** (local protocols vary) ; Then culture-directed IV therapy for 4 to 6 weeks ; Surgery for HF, abscess, or recurrent emboli
+W Prophylaxis (**amoxicillin 2 g** before dental work) for prosthetic valve, prior IE, certain congenital disease, transplant valvulopathy ; New **PR prolongation** = root abscess
+M **FROM JANE**: Fever, Roth, Osler, Murmur, Janeway, Anemia, Nail hemorrhage, Emboli.
+X Fever, new murmur and septic lung emboli in a person who injects drugs
+Q Blood cultures in an endocarditis patient grow Streptococcus gallolyticus. What else is needed? || Colonoscopy || Bronchoscopy || Upper endoscopy || Bone marrow biopsy || This organism is tied to colon neoplasia, so evaluate the colon.
+
+# peri | cv | Pericarditis and tamponade
+G An inflamed pericardium hurts. A fluid-filled one strangles the heart.
+P **Viral** or idiopathic most often ; Post-MI, uremia, SLE, cancer, TB
+S Pericarditis: sharp pain, worse lying flat, **better leaning forward**, friction rub ; Tamponade: **hypotension, JVD, muffled heart sounds**, pulsus paradoxus
+D ECG: **diffuse ST elevation + PR depression** ; Tamponade: electrical alternans, echo with chamber collapse
+T Pericarditis: **NSAID + colchicine for 3 months** ; Tamponade: **pericardiocentesis**, fluids while waiting ; Uremic: dialysis
+W Steroids raise recurrence, save for refractory cases ; Avoid diuretics in tamponade
+M Beck triad = **3 Ds**: Distant sounds, Distended veins, Decreased pressure.
+X Sharp chest pain that eases when leaning forward
+Q A patient with breast cancer has BP 82/60, JVD, clear lungs and alternating QRS height. Next step? || Pericardiocentesis || IV furosemide || Heparin || Needle decompression || Electrical alternans with the Beck triad is tamponade. Drain it.
+
+# aorta | cv | Aortic dissection and AAA
+G A tear splits the aortic wall, or a weak wall balloons out.
+P Dissection: **hypertension**, Marfan, bicuspid valve ; AAA: **smoking**, age, male sex
+S Dissection: sudden **tearing** pain to the back, pulse or BP difference between arms ; Ruptured AAA: **pain, hypotension, pulsatile mass**
+D Dissection: **CT angiography**, TEE if unstable ; AAA: **ultrasound**
+T **Type A** (ascending): emergency surgery ; **Type B** (descending): medical if uncomplicated ; **IV esmolol or labetalol first**, HR under 60, SBP 100 to 120 ; AAA repair at **5.5 cm** in men, 5.0 cm in women, or fast growth
+W Give the beta-blocker **before** a vasodilator ; Do not give heparin or fibrinolytics ; Screen once: men 65 to 75 who ever smoked
+M Type **A** = **A**scending = **A**ct (surgery).
+X Ripping back pain with a 25 mmHg BP gap between arms
+Q A patient with a type B dissection has BP 190/110 and HR 104. First drug? || IV esmolol || IV nitroprusside || IV heparin || Oral amlodipine || Control heart rate first. A vasodilator alone causes reflex tachycardia and extends the tear.
+
+# pad | cv | Peripheral artery and venous disease
+G Blocked arteries starve the leg. Failed veins flood it.
+P PAD: **smoking, diabetes** ; Venous: valve failure, prior DVT ; Acute occlusion: AF embolus
+S PAD: **claudication**, cool shiny hairless skin, toe ulcers ; Venous: aching edema, brown skin, **medial ankle** ulcers
+D **ABI 0.90 or less** = PAD, 0.40 or less = severe ; Over 1.40 = stiff vessels, use toe pressure ; Venous duplex for reflux
+T PAD: **walking program, stop smoking**, statin, antiplatelet, **cilostazol** ; Rivaroxaban 2.5 mg twice daily + aspirin lowers limb events ; Venous: **compression**, elevation ; Acute limb: heparin + revascularize
+W Check the ABI **before compression** ; Cilostazol is contraindicated in **heart failure**
+M Acute limb **6 Ps**: pain, pallor, pulseless, paresthesia, paralysis, poikilothermia.
+X Calf pain at two blocks that stops with rest, ABI 0.7
+Q A patient with AF has a suddenly cold, pale, painful, pulseless leg. First step? || IV heparin and vascular surgery || Compression stockings || Cilostazol || Outpatient ABI || Acute limb ischemia is an emergency. Anticoagulate and revascularize, ideally within 6 hours.
+
+# lipids | cv | Dyslipidemia
+G Lower LDL, for longer, means fewer heart attacks and strokes.
+P Diet, genetics (**familial hypercholesterolemia**), hypothyroidism, nephrotic syndrome, alcohol
+S Usually none ; Tendon xanthomas suggest FH ; Eruptive xanthomas suggest very high triglycerides
+D Lipid panel, fasting not required ; **Lp(a) once** in adulthood ; 10-year **PREVENT** risk: under 3% low, 3 to 5% borderline, 5 to 10% intermediate, 10% or more high
+T LDL goals: **under 100** (borderline to intermediate), **under 70** (high risk), **under 55** (very high risk ASCVD) ; **Statin** first, then **ezetimibe**, then PCSK9 inhibitor ; Triglycerides 500 or more: fibrate or omega-3 to prevent **pancreatitis**
+W Myalgia: check CK, try a different statin or dose ; Statins are generally stopped in pregnancy, individualize if very high risk
+M Statins that go high: **A**torvastatin 40 to 80, **R**osuvastatin 20 to 40.
+X Achilles tendon xanthomas and LDL 240
+Q A patient had an MI last year. LDL is 82 on atorvastatin 80 mg. Next step? || Add ezetimibe || Switch to pravastatin || Add niacin || No change needed || LDL is above goal for very high risk disease (under 55). Ezetimibe is the usual next add-on.
+
+# shock | cv | Shock
+G Tissues are not getting enough oxygen. Find which part of the circuit failed.
+P **Hypovolemic**: bleeding, dehydration ; **Cardiogenic**: MI, arrhythmia ; **Obstructive**: PE, tamponade, tension pneumothorax ; **Distributive**: sepsis, anaphylaxis, neurogenic
+S Hypotension, tachycardia, confusion, low urine output, lactate over 2 ; Skin **cold** in most, **warm** in early distributive
+D Bedside **ultrasound**, lactate, ECG, CBC, cultures
+T Fluids or blood for hypovolemic ; **Norepinephrine** for septic, first choice in most cardiogenic ; **IM epinephrine 0.3 to 0.5 mg** for anaphylaxis ; Fix the obstruction
+W Neurogenic shock: hypotension with **bradycardia** ; In pregnancy, tilt the uterus off the vena cava
+M Ask **tank, pump, pipes or plug**?
+C Type|Preload|Output|SVR ;; Hypovolemic|Low|Low|High ;; Cardiogenic|High|Low|High ;; Obstructive|Varies|Low|High ;; Distributive|Low|High or low|Low
+X Low BP, warm skin, low vascular resistance
+Q After a bee sting a patient has hives, wheeze and BP 78/40. First drug and route? || Epinephrine IM, lateral thigh || Diphenhydramine IV || Methylprednisolone IV || Epinephrine subcutaneous, deltoid || IM epinephrine in the thigh works fastest and saves lives. Antihistamines and steroids are add-ons.
+
+# asthma | pu | Asthma
+G Twitchy, inflamed airways that narrow and then open again.
+P Allergens, exercise, viruses, cold air, aspirin ; IgE and eosinophil driven
+S Episodic **wheeze, cough (worse at night)**, chest tightness ; Atopy
+D Spirometry: low FEV1/FVC that **reverses** (FEV1 up 12% and 200 mL) ; Methacholine challenge if normal
+T Adults and teens: **ICS-formoterol** as reliever, or as both daily and rescue ; Step up ICS dose, add LAMA, then a biologic ; Attack: **albuterol + ipratropium, systemic steroids**, oxygen ; Severe attack: **IV magnesium**
+W A **normal or rising CO2** in an attack means tiring: prepare to intubate ; Never use a **LABA alone** ; In pregnancy, keep controller drugs going
+M SABA alone is out. **Every asthmatic gets an inhaled steroid.**
+X Night cough and wheeze in a patient with eczema
+Q During an asthma attack a patient's pCO2 rises from 30 to 44 and wheezing fades. This means: || Impending respiratory failure || Recovery || Anxiety || Metabolic alkalosis || A tachypneic patient should have a low CO2. Normalizing CO2 with a quiet chest means exhaustion.
+
+# copd | pu | COPD
+G Smoke-damaged airways and air sacs that never fully open again.
+P **Smoking** ; **Alpha-1 antitrypsin deficiency** if young or lower-lobe disease
+S Chronic cough, sputum, dyspnea, barrel chest, prolonged expiration
+D Post-bronchodilator **FEV1/FVC under 0.70** ; CXR: hyperinflation, flat diaphragms ; Test everyone once for alpha-1
+T Group A: one bronchodilator ; Groups B and E: **LABA + LAMA** ; Add **ICS** if eosinophils are 300 or more with exacerbations ; Flare: bronchodilators, **prednisone 40 mg for 5 days**, antibiotics if sputum turns purulent, **BiPAP** if acidotic
+W Longer life: **stop smoking**, oxygen if PaO2 is 55 or less or SpO2 88% or less ; Target SpO2 **88 to 92%** in a flare
+M Group **E** = Exacerbation. GOLD 2026 needs just **one** moderate flare in a year.
+X 40 pack-year smoker with FEV1/FVC 0.58 after albuterol
+Q A COPD flare has pH 7.28, pCO2 68, and an alert patient. Best next step? || Noninvasive ventilation (BiPAP) || 100% oxygen by non-rebreather || Immediate intubation || IV theophylline || BiPAP lowers intubation and death in hypercapnic flares when the patient is awake and protecting the airway.
+
+# cap | pu | Pneumonia
+G Infection fills the air sacs with pus and fluid.
+P **S. pneumoniae** most common ; Atypical: Mycoplasma, **Legionella** (low sodium, diarrhea) ; Alcohol: Klebsiella ; Post-flu: **S. aureus** ; HIV: Pneumocystis
+S Fever, productive cough, pleuritic pain, crackles, egophony
+D **CXR** infiltrate (lung ultrasound is acceptable) ; Severity: **CURB-65**, admit at 2 or more
+T Healthy outpatient: **amoxicillin 1 g TID or doxycycline** ; With comorbidities: **amox-clav or cephalosporin + macrolide or doxycycline**, or a respiratory fluoroquinolone ; Inpatient: **ceftriaxone + azithromycin** ; PCP: **TMP-SMX**, add steroids if PaO2 is under 70
+W Stable outpatients may need under 5 days (minimum 3) ; Severe CAP: 5 or more days, consider hydrocortisone ; Pneumococcal vaccine at **50 and older**
+M **CURB-65**: Confusion, Urea over 19, RR 30+, BP under 90/60, age 65+.
+X Rusty sputum, lobar consolidation, sudden rigors
+Q A cruise passenger has pneumonia, diarrhea, confusion and sodium 126. Best treatment? || Levofloxacin || Amoxicillin || Vancomycin || Cefazolin || This is Legionella. It lives inside cells, so beta-lactams fail. Use levofloxacin or azithromycin.
+
+# vte | pu | DVT and pulmonary embolism
+G A leg clot breaks loose and lodges in the lung.
+P Virchow: **stasis, vessel injury, hypercoagulability** ; Surgery, cancer, estrogen, **pregnancy**, factor V Leiden
+S DVT: unilateral swelling, calf pain ; PE: sudden dyspnea, pleuritic pain, **tachycardia**, clear lungs
+D Low risk: **D-dimer** ; Likely: **CT pulmonary angiography** ; DVT: compression ultrasound ; ECG: sinus tachycardia, sometimes S1Q3T3
+T **DOAC** for most ; **LMWH in pregnancy** (no DOAC or warfarin) ; Persistent hypotension: **thrombolysis** or catheter therapy ; 3 to 6 months if provoked, longer if not ; IVC filter only if anticoagulation is contraindicated
+W Severe renal failure: **unfractionated heparin** ; AHA/ACC 2026 uses categories **A to E**: A and B often go home, C to E are admitted
+M Tachycardia + dyspnea + **clear lungs** = think PE.
+X Sudden dyspnea and pleuritic pain 10 days after knee replacement
+Q A woman 30 weeks pregnant has a proximal DVT. Best treatment? || Enoxaparin || Apixaban || Warfarin || Aspirin || LMWH does not cross the placenta. Warfarin is teratogenic and DOACs lack safety data.
+
+# tb | pu | Tuberculosis
+G A slow, airborne lung infection that hides for years.
+P Mycobacterium tuberculosis ; Risks: HIV, birth or travel in endemic areas, shelters, prisons, TNF blockers
+S **Night sweats, weight loss, hemoptysis**, chronic cough
+D Latent: **IGRA or TST**, normal CXR ; Active: 3 sputum **AFB smears + culture + NAAT** ; CXR: upper-lobe cavities
+T Latent: **rifampin 4 mo**, or isoniazid + rifapentine weekly for 3 mo, or isoniazid + rifampin 3 mo ; Active: **RIPE for 2 months, then RI for 4 months** ; Airborne isolation, report it
+W TST cutoffs: **5 mm** HIV, contacts, immunosuppressed ; **10 mm** higher-risk groups ; **15 mm** no risk ; Give **B6** with isoniazid
+M **R**ed urine (rifampin), **I**njures nerves (INH), **P**ainful joints (PZA), **E**yes (ethambutol).
+X Night sweats, weight loss and an upper-lobe cavity
+Q A patient on RIPE therapy cannot tell red from green. Which drug is responsible? || Ethambutol || Rifampin || Isoniazid || Pyrazinamide || Ethambutol causes optic neuritis. Check acuity and color vision at baseline and monthly.
+
+# ptx | pu | Pneumothorax and pleural effusion
+G Air or fluid in the pleural space pushes on the lung.
+P PTX: **tall thin smoker**, COPD, trauma ; Transudate: **HF**, cirrhosis, nephrotic ; Exudate: pneumonia, cancer, PE, TB
+S PTX: sudden pain, hyperresonant, absent breath sounds ; Effusion: **dull** percussion, less fremitus ; Tension: **hypotension, trachea shifted away**
+D CXR or ultrasound ; Thoracentesis, then **Light criteria** (exudate if any): protein ratio over 0.5, LDH ratio over 0.6, LDH over 2/3 upper normal
+T Tension: **needle or finger decompression now**, then chest tube ; Small and stable PTX: observe ± oxygen ; Large or symptomatic: aspirate or chest tube ; Empyema or pH under 7.2: **drain + antibiotics**
+W Do not wait for an x-ray in tension pneumothorax ; Remove no more than about 1.5 L at once
+M Tension = **treat first, image later**.
+X Tall thin 20-year-old with sudden chest pain and hyperresonance
+Q Pleural fluid protein ratio is 0.7 and LDH ratio is 0.8 in a febrile patient. pH is 7.05. Next step? || Chest tube drainage and antibiotics || Diuretics || Observation || Pleurodesis || An exudate with pH under 7.2 is a complicated parapneumonic effusion or empyema. It must be drained.
+
+# lungca | pu | Lung cancer and nodules
+G The leading cancer killer, usually found late unless you screen.
+P **Smoking**, radon, asbestos ; **Adenocarcinoma**: most common, peripheral, nonsmokers ; **Squamous**: central, high calcium ; **Small cell**: central, SIADH, Cushing, Lambert-Eaton
+S Cough, weight loss, hemoptysis ; Pancoast: Horner syndrome, arm pain ; SVC syndrome
+D CT, then **biopsy** ; PET for staging, brain MRI ; Test for EGFR, ALK, PD-L1
+T Non-small cell, early: **surgery** ; Advanced: targeted therapy, immunotherapy, chemo ; Small cell: **chemo + immunotherapy ± radiation**
+W Screen yearly with **low-dose CT**: age 50 to 80, 20 pack-years, smoking now or quit within 15 years ; Benign clues: stable 2 years, popcorn or central calcification
+M **S**quamous and **S**mall cell are **S**entral and from **S**moking.
+X Central mass, high calcium and a long smoking history
+Q A smoker has a central lung mass and sodium of 121. Which cancer? || Small cell || Adenocarcinoma || Large cell || Carcinoid || Small cell makes ADH, causing SIADH. Squamous cell makes PTHrP, causing high calcium.
+
+# ild | pu | Interstitial lung disease and sarcoidosis
+G Lungs turn stiff from scarring or granulomas.
+P **IPF**: age over 50, smoker ; Drugs: amiodarone, methotrexate, bleomycin, nitrofurantoin ; Asbestos, silica ; **Sarcoid**: noncaseating granulomas
+S Dry cough, dyspnea, **Velcro crackles, clubbing** ; Sarcoid: erythema nodosum, uveitis
+D PFT: **restrictive**, low DLCO ; IPF: CT **honeycombing** at the bases ; Sarcoid: **bilateral hilar nodes**, high calcium, biopsy
+T IPF: **nintedanib or pirfenidone**, transplant referral ; Sarcoid: often observe, **steroids** if organ-threatening ; Stop the offending drug
+W Asbestosis: lower-lobe **pleural plaques** ; Silicosis: upper-lobe eggshell nodes, higher **TB** risk
+M FEV1/FVC: **low** = obstructive, **normal or high** = restrictive.
+X Bilateral hilar adenopathy with erythema nodosum
+Q PFTs show FEV1/FVC 0.85, low TLC and low DLCO. Which condition fits? || Idiopathic pulmonary fibrosis || Emphysema || Asthma || Chronic bronchitis || A normal ratio with low TLC is restrictive. Low DLCO points to the lung tissue itself.
+
+# ards | pu | ARDS and respiratory failure
+G Leaky, inflamed lungs flood and will not oxygenate.
+P **Sepsis** most common, pneumonia, aspiration, trauma, pancreatitis
+S Severe dyspnea within **1 week** of a trigger, hypoxemia that resists oxygen
+D **Bilateral opacities** not explained by HF ; PaO2/FiO2 **300 or less** ; Severe: 100 or less
+T **Low tidal volume 6 mL/kg** ideal body weight ; Plateau pressure 30 or less ; PEEP ; **Prone 12 to 16+ h/day** if P/F is 150 or less ; Treat the cause
+W Accept mild hypercapnia ; Keep fluids conservative after shock resolves
+M ARDS care: **low, prone and dry**.
+X White-out lungs and refractory hypoxemia in a septic patient
+Q A 70 kg (ideal weight) patient with ARDS needs ventilator settings. Best tidal volume? || 420 mL || 700 mL || 840 mL || 200 mL || Use 6 mL/kg of ideal body weight: 6 x 70 = 420 mL. Larger volumes injure the lung.
+
+# gerd | gi | GERD and esophageal disorders
+G Acid washes up, or the esophagus stops moving food down.
+P Weak LES, obesity, **pregnancy**, hiatal hernia ; Achalasia: LES fails to relax ; EoE: atopy
+S **Heartburn after meals, lying down** ; Solids then liquids = blockage ; Solids and liquids together = **motility** ; Food impaction = EoE
+D Classic GERD: treat first ; **EGD** for alarm signs ; Achalasia: **manometry**, bird-beak barium ; EoE: 15+ eosinophils
+T Weight loss, raise head of bed, **PPI 30 to 60 min before breakfast for 8 weeks** ; Achalasia: myotomy, POEM or dilation ; EoE: PPI, swallowed steroid, diet or dupilumab
+W Alarm signs: **dysphagia, bleeding, weight loss, anemia, age 60+** ; Barrett (intestinal metaplasia) can become **adenocarcinoma**
+M **S**quamous = **S**moking + **S**pirits, upper. **A**deno = **A**cid, lower.
+X Bird-beak narrowing on barium swallow
+Q A young man with asthma has had food stuck in his throat three times. EGD shows rings. Most likely? || Eosinophilic esophagitis || Achalasia || Zenker diverticulum || Esophageal cancer || Atopy, food impaction and rings point to EoE. Biopsy shows 15 or more eosinophils per high-power field.
+
+# pud | gi | Peptic ulcer disease and H. pylori
+G Acid eats through a lining weakened by bacteria or NSAIDs.
+P **H. pylori** and **NSAIDs** cause most ; Zollinger-Ellison: many or refractory ulcers
+S Epigastric burning ; **Duodenal: better with food** ; **Gastric: worse with food**
+D **EGD** with biopsy ; H. pylori: **stool antigen or urea breath test**
+T PPI, stop NSAIDs ; H. pylori: **bismuth quadruple x 14 days**: PPI BID + bismuth + metronidazole + tetracycline ; **Test for cure** 4+ weeks after treatment
+W Stop PPI 2 weeks and antibiotics or bismuth 4 weeks before testing ; Perforation: rigid belly, **free air** ; Gastric ulcers can be cancer: biopsy
+M Bismuth quad: **P**lease **B**e **M**y **T**reatment (PPI, Bismuth, Metronidazole, Tetracycline).
+X Epigastric burning that improves with food
+Q A treatment-naive patient with H. pylori has no susceptibility results. Preferred regimen? || Bismuth quadruple therapy for 14 days || Clarithromycin triple therapy for 7 days || PPI alone for 8 weeks || Amoxicillin alone || Clarithromycin resistance is common. ACG 2024 recommends 14 days of bismuth quadruple therapy first.
+
+# gib | gi | GI bleeding
+G Find out if it is above or below the ligament of Treitz, and resuscitate first.
+P Upper: **ulcer**, varices, Mallory-Weiss ; Lower: **diverticulosis**, angiodysplasia, cancer, hemorrhoids
+S Upper: **hematemesis, melena** ; Lower: hematochezia ; Brisk upper bleeds can look lower
+D **BUN/Cr over 30** suggests upper ; **EGD within 24 h** ; Lower: colonoscopy, CT angiography if brisk
+T 2 large IVs, transfuse at **Hgb under 7** (8 in heart disease) ; Upper: **IV PPI** ; Varices: **octreotide + ceftriaxone + banding** ; Prevent rebleed: nonselective beta-blocker
+W Glasgow-Blatchford 0 to 1 can go home ; Painless massive bleeding in an older adult: diverticulosis
+M Mallory-Weiss = **mucosal** tear, streaks of blood. Boerhaave = **through** the wall, air in the chest.
+X Vomiting blood in a patient with ascites and spider angiomas
+Q A patient with cirrhosis vomits blood. After fluids, what lowers mortality besides octreotide and banding? || IV ceftriaxone || IV propranolol || Oral lactulose || Fresh frozen plasma || Antibiotic prophylaxis cuts infection, rebleeding and death in cirrhosis with a GI bleed.
+
+# ibd | gi | Inflammatory bowel disease
+G The immune system attacks the gut wall.
+P Genes + microbiome ; Smoking worsens **Crohn**, is linked to less UC
+S **UC**: bloody diarrhea, urgency ; **Crohn**: crampy RLQ pain, weight loss, fistulas ; Uveitis, arthritis, erythema nodosum
+D **Colonoscopy + biopsy** ; High fecal calprotectin ; Exclude infection first
+T UC mild: **mesalamine** ; Moderate to severe: biologic (anti-TNF, vedolizumab, IL-12/23 or IL-23) or JAK inhibitor ; Flares: **steroids to induce, never maintain** ; UC cured by colectomy
+W **Toxic megacolon**: colon 6 cm or more + toxicity ; Cancer screening starts **8 years** after diagnosis
+M **UC**: **U**lcers in the **C**olon, **C**ontinuous. Crohn: gum to bum, **skips**.
+C Feature|Ulcerative colitis|Crohn ;; Where|Rectum up, continuous|Any site, skip areas ;; Depth|Mucosa|Full wall ;; Look|Pseudopolyps, crypt abscess|Cobblestone, granuloma ;; Extras|PSC, megacolon|Fistula, stricture
+X Skip lesions, cobblestoning and a perianal fistula
+Q A patient with UC has itching, high ALP and a beaded biliary tree. Diagnosis? || Primary sclerosing cholangitis || Primary biliary cholangitis || Cholecystitis || Hemochromatosis || PSC tracks with UC and shows a beads-on-a-string cholangiogram. PBC has antimitochondrial antibodies.
+
+# ibs | gi | IBS and celiac disease
+G One is a sensitive gut with normal tissue, the other is immune damage from gluten.
+P IBS: gut-brain interaction ; Celiac: **HLA-DQ2/DQ8**, linked to type 1 diabetes and thyroid disease
+S IBS: pain **1+ day a week for 3 months**, tied to stool change ; Celiac: diarrhea, **iron deficiency**, bloating, **dermatitis herpetiformis**
+D IBS: Rome IV, CBC, CRP or calprotectin, celiac test ; Celiac: **tTG-IgA + total IgA**, then duodenal biopsy
+T IBS: soluble fiber, low FODMAP diet ; IBS-C: linaclotide ; IBS-D: rifaximin, loperamide ; Celiac: **lifelong gluten-free diet**
+W Not IBS: **bleeding, weight loss, night symptoms, anemia, age 45+** ; Test for celiac **while eating gluten**
+M Celiac: no **BROW** (barley, rye, oats that are contaminated, wheat).
+X Iron deficiency, bloating and itchy vesicles on the elbows
+Q A 28-year-old with type 1 diabetes has iron deficiency that resists oral iron. Best first test? || tTG-IgA with total IgA || Colonoscopy || Capsule endoscopy || Stool culture || Celiac disease blocks duodenal iron absorption. Total IgA catches IgA deficiency, which causes a false negative.
+
+# divert | gi | Diverticulitis, appendicitis and obstruction
+G Three causes of the acute belly, told apart by where it hurts.
+P Diverticulitis: inflamed pouch ; Appendicitis: blocked lumen ; SBO: **adhesions**, hernia ; LBO: **cancer**, volvulus
+S Diverticulitis: **LLQ pain**, fever ; Appendicitis: periumbilical to **RLQ**, anorexia ; SBO: vomiting, distension, high-pitched sounds
+D **CT with contrast** ; Pregnant or child: **ultrasound**, then MRI ; SBO: air-fluid levels, transition point
+T Mild uncomplicated diverticulitis: outpatient, antibiotics are optional in healthy patients ; Abscess over 3 to 4 cm: **drain + IV antibiotics** ; Appendicitis: **appendectomy**, antibiotics for selected cases ; SBO: NPO, NG tube, fluids, surgery if strangulated
+W Colonoscopy **6 to 8 weeks after** complicated or first diverticulitis, not during ; Strangulation: fever, rising lactate, peritonitis
+M McBurney, Rovsing, psoas, obturator: all point **right**.
+X LLQ pain, fever and pericolic fat stranding
+Q A woman at 24 weeks has RLQ pain, fever and a nondiagnostic ultrasound. Next test? || MRI without gadolinium || CT with contrast || Observation for 48 h || Colonoscopy || MRI without contrast is the next step for suspected appendicitis in pregnancy after a nondiagnostic ultrasound.
+
+# chole | gi | Gallbladder disease
+G Stones block a duct. Which duct decides how sick the patient is.
+P **Fat, female, forty, fertile, fair**, rapid weight loss, pregnancy
+S **Colic**: RUQ pain after fat, under 6 h ; **Cholecystitis**: constant pain, fever, **Murphy sign** ; **Cholangitis**: fever, jaundice, RUQ pain
+D **RUQ ultrasound**, HIDA if unclear ; Duct stone: high ALP and direct bilirubin, MRCP
+T Colic: elective cholecystectomy ; Cholecystitis: antibiotics + **cholecystectomy within 72 h** ; Cholangitis: **antibiotics + ERCP** urgently
+W Acalculous cholecystitis: critically ill patient ; Second trimester is the preferred surgical window in pregnancy
+M Charcot = **fever, jaundice, RUQ pain**. Reynolds adds **shock and confusion**.
+X Fever, jaundice, RUQ pain, hypotension and confusion
+Q Ultrasound shows a 12 mm common bile duct in a febrile, jaundiced, hypotensive patient. After fluids and antibiotics? || ERCP || HIDA scan || Elective cholecystectomy || Ursodiol || Ascending cholangitis needs urgent decompression by ERCP.
+
+# panc | gi | Pancreatitis
+G The pancreas digests itself.
+P **Gallstones** and **alcohol** ; Triglycerides over 1000, ERCP, drugs, high calcium
+S **Epigastric pain to the back**, vomiting ; Cullen (umbilicus) and Grey Turner (flank) bruising
+D 2 of 3: typical pain, **lipase over 3x normal**, imaging ; **Ultrasound for everyone** to look for stones ; CT if unclear or not improving
+T **Moderate, goal-directed lactated Ringer's**, pain control ; **Eat early** as tolerated ; Gallstone: cholecystectomy during the same stay ; ERCP only if cholangitis
+W No preventive antibiotics ; Pseudocyst at 4+ weeks ; Chronic: calcifications, steatorrhea, diabetes, give **enzymes**
+M Rising **BUN and hematocrit** in 24 h = getting sicker.
+X Epigastric pain boring to the back with lipase 1,800
+Q A patient has mild gallstone pancreatitis that is resolving on day 3. Best plan? || Cholecystectomy before discharge || Cholecystectomy in 3 months || ERCP today || Prophylactic meropenem || Same-admission cholecystectomy prevents recurrent attacks. ERCP is for cholangitis or a persistent duct stone.
+
+# cirr | gi | Cirrhosis
+G Scarred liver: blood cannot get through and proteins do not get made.
+P **MASLD, alcohol, hepatitis C** ; Hemochromatosis, Wilson, autoimmune
+S Ascites, jaundice, spider angiomas, palmar erythema, gynecomastia, asterixis
+D Low albumin, high INR, **low platelets** ; Elastography ; New ascites: **paracentesis**, SAAG 1.1 or more = portal hypertension
+T Ascites: sodium limit, **spironolactone + furosemide** ; Encephalopathy: **lactulose**, add rifaximin ; Varices: **carvedilol** ; SBP: **ceftriaxone + albumin** ; Transplant referral at MELD 15+
+W **SBP = PMN 250 or more** ; Ultrasound ± AFP every 6 months for liver cancer ; Acetaminophen max 2 g/day, avoid NSAIDs
+M Diuretic ratio: spironolactone **100** to furosemide **40**.
+X Asterixis and confusion in a patient with ascites
+Q Ascitic fluid shows 380 neutrophils per microliter. Best treatment? || Ceftriaxone plus IV albumin || Wait for the culture || Large-volume paracentesis only || Oral neomycin || 250 or more PMNs defines SBP. Treat right away. Albumin lowers kidney injury and death.
+
+# hep | gi | Viral hepatitis
+G Liver inflammation where the serology tells the whole story.
+P **A and E**: fecal-oral, acute ; **B**: blood, sex, birth ; **C**: blood, often chronic ; **D**: needs B
+S Fatigue, jaundice, dark urine ; ALT and AST often over 1000 in acute disease
+D Hep C: **antibody, then RNA** ; Hep B: see table ; Autoimmune: ANA, anti-smooth muscle
+T A and E: supportive ; B: **tenofovir or entecavir** if criteria are met ; C: **sofosbuvir-velpatasvir or glecaprevir-pibrentasvir**, cures over 95%
+W **Hepatitis E is deadly in pregnancy** ; Baby of an HBsAg+ mother: **vaccine + HBIG within 12 h** ; Test for HBV before treating HCV
+M AST:ALT over **2:1** = alcohol.
+C State|HBsAg|Anti-HBs|Anti-HBc ;; Acute|+|–|IgM + ;; Window|–|–|IgM + ;; Chronic|+|–|IgG + ;; Recovered|–|+|IgG + ;; Vaccinated|–|+|–
+X HBsAg negative, anti-HBs positive, anti-HBc negative
+Q Labs: HBsAg negative, anti-HBs negative, anti-HBc IgM positive. What stage? || Window period || Vaccinated || Chronic infection || Past recovered infection || In the window period the antigen is gone and the surface antibody has not appeared. Core IgM is the only marker.
+
+# crc | gi | Colorectal cancer
+G Polyps turn into cancer over about 10 years, so find them first.
+P Age, family history, **Lynch**, FAP, IBD, processed meat
+S Right: **iron deficiency anemia** ; Left: narrow stools, obstruction, blood
+D **Colonoscopy + biopsy** ; CEA to follow, not to screen ; CT chest, abdomen, pelvis to stage
+T **Resection** ; Stage III: add chemo ; Metastatic: chemo + targeted therapy
+W Screen from **45 to 75**: colonoscopy every 10 y, FIT yearly, stool DNA every 1 to 3 y ; First-degree relative: start at **40** or 10 y before their diagnosis
+M Iron deficiency in a man or postmenopausal woman = **colon cancer until proven otherwise**.
+X Iron deficiency anemia in a 66-year-old man
+Q A 32-year-old's mother had colon cancer at 46. When does screening start? || Age 36 || Age 40 || Age 45 || Age 50 || Start at 40 or 10 years before the relative's age at diagnosis, whichever is earlier. 46 minus 10 is 36.
+
+# cdiff | gi | Infectious diarrhea and C. difficile
+G Most cases pass on their own. Blood, fever or recent antibiotics change the plan.
+P **Norovirus** most common ; Campylobacter, Salmonella, Shigella, **E. coli O157:H7** ; C. diff: clindamycin, fluoroquinolones, cephalosporins
+S Watery vs bloody ; C. diff: foul watery stool, cramps, **high WBC**
+D Stool testing if bloody, febrile, severe or over 7 days ; C. diff: toxin and NAAT on **unformed stool only**
+T Rehydrate ; Traveler's: azithromycin if severe ; C. diff: **fidaxomicin** preferred, or **oral vancomycin** ; Fulminant: oral vancomycin + IV metronidazole
+W **No antibiotics or loperamide for E. coli O157:H7** (HUS) ; Wash with **soap and water**, spores survive alcohol gel ; No test of cure
+M Campylobacter can trigger **Guillain-Barré**.
+X Foul watery diarrhea and WBC 19 after clindamycin
+Q A child has bloody diarrhea, then pallor, low platelets and creatinine 2.4. Which bug? || Shiga toxin E. coli || C. difficile || Giardia || Norovirus || Hemolytic uremic syndrome follows Shiga toxin producing E. coli. Antibiotics can raise the risk.
+
+# dm | en | Type 1 and type 2 diabetes
+G Type 1 has no insulin. Type 2 resists it.
+P T1: autoimmune (**GAD antibodies**) ; T2: obesity, family history, PCOS, prior GDM
+S Polyuria, polydipsia, weight loss ; T2 is often silent, look for **acanthosis nigricans**
+D **A1c 6.5%** or more ; Fasting glucose **126** or more ; 2-h OGTT **200** or more ; Random 200 or more with symptoms ; Repeat to confirm if no symptoms
+T T1: **basal-bolus insulin** ; T2: lifestyle + **metformin** ; ASCVD: **GLP-1 RA or SGLT2 inhibitor** ; HF or CKD: **SGLT2 inhibitor** ; Obesity: semaglutide or tirzepatide ; A1c over 10%: consider insulin
+W A1c goal **under 7%** for most ; Yearly eye exam, foot exam, urine albumin, eGFR, statin at 40 to 75 ; Low sugar: **15 g carbs**, recheck in 15 min
+M Pick by organ: **heart failure or kidney = "-gliflozin."**
+X Acanthosis nigricans and A1c 7.8%
+Q A patient with T2DM on metformin has EF 35% and eGFR 50. Best add-on? || Empagliflozin || Pioglitazone || Glipizide || Saxagliptin || SGLT2 inhibitors reduce HF admissions and slow CKD. Pioglitazone and saxagliptin can worsen HF.
+
+# dka | en | DKA and HHS
+G Not enough insulin: ketones and acid in DKA, extreme sugar and dehydration in HHS.
+P The **I**s: Infection, Infarction, Insulin missed, Intoxication, Initial diagnosis ; SGLT2 inhibitors: DKA with **near-normal glucose**
+S Vomiting, belly pain, **Kussmaul breathing**, fruity breath ; HHS: confusion, severe dehydration
+D DKA: glucose 200+, **pH under 7.3 or HCO3 under 18**, beta-hydroxybutyrate 3+ ; HHS: glucose **600+**, osmolality 300+, little ketosis
+T **Fluids first**, then **potassium check, then insulin 0.1 U/kg/h** ; K under 3.5: **hold insulin**, replace K ; Glucose under 250: add **dextrose**, keep insulin going until the gap closes ; Overlap basal insulin 1 to 2 h before stopping the drip
+W **Cerebral edema**, mostly in children ; Bicarbonate only if pH is under 7.0
+M Close the **gap**, not just the glucose.
+X Fruity breath, deep breathing, anion gap 24
+Q DKA: glucose 480, pH 7.12, K 3.1. Fluids are running. Next? || Replace potassium before insulin || Start insulin drip now || Give bicarbonate || Give furosemide || Insulin drives potassium into cells. Starting below 3.5 can cause a fatal arrhythmia.
+
+# hyperthy | en | Hyperthyroidism
+G Too much thyroid hormone speeds everything up.
+P **Graves** (TSH receptor antibody), toxic nodules, thyroiditis, amiodarone
+S Weight loss, heat intolerance, tremor, AF, hyperreflexia ; Graves: **exophthalmos**, pretibial myxedema
+D **Low TSH, high free T4** ; Uptake scan: diffuse = Graves, patchy = nodular, **low = thyroiditis**
+T **Methimazole** + propranolol ; Radioactive iodine or surgery ; Thyroiditis: beta-blocker + NSAID only
+W First trimester: **PTU**, then consider methimazole ; Radioiodine is **contraindicated in pregnancy** and can worsen eye disease ; Agranulocytosis: fever or sore throat, **stop drug, CBC**
+M Storm order: **P**ropranolol, **P**TU, then iodine 1 h later, steroid.
+X Weight loss, tremor and bulging eyes
+Q A woman at 7 weeks has Graves disease. Which drug? || Propylthiouracil || Methimazole || Radioactive iodine || Potassium iodide || Methimazole in the first trimester is linked to aplasia cutis and choanal atresia. PTU is preferred then.
+
+# hypothy | en | Hypothyroidism and nodules
+G Too little hormone slows everything down.
+P **Hashimoto** (anti-TPO), post-ablation, lithium, amiodarone
+S Fatigue, weight gain, cold intolerance, constipation, dry skin, heavy periods, **slow reflexes**
+D **High TSH, low free T4** ; Subclinical: high TSH, normal T4 ; Nodule: **TSH, then ultrasound**, then FNA by features and size
+T **Levothyroxine** 1.6 mcg/kg, empty stomach, away from iron and calcium ; Start low in older adults or CAD ; Recheck TSH in **6 to 8 weeks**
+W Pregnancy: raise dose **25 to 30% as soon as pregnant**, TSH goal in lower half of range ; Myxedema coma: IV levothyroxine + **hydrocortisone first**
+M Two extra tablets a week = about a **30%** pregnancy increase.
+X Cold intolerance, constipation and TSH 18
+Q A patient on levothyroxine has a positive pregnancy test. Best action? || Raise the dose about 30% now and check TSH || Stop until second trimester || Keep the dose, recheck in 6 months || Switch to liothyronine || Need rises early, and the fetus depends on maternal T4 in the first trimester.
+
+# adrenal | en | Cushing, Addison and adrenal tumors
+G The adrenals make too much, too little, or at the wrong time.
+P Cushing: **steroid use**, then pituitary adenoma ; Addison: autoimmune, TB ; Conn: aldosterone ; Pheo: catecholamines
+S Cushing: central fat, **purple striae**, weak thighs ; Addison: **hyperpigmentation**, fatigue, low BP ; Conn: high BP, **low K** ; Pheo: **headache, sweating, palpitations**
+D Cushing: **late-night salivary cortisol, 24-h urine cortisol, or 1 mg dexamethasone test** ; Addison: 8 AM cortisol, **cosyntropin test** ; Conn: aldosterone/renin ratio ; Pheo: **plasma free metanephrines**
+T Cushing: resect the source ; Addison: **hydrocortisone + fludrocortisone** ; Conn: surgery or **spironolactone** ; Pheo: **alpha-blocker, then beta-blocker**, then surgery
+W Adrenal crisis: **hydrocortisone 100 mg IV + saline**, do not wait for labs ; Sick days: double or triple the steroid
+M Pheo: **A before B**. Beta first leaves alpha unopposed.
+X Bronze skin, low sodium and high potassium
+Q A patient on chronic prednisone stopped it 3 days ago. BP 74/40, Na 126, glucose 52. First treatment? || IV hydrocortisone and saline || Cosyntropin test first || IV insulin || Oral fludrocortisone || This is adrenal crisis. Treat before testing. Delay is deadly.
+
+# calcium | en | Calcium, parathyroid and osteoporosis
+G PTH pulls calcium from bone. Too much thins bone and makes stones.
+P High Ca: **primary hyperparathyroidism** (outpatient), **cancer** (inpatient) ; Low Ca: post-thyroidectomy, low Mg, CKD ; Osteoporosis: menopause, steroids
+S High: **stones, bones, groans, psychiatric overtones** ; Low: tetany, **Chvostek, Trousseau**, long QT
+D Order **PTH** first ; High Ca + high or normal PTH = primary ; High Ca + low PTH = cancer, vitamin D ; Osteoporosis: **T-score -2.5 or lower** or fragility fracture
+T Severe high Ca: **saline**, calcitonin, **zoledronic acid** ; Hyperparathyroid: surgery if symptomatic, under 50, stones, osteoporosis ; Osteoporosis: **alendronate** + vitamin D ; Very high risk: anabolic drug first
+W DEXA for women at **65**, earlier if risk factors ; Take bisphosphonates upright with water, 30 min ; Stopping denosumab causes rebound **vertebral fractures**
+M T-score: **-1 to -2.5** osteopenia, **-2.5** and below osteoporosis.
+X Kidney stones, constipation, calcium 11.6 and high PTH
+Q A patient with breast cancer has calcium 14.8 and confusion. First treatment? || IV normal saline || Oral alendronate || Hydrochlorothiazide || Vitamin D || Patients are volume depleted. Saline first, then calcitonin and zoledronic acid. Thiazides raise calcium.
+
+# pit | en | Pituitary disorders, SIADH and DI
+G A small gland that causes trouble by hormone or by pressure.
+P **Prolactinoma** most common ; Prolactin also rises with pregnancy, **antipsychotics**, metoclopramide, hypothyroidism ; SIADH: small cell cancer, SSRIs, CNS disease
+S Prolactin: **galactorrhea, amenorrhea**, low libido ; Mass: **bitemporal hemianopia** ; Acromegaly: big hands, jaw ; DI: huge urine volume
+D Prolactin, **hCG, TSH**, then **MRI** ; Acromegaly: **IGF-1**, then glucose suppression ; DI: dilute urine, water deprivation or copeptin
+T Prolactinoma: **cabergoline**, even if large ; Acromegaly: surgery, octreotide ; Central DI: **desmopressin** ; Nephrogenic DI: thiazide ; SIADH: **fluid restriction**
+W Pituitary apoplexy: sudden headache, vision loss, shock. Give steroids ; Lithium causes nephrogenic DI
+M SIADH = **soaked** (dilute blood, concentrated urine). DI = **dry inside**.
+X Galactorrhea, amenorrhea and loss of side vision
+Q A 27-year-old has amenorrhea, milky discharge and prolactin 180. hCG and TSH are normal. MRI shows an 8 mm adenoma. Treatment? || Cabergoline || Transsphenoidal surgery || Radiation || Observation for all || Dopamine agonists shrink prolactinomas and restore cycles, so they come before surgery.
+
+# aki | re | Acute kidney injury
+G Kidney function drops within hours to days. Ask: before, in, or after the kidney?
+P **Prerenal**: volume loss, HF ; **Intrinsic**: ATN, AIN, GN ; **Postrenal**: BPH, stones
+S Low urine output, edema, or only a creatinine rise
+D Cr up **0.3 in 48 h or 1.5x in 7 days** ; UA with sediment ; **Ultrasound** for obstruction ; Bladder scan
+T Prerenal: **fluids** ; Stop nephrotoxins ; AIN: stop drug ± steroids ; Postrenal: **catheter or stent** ; Dialysis for AEIOU
+W Hold NSAIDs, ACEi, ARB, metformin and SGLT2 inhibitors when acutely ill
+M Dialyze for **AEIOU**: Acidosis, Electrolytes (K), Intoxication, Overload, Uremia.
+C Clue|Prerenal|ATN|AIN ;; BUN/Cr|Over 20|Under 15|Varies ;; FENa|Under 1%|Over 2%|Varies ;; Sediment|Bland, hyaline|Muddy brown casts|WBC casts, eosinophils
+X Muddy brown casts after septic shock
+Q After 10 days of a PPI and amoxicillin, a patient has fever, rash and WBC casts. Diagnosis? || Acute interstitial nephritis || ATN || Prerenal azotemia || Nephrotic syndrome || AIN is a drug allergy in the kidney. Beta-lactams, NSAIDs and PPIs are the usual causes. Stop them.
+
+# ckd | re | Chronic kidney disease
+G Slow, silent loss of filters over 3 months or more.
+P **Diabetes, hypertension**, GN, polycystic kidneys (berry aneurysms)
+S None until late ; Fatigue, itching, edema, uremic frost
+D eGFR **under 60** or **albuminuria (ACR 30+)** for 3 months ; Small kidneys (large in PKD, diabetes, amyloid)
+T **ACEi or ARB + SGLT2 inhibitor** ; Add finerenone (T2DM with albuminuria), GLP-1 RA ; BP under 130/80, statin ; Anemia: iron, then ESA ; Bone: phosphate binders, vitamin D
+W Accept up to a **30% creatinine rise** after starting ACEi or ARB ; Refer at eGFR under 30 ; Avoid NSAIDs and contrast without planning
+M CKD stage 3 starts at **60**, 4 at **30**, 5 at **15**.
+X eGFR 48 and albumin in the urine for 6 months
+Q Two weeks after starting lisinopril, creatinine goes from 1.4 to 1.7 and K is 4.8. Next step? || Continue lisinopril and recheck || Stop lisinopril for good || Add losartan || Start dialysis planning || That is a 21% rise. Up to 30% is expected and shows the drug is lowering glomerular pressure.
+
+# gn | re | Nephritic and nephrotic syndromes
+G Inflamed filters leak blood. Damaged filters leak protein.
+P Nephritic: **IgA**, post-strep, lupus, ANCA, anti-GBM ; Nephrotic: **minimal change** (children), membranous, FSGS, diabetes
+S Nephritic: **cola urine, hypertension** ; Nephrotic: **frothy urine, edema**
+D Nephritic: **RBC casts** ; Nephrotic: protein **over 3.5 g/day**, low albumin, high lipids ; C3 low in post-strep and lupus ; **Biopsy** in most adults
+T Nephrotic: ACEi or ARB, diuretic, statin, **steroids** for minimal change ; Post-strep: supportive ; Rapidly progressive GN: **steroids + cyclophosphamide or rituximab**, plasma exchange for anti-GBM
+W Nephrotic = **clot risk** (loses antithrombin), renal vein thrombosis
+M IgA: **1 to 3 days** after a cold. Post-strep: **1 to 3 weeks**, low C3.
+X Cola-colored urine 2 days after a sore throat
+Q A 5-year-old has periorbital edema, 4+ protein, no blood and normal BP. Treatment? || Prednisone || Penicillin || Cyclophosphamide || Dialysis || Minimal change disease is the most common childhood nephrotic syndrome and responds to steroids.
+
+# stones | re | Kidney stones
+G Crystals jam the ureter and cause waves of flank pain.
+P **Calcium oxalate** most common ; Struvite: Proteus, staghorn ; **Uric acid: radiolucent**, acidic urine ; Cystine: hexagons
+S **Colicky flank pain to groin**, cannot sit still, hematuria, vomiting
+D **CT without contrast** ; Pregnancy: **ultrasound** ; UA, urine culture, creatinine
+T **NSAIDs**, fluids ; 5 to 10 mm distal: **tamsulosin** ; Over 10 mm or stuck: ureteroscopy or lithotripsy ; Uric acid: **potassium citrate**
+W **Infected + obstructed = emergency drainage** (stent or nephrostomy) ; Prevent: 2.5 L urine a day, less salt, **normal dietary calcium**, thiazide
+M **5 mm or less** usually passes by itself.
+X Flank pain to the groin, pacing the room, hematuria
+Q A patient has a 6 mm obstructing stone, temp 39.2 C and BP 92/54. Best treatment? || Antibiotics and urgent decompression || Tamsulosin and home || Lithotripsy today || CT in 2 weeks || An infected, obstructed kidney is urosepsis. Decompress with a stent or nephrostomy now, remove the stone later.
+
+# sodium | re | Sodium disorders
+G Sodium problems are really water problems.
+P Low, **dry**: diuretics, vomiting ; Low, **normal volume**: SIADH, hypothyroid, adrenal ; Low, **wet**: HF, cirrhosis ; High: water loss, DI
+S Nausea, headache, confusion, **seizure**
+D Serum osm, **urine osm, urine Na**, volume exam ; SIADH: urine osm over 100, urine Na over 30 ; Glucose: add **1.6 to 2.4** Na per 100 over 100
+T Seizing: **3% saline 100 to 150 mL bolus** ; Dry: normal saline ; SIADH: **fluid restriction** ; Wet: diuretic + restriction ; High Na: free water
+W Raise Na no more than **8 mEq/L in 24 h** (chronic, high risk) ; Too fast up = **osmotic demyelination** ; High Na down too fast = **cerebral edema**
+M "Low to high, your **pons** will die. High to low, your **brain** will blow."
+X Na 118, urine osm 550, normal volume, on sertraline
+Q A marathon runner is seizing with sodium 116. First treatment? || 3% hypertonic saline bolus || Normal saline 1 L || Fluid restriction || Desmopressin || Severe symptoms need hypertonic saline right away. A rise of 4 to 6 mEq/L usually stops the seizure.
+
+# potassium | re | Potassium disorders | hyperk
+G Potassium sets the heart's electrical charge, so check the ECG.
+P High: **renal failure, ACEi/ARB, spironolactone**, TMP-SMX, acidosis, cell lysis ; Low: diuretics, vomiting, diarrhea, insulin, albuterol
+S Weakness, arrhythmia ; Low: cramps, ileus
+D High ECG: **peaked T**, wide QRS, sine wave ; Low ECG: flat T, **U wave** ; Rule out a hemolyzed sample
+T High with ECG changes: **IV calcium** first ; Shift: **insulin + dextrose**, albuterol ; Remove: binder, loop diuretic, **dialysis** ; Low: oral KCl, IV max 10 mEq/h peripheral ; **Fix magnesium** too
+W Calcium protects the heart but **does not lower K**
+M **C BIG K Drop**: Calcium, Beta-agonist or Bicarb, Insulin + Glucose, Kayexalate-type binder, Dialysis.
+X Peaked T waves in a patient who missed dialysis
+Q K is 7.1 with a wide QRS. What do you give first? || IV calcium gluconate || Insulin and dextrose || Sodium polystyrene || Furosemide || Calcium stabilizes the heart membrane within minutes. Then shift and remove potassium.
+
+# acidbase | re | Acid-base disorders
+G Three steps: pH, then CO2 or bicarb, then the gap.
+P Gap acidosis: **GOLD MARK** ; Non-gap: **diarrhea**, RTA, saline ; Met alkalosis: vomiting, diuretics ; Resp acidosis: opioids, COPD ; Resp alkalosis: PE, anxiety, **pregnancy**
+S Depends on the cause ; Kussmaul breathing in severe acidosis
+D Gap = **Na - (Cl + HCO3)**, normal up to 12 ; Winter: expected pCO2 = **1.5 x HCO3 + 8 ± 2** ; Add 2.5 to gap per 1 g albumin under 4
+T Treat the cause ; Vomiting alkalosis: **saline + KCl** ; Methanol or ethylene glycol: **fomepizole** + dialysis
+W **Salicylates**: respiratory alkalosis + gap acidosis together ; Normal late-pregnancy gas: pH 7.42 to 7.46, **pCO2 28 to 32**, HCO3 18 to 21
+M **GOLD MARK**: Glycols, Oxoproline, L-lactate, D-lactate, Methanol, Aspirin, Renal failure, Ketones.
+X pH 7.48, pCO2 28 in a patient with a new PE
+Q Na 138, Cl 100, HCO3 14. What is the anion gap? || 24, high gap || 10, normal || 38, high gap || 14, normal || 138 - (100 + 14) = 24. Look for GOLD MARK causes.
+
+# uti | re | Urinary tract infection
+G Gut bacteria climb the urethra. Fever or flank pain means it has gone further.
+P **E. coli** in most ; S. saprophyticus in young women ; Proteus: alkaline urine, struvite
+S Cystitis: **dysuria, frequency, urgency** ; Pyelonephritis: **fever, CVA tenderness**, vomiting
+D UA: leukocyte esterase, nitrites, WBC ; **Culture** if pregnant, male, recurrent or systemic ; WBC casts = pyelo
+T Simple cystitis: **nitrofurantoin 5 days**, TMP-SMX 3 days, or fosfomycin once ; Pyelo: fluoroquinolone, or ceftriaxone then oral ; Admit if septic, vomiting or pregnant
+W **Do not use nitrofurantoin for pyelonephritis** or low eGFR ; Treat **asymptomatic bacteriuria only in pregnancy** or before urologic procedures
+M No tissue levels: nitrofurantoin stays **in the bladder**.
+X Dysuria, fever and flank tenderness
+Q A 14-week pregnant patient has no symptoms. Culture grows over 100,000 E. coli. Best action? || Treat with cephalexin and repeat the culture || No treatment || Ciprofloxacin || TMP-SMX until delivery || Untreated bacteriuria in pregnancy raises pyelonephritis risk. Avoid fluoroquinolones.
+
+# ida | he | Microcytic anemias
+G Small red cells: not enough iron, or not enough globin.
+P **Iron deficiency**: bleeding, pregnancy, celiac ; **Thalassemia**: globin genes ; Chronic disease ; Lead
+S Fatigue, pallor, **pica**, spoon nails, restless legs
+D **Low ferritin** = iron deficiency (under 30 in pregnancy) ; Thalassemia: very low MCV, normal iron, **electrophoresis** ; Find the bleeding source
+T **Oral iron once daily or every other day**, continue 3 months after Hgb recovers ; IV iron if intolerant, malabsorbing or late pregnancy ; Beta thal major: transfuse + chelate
+W Mentzer index (MCV/RBC) **under 13** suggests thalassemia ; Iron does not help thalassemia trait
+M Low iron stores? **Ferritin falls, TIBC tries** (goes up).
+C Test|Iron deficiency|Chronic disease|Thalassemia ;; Ferritin|Low|High|Normal ;; TIBC|High|Low|Normal ;; RDW|High|Normal|Normal
+X Craving ice, spoon nails, ferritin 6
+Q MCV 62, Hgb 11.2, RBC count 5.9, ferritin 90. Most likely? || Thalassemia trait || Iron deficiency || Chronic disease || Lead poisoning || Mentzer index 62/5.9 = 10.5. Very small cells with a high red cell count and normal ferritin = thalassemia trait.
+
+# b12 | he | B12 and folate deficiency
+G Red cells cannot make DNA, so they grow large and few.
+P B12: **pernicious anemia**, vegan diet, metformin, gastric surgery ; Folate: alcohol, pregnancy, methotrexate
+S Fatigue, **smooth red tongue** ; **B12 only**: numb feet, poor vibration sense, ataxia, memory loss
+D MCV over 100, **hypersegmented neutrophils** ; B12: high **MMA and homocysteine** ; Folate: high homocysteine only ; Intrinsic factor antibodies
+T B12: IM cyanocobalamin or **high-dose oral** 1 to 2 mg/day ; Folate 1 mg daily
+W Folate fixes the anemia but **lets B12 nerve damage progress**: check B12 first
+M **M**MA rises only when **B12** is **M**issing.
+X Numb feet, ataxia and hypersegmented neutrophils
+Q A vegan has anemia, MCV 116, numb feet and high MMA. Which replacement? || Vitamin B12 || Folate alone || Iron || Vitamin B1 || High MMA and neuropathy mean B12 deficiency. Folate alone would leave the nerves unprotected.
+
+# sickle | he | Sickle cell and hemolytic anemias
+G Red cells are destroyed too early.
+P **Sickle**: HbS ; **G6PD**: X-linked, triggered by fava beans, sulfa, dapsone, infection ; Spherocytosis ; Autoimmune: warm IgG, cold IgM
+S Jaundice, dark urine, splenomegaly ; Sickle: **pain crisis**, dactylitis, stroke
+D **High LDH, indirect bilirubin, reticulocytes, low haptoglobin** ; **Coombs +** = autoimmune ; G6PD: bite cells, Heinz bodies ; Electrophoresis for sickle
+T Pain crisis: **opioids, fluids**, oxygen if low ; **Hydroxyurea** prevents crises ; Vaccines, childhood penicillin ; Warm AIHA: steroids
+W **Acute chest**: fever + new infiltrate, antibiotics + transfusion ; Parvovirus B19: aplastic crisis (**low retics**) ; Salmonella osteomyelitis ; G6PD level can be falsely normal in a crisis
+M Coombs positive = **antibody** is the killer.
+X Fever, chest pain and a new infiltrate in sickle cell disease
+Q A man takes dapsone and develops dark urine and jaundice. Smear shows bite cells. Cause? || G6PD deficiency || Hereditary spherocytosis || Iron deficiency || TTP || Oxidant drugs damage G6PD-deficient cells. The spleen bites out the Heinz bodies.
+
+# plt | he | Platelet disorders and DIC
+G Low platelets bleed. In TTP and HIT they also clot.
+P **ITP**: antibodies ; **TTP**: low ADAMTS13 ; **HIT**: day 5 to 10 of heparin ; **DIC**: sepsis, **abruption**, cancer
+S Petechiae, mucosal bleeding ; TTP: fever, confusion, renal failure
+D ITP: **isolated** low platelets ; TTP: **schistocytes, normal PT/PTT** ; DIC: schistocytes, **high PT/PTT, low fibrinogen** ; HIT: 4T score, PF4 antibody
+T ITP under 30,000 or bleeding: **steroids** ± IVIG ; TTP: **plasma exchange** + steroids + rituximab ; HIT: **stop heparin, start argatroban or fondaparinux** ; DIC: treat the cause, replace factors
+W Avoid platelet transfusion in TTP and HIT unless life-threatening bleeding ; No warfarin in HIT until platelets recover
+M TTP = **FAT RN**: Fever, Anemia, Thrombocytopenia, Renal, Neuro.
+X Platelets fall by half on day 7 of heparin
+Q A woman has confusion, platelets 12,000, schistocytes and normal PT/PTT. Best treatment? || Plasma exchange || Platelet transfusion || Heparin || Observation || TTP is fatal if untreated. Start plasma exchange before the ADAMTS13 result returns.
+
+# vwd | he | Bleeding and clotting disorders
+G Platelet problems ooze from mucosa. Factor problems bleed into joints.
+P **vWD**: most common inherited ; **Hemophilia A** (VIII), **B** (IX): X-linked ; Clotting: **factor V Leiden**, antiphospholipid syndrome
+S vWD: nosebleeds, **heavy periods** ; Hemophilia: **hemarthrosis** ; APS: clots, **pregnancy loss**
+D vWD: PTT normal or high, low vWF activity ; Hemophilia: **long PTT, corrects with mixing** ; APS: lupus anticoagulant, antibodies twice **12 weeks apart**
+T vWD: **desmopressin**, tranexamic acid, vWF concentrate ; Hemophilia: replace factor, emicizumab for A ; APS: **warfarin**, in pregnancy LMWH + aspirin
+W Screen teens with **heavy bleeding since menarche** for vWD ; Avoid aspirin and NSAIDs
+M PTT = **P**lay **T**able **T**ennis **inside** (intrinsic). PT = play tennis outside (extrinsic).
+X Soaking pads since menarche plus nosebleeds
+Q A woman has three early losses, a prior DVT and a long PTT that does not correct with mixing. Diagnosis? || Antiphospholipid syndrome || Hemophilia A || von Willebrand disease || Vitamin K deficiency || Lupus anticoagulant is an inhibitor, so mixing does not correct it. It prolongs PTT yet causes clots.
+
+# leuk | he | Leukemia
+G Marrow fills with abnormal white cells. Acute means blasts.
+P **ALL**: children ; **AML**: adults ; **CML**: Philadelphia chromosome t(9;22) ; **CLL**: older adults
+S Acute: fatigue, infection, bleeding ; Chronic: often found on a routine CBC, big spleen
+D Marrow blasts **20% or more** = acute ; AML: **Auer rods** ; CML: BCR-ABL, basophilia ; CLL: **smudge cells**, lymphocytosis
+T ALL: chemo + CNS prophylaxis ; AML: induction chemo ; APL t(15;17): **ATRA + arsenic** ; CML: **imatinib** or another TKI ; CLL: watch if no symptoms
+W **Neutropenic fever**: ANC under 500 + 38.3 C, give **cefepime or pip-tazo within 1 h** ; Tumor lysis: high K, phosphate, uric acid, **low Ca**. Give fluids + allopurinol or rasburicase
+M By age: **ALL** (child), **AML/CML** (middle), **CLL** (crumbly old).
+X Smudge cells and lymphocytes 48,000 on a routine CBC
+Q A patient on chemotherapy has temp 38.6 C and ANC 200. Best first step? || Cefepime now, after cultures || Wait for cultures || Oral amoxicillin || Acetaminophen and discharge || Neutropenic fever is an emergency. Cover Pseudomonas within an hour.
+
+# lymph | he | Lymphoma and multiple myeloma
+G Lymph node cancer, and plasma cell cancer in the bone.
+P Hodgkin: two age peaks, EBV ; Non-Hodgkin: HIV, autoimmune, H. pylori (MALT) ; Myeloma: age over 60
+S **Painless nodes**, fever, night sweats, weight loss ; Myeloma: **back pain**, infections
+D **Excisional biopsy** ; Hodgkin: **Reed-Sternberg cells** ; Myeloma: **SPEP M-spike**, urine Bence Jones, 10%+ plasma cells, rouleaux
+T Hodgkin: chemo (ABVD or a newer combination) ± radiation, highly curable ; DLBCL: rituximab-based chemo ; Myeloma: combination therapy ± stem cell transplant, zoledronic acid
+W Myeloma: avoid NSAIDs and contrast (renal failure) ; Cord compression: **steroids + MRI now**
+M Myeloma = **CRAB**: Calcium, Renal, Anemia, Bone lesions.
+X Back pain, anemia, creatinine 2.1 and punched-out skull lesions
+Q A 24-year-old has painless cervical nodes that hurt after alcohol and a mediastinal mass. Biopsy shows? || Reed-Sternberg cells || Smudge cells || Auer rods || Plasma cells || Contiguous spread, a mediastinal mass and alcohol-related node pain are classic for Hodgkin lymphoma.
+
+# sepsis | id | Sepsis
+G The body's response to infection starts damaging its own organs.
+P Lung, urine, abdomen, skin, lines ; Postpartum: uterus
+S Fever or low temp, tachycardia, tachypnea, confusion, low BP
+D **Lactate**, cultures before antibiotics (no delay) ; Organ dysfunction (SOFA up 2+) ; Shock: needs pressor for MAP 65 **and** lactate over 2
+T Antibiotics **within 1 h** for shock or likely sepsis, within 3 h if only possible ; **30 mL/kg crystalloid** in the first 3 h if hypoperfused ; **Norepinephrine**, MAP goal 65 ; Vasopressin second ; Hydrocortisone for ongoing pressor need ; **Source control**
+W Do not use qSOFA alone to screen ; Age 65+: MAP 60 to 65 is acceptable ; Reassess fluids often
+M Hour one: **lactate, cultures, antibiotics, fluids, pressors**.
+X Fever, BP 80/40 after fluids, lactate 4.5
+Q After 30 mL/kg of fluid, a patient with urosepsis has MAP 54. Next? || Norepinephrine || Dopamine || Phenylephrine || Another 30 mL/kg without reassessing || Norepinephrine is the first-line pressor. It can start through a good peripheral IV.
+
+# hiv | id | HIV
+G A virus that destroys CD4 cells. Treated well, it cannot be passed on by sex.
+P Blood, sex, birth, breast milk
+S Acute (2 to 4 weeks): **mono-like illness + rash** ; Late: thrush, weight loss, opportunistic infection
+D **4th-generation antigen/antibody test**, then differentiation assay, then RNA ; Screen everyone 13 to 64 once, and **every pregnancy**
+T **Start treatment right away** in everyone: bictegravir- or dolutegravir-based ; **PrEP**: oral TAF or TDF + FTC, cabotegravir, or lenacapavir ; **PEP within 72 h**, 28 days
+W Viral load over 1,000 near delivery: **IV zidovudine + cesarean at 38 weeks** ; IRIS: worsening after starting therapy
+M CD4 **under 200: PCP** (TMP-SMX). **Under 100: Toxo** (TMP-SMX). **Under 50: MAC, CMV**.
+X CD4 90 with multiple ring-enhancing brain lesions
+Q A patient with HIV has CD4 140, dry cough, diffuse ground-glass and PaO2 62. Treatment? || TMP-SMX plus prednisone || TMP-SMX alone || Azithromycin || Fluconazole || This is Pneumocystis pneumonia. Add steroids when PaO2 is under 70 or the A-a gradient is 35 or more.
+
+# mening | id | Meningitis and encephalitis
+G Infection around the brain. Do not let tests delay antibiotics.
+P Newborn: **GBS, E. coli, Listeria** ; Teens: N. meningitidis ; Adults: **S. pneumoniae** ; Over 50 or pregnant: add Listeria ; Encephalitis: **HSV** (temporal lobe)
+S **Fever, headache, stiff neck, confusion** ; Petechiae = meningococcus ; Encephalitis: seizures, odd behavior
+D **Lumbar puncture** ; CT first if focal deficit, seizure, papilledema, immunocompromised, low consciousness
+T **Vancomycin + ceftriaxone + dexamethasone** ; Add **ampicillin** over 50, pregnant or immunocompromised ; HSV: **IV acyclovir**
+W Order: cultures, antibiotics, CT, LP ; Close contacts of meningococcus: rifampin, ciprofloxacin or ceftriaxone
+M Bacterial CSF: **high protein, high neutrophils, low glucose**.
+C CSF|Bacterial|Viral|TB or fungal ;; Cells|Neutrophils|Lymphocytes|Lymphocytes ;; Glucose|Low|Normal|Low ;; Protein|High|Normal or high|High
+X Fever, stiff neck and a petechial rash in a college student
+Q A 66-year-old has fever, stiff neck and confusion. Which regimen? || Vancomycin, ceftriaxone, ampicillin, dexamethasone || Ceftriaxone alone || Vancomycin and gentamicin || Acyclovir alone || Over 50 needs ampicillin for Listeria, which cephalosporins do not cover.
+
+# sti | id | Syphilis, gonorrhea and chlamydia
+G Test for all of them when you find one.
+P T. pallidum, N. gonorrhoeae, C. trachomatis
+S **Primary**: painless chancre ; **Secondary**: palm and sole rash, condyloma lata ; **Tertiary**: aortitis, tabes ; GC/CT: discharge, often **no symptoms**
+D Syphilis: RPR + treponemal test ; GC/CT: **NAAT**, include throat and rectum
+T Early syphilis: **benzathine penicillin G 2.4 million units IM once** ; Late: weekly x 3 ; Neuro: IV penicillin ; Gonorrhea: **ceftriaxone 500 mg IM** ; Chlamydia: **doxycycline 100 mg BID x 7 days**, **azithromycin 1 g in pregnancy**
+W Pregnant + penicillin allergy: **desensitize**, no substitute ; Jarisch-Herxheimer: fever within 24 h ; Retest GC/CT at 3 months, treat partners ; Pregnancy: test of cure for chlamydia at 4 weeks
+M **Painless** = syphilis and LGV. **Painful** = chancroid ("you do cry with ducreyi") and herpes.
+X Rash on the palms and soles weeks after a painless ulcer
+Q A pregnant patient has primary syphilis and penicillin anaphylaxis history. Best treatment? || Desensitize, then benzathine penicillin || Doxycycline || Azithromycin || Ceftriaxone after delivery || Penicillin is the only proven way to treat the fetus.
+
+# lyme | id | Tick-borne and systemic infections
+G Season, place and rash give the answer.
+P **Lyme**: Borrelia, Ixodes, Northeast and Midwest ; **RMSF**: Rickettsia, dog tick ; Mono: EBV ; Malaria: travel
+S Lyme: **bullseye rash**, then facial palsy, AV block, then knee arthritis ; RMSF: fever, headache, **rash wrists and ankles inward** ; Mono: sore throat, posterior nodes, big spleen
+D Early Lyme: **clinical**, no serology with the rash ; Later: two-tier serology ; Mono: heterophile antibody ; Malaria: thick and thin smears
+T Lyme: **doxycycline 10 days**, amoxicillin in pregnancy ; Severe carditis: IV ceftriaxone ; RMSF: **doxycycline for everyone**, right away ; Mono: supportive, no contact sports 3+ weeks
+W RMSF kills if you wait for the rash or labs ; Amoxicillin in mono causes a **rash**
+M Lyme late = **BAKE a pie**: Bell palsy, AV block, Knee arthritis, Erythema migrans.
+X Fever, headache and a petechial rash that began at the wrists
+Q A 6-year-old in July has fever, headache and a rash on wrists and ankles. Best drug? || Doxycycline || Amoxicillin || Azithromycin || Wait for serology || Suspected RMSF gets doxycycline at any age. Short courses do not stain teeth, and delay raises mortality.
+
+# ssti | id | Skin, bone and joint infections
+G Decide: is there pus, how deep, and is the patient toxic?
+P Cellulitis: **strep** ; Abscess: **S. aureus/MRSA** ; Bone: S. aureus ; Septic joint: S. aureus, **gonorrhea** in young adults
+S Cellulitis: warm red spreading ; **Necrotizing fasciitis: pain out of proportion**, crepitus ; Septic joint: hot, cannot move it
+D Abscess: ultrasound ; Osteo: probe to bone, ESR/CRP, **MRI**, bone biopsy ; Joint: **aspirate, WBC over 50,000**
+T Cellulitis: **cephalexin 5 days** ; Abscess: **I&D** ± TMP-SMX or doxycycline ; Nec fasc: **surgery now** + broad antibiotics + clindamycin ; Septic joint: drain + vancomycin ± ceftriaxone ; Osteo: about 6 weeks
+W Bilateral red legs are usually **stasis dermatitis** ; Human or cat bite: **amox-clav**
+M Pain worse than it looks? Call **surgery** before radiology.
+X Severe pain beyond the redness, crepitus and hypotension
+Q A 22-year-old has migratory joint pain, tenosynovitis and pustules on the hands. Cause? || Disseminated gonorrhea || Lyme arthritis || Rheumatoid arthritis || Gout || Arthritis-dermatitis syndrome is disseminated gonococcal infection. Test mucosal sites and give IV or IM ceftriaxone.
+
+# ra | ms | Rheumatoid arthritis and osteoarthritis
+G One is immune and worst in the morning. The other is wear and worst by night.
+P RA: autoimmune synovitis, smoking ; OA: age, obesity, injury
+S **RA**: MCP, PIP, wrists, symmetric, **stiff over 1 h** ; **OA**: DIP, knee, hip, stiff under 30 min
+D RA: **anti-CCP** (most specific), RF, ESR/CRP, erosions ; OA: joint space loss, **osteophytes**
+T RA: **methotrexate + folic acid** early, bridge steroid, add biologic or JAK inhibitor ; OA: **exercise, weight loss**, topical then oral NSAID, steroid injection, replacement
+W Methotrexate and leflunomide are **teratogenic** ; Before a biologic: TB, hepatitis B and C ; RA neck: **C1-C2 instability** before intubation
+M DIP spared in **RA**. Heberden (DIP) and Bouchard (PIP) in **OA**.
+C Feature|RA|OA ;; Morning stiffness|Over 1 hour|Under 30 minutes ;; Joints|MCP, PIP, wrist|DIP, knee, hip ;; X-ray|Erosions, osteopenia|Osteophytes, narrowing ;; With use|Better|Worse
+X Symmetric swollen MCPs, 2 hours of morning stiffness
+Q A woman with RA on methotrexate wants to conceive. Best advice? || Stop methotrexate at least 1 to 3 months before trying || Continue with extra folate || Switch to leflunomide || Stop at the positive test || Methotrexate causes loss and birth defects. Hydroxychloroquine and sulfasalazine are compatible with pregnancy.
+
+# gout | ms | Gout and pseudogout
+G Crystals in a joint set off a fire.
+P **Gout**: uric acid from alcohol, thiazides, CKD, purines ; **CPPD**: age, hyperparathyroidism, hemochromatosis
+S Sudden red hot joint, **first MTP** ; Pseudogout: **knee or wrist** ; Tophi
+D **Joint aspiration** ; Gout: needle, **negative** birefringence ; CPPD: rhomboid, **positive**, chondrocalcinosis ; Uric acid may be normal in a flare
+T Flare: **NSAID, colchicine or steroid** ; Prevention: **allopurinol**, goal under 6, with colchicine cover 3 to 6 months
+W Do not stop allopurinol in a flare ; Test **HLA-B*5801** in Southeast Asian and African American patients ; CKD: use steroids
+M **P**seudogout = **P**ositive, **P**olygon (rhomboid).
+X Red hot great toe the morning after beer and steak
+Q A patient with eGFR 22 has a gout flare in the knee. Best treatment? || Prednisone || Indomethacin || Start allopurinol alone || Full-dose colchicine || Steroids are safest in advanced CKD. NSAIDs harm the kidney and colchicine accumulates.
+
+# sle | ms | Lupus, Sjögren and scleroderma
+G Autoimmune diseases that pick their own organs.
+P Women of childbearing age ; Drug lupus: **hydralazine, procainamide, isoniazid**
+S **SLE**: malar rash, photosensitivity, arthritis, serositis, nephritis ; **Sjögren**: dry eyes and mouth ; **Limited scleroderma**: CREST ; Diffuse: skin, lungs, kidneys
+D SLE: **ANA** (sensitive), **anti-dsDNA, anti-Smith** (specific), low C3/C4 ; Drug: anti-histone ; Sjögren: **anti-Ro/La** ; Scleroderma: centromere, Scl-70
+T SLE: **hydroxychloroquine for all**, steroids for flares, mycophenolate for nephritis ; Scleroderma renal crisis: **ACE inhibitor** ; Raynaud: nifedipine
+W **Anti-Ro/La in pregnancy: neonatal lupus, fetal heart block** ; Yearly eye exam on hydroxychloroquine ; Avoid high-dose steroids in scleroderma
+M **CREST**: Calcinosis, Raynaud, Esophageal, Sclerodactyly, Telangiectasia.
+X Malar rash, joint pain, low platelets and proteinuria
+Q A fetus at 22 weeks has complete heart block. The mother feels well. Which antibody? || Anti-Ro (SSA) || Anti-CCP || Anti-centromere || Anti-Jo-1 || Anti-Ro crosses the placenta and scars the fetal AV node. Mothers may have no symptoms.
+
+# pmr | ms | PMR, giant cell arteritis and spondyloarthritis
+G Inflammatory pain with age as the best clue.
+P PMR and GCA: **over 50** ; Ankylosing spondylitis: **under 45, HLA-B27** ; Reactive: after chlamydia or gut infection
+S PMR: stiff shoulders and hips, normal strength ; **GCA: headache, jaw claudication, vision loss** ; AS: back pain **better with exercise**
+D **ESR and CRP high** ; GCA: temporal artery ultrasound or biopsy ; AS: sacroiliitis on x-ray or MRI
+T PMR: **prednisone 12.5 to 25 mg** ; GCA: **prednisone 40 to 60 mg now**, tocilizumab ; Vision loss: IV methylprednisolone ; AS: **NSAID + PT**, then TNF or IL-17 blocker
+W Do not wait for biopsy in GCA ; Polymyositis is different: **weakness, high CK**
+M Reactive: "can't **see**, can't **pee**, can't **climb a tree**."
+X New headache, jaw pain with chewing, ESR 95 at age 74
+Q A 74-year-old has headache, jaw pain with chewing and one episode of vision loss. First step? || High-dose steroids now || Temporal artery biopsy first || MRI brain || Start sumatriptan || Vision loss is permanent. Steroids come first, and biopsy stays useful for 1 to 2 weeks.
+
+# stroke | ne | Ischemic stroke and TIA
+G A clot blocks a brain artery. Time lost is brain lost.
+P **AF, carotid disease, small vessel** (HTN, diabetes) ; TIA: no infarct on imaging
+S **MCA**: face and arm weakness, aphasia (left) or neglect (right) ; **ACA**: leg ; **PCA**: visual field ; Posterior: vertigo, ataxia, diplopia
+D **CT without contrast + glucose** right away ; CT angiography for large vessel occlusion ; MRI is most sensitive
+T Within **4.5 h**: **tenecteplase or alteplase** for disabling deficits ; Large vessel: **thrombectomy up to 24 h** ; Aspirin within 24 to 48 h ; Minor stroke or high-risk TIA: **aspirin + clopidogrel 21 days**
+W BP before lysis: **under 185/110**, after: under 180/105 ; No lysis: allow up to 220/120 ; Carotid stenosis 70%+ with symptoms: endarterectomy
+M **BE FAST**: Balance, Eyes, Face, Arm, Speech, Time.
+X Sudden right face and arm weakness with aphasia
+Q A patient 2 h from onset has aphasia and hemiparesis. CT is clean and BP is 200/112. Next? || Lower BP with labetalol, then thrombolysis || Thrombolysis now || Aspirin and observe || Heparin drip || BP must be under 185/110 before lysis. Treat it quickly, then give the thrombolytic.
+
+# ich | ne | Intracranial hemorrhage
+G Blood in the skull: the shape and the story name the vessel.
+P **Epidural**: middle meningeal artery ; **Subdural**: bridging veins, elderly, anticoagulants ; **SAH**: berry aneurysm ; **ICH**: hypertension, amyloid
+S Epidural: **lucid interval** ; Subdural: slow confusion ; SAH: **thunderclap headache** ; ICH: deficit + vomiting
+D **CT without contrast** ; Epidural: **lens** ; Subdural: **crescent** ; SAH: if CT is negative after 6 h, **LP** (xanthochromia) or CTA
+T Reverse anticoagulation ; ICH: SBP target **about 140** ; SAH: clip or coil + **nimodipine** ; Epidural or large subdural: surgery
+W SAH: rebleed in the first day, **vasospasm days 4 to 14** ; Pregnancy: think severe hypertension
+M Epi**d**ural = **l**ens, stops at sutures. Subdural = **crescent**, crosses them.
+X Worst headache of life, peaking in seconds
+Q A 24-year-old was hit on the temple, briefly passed out, woke up fine, then became unresponsive. CT shape? || Lens-shaped || Crescent-shaped || Star-shaped in cisterns || Normal || Lucid interval after a temporal bone fracture is an epidural hematoma from the middle meningeal artery.
+
+# headache | ne | Headache disorders
+G Most are primary. Your job is to spot the few that are not.
+P Migraine: women, triggers, family history ; Cluster: men, smokers ; Tension: most common
+S **Migraine**: unilateral, throbbing, nausea, light sensitivity, 4 to 72 h ± aura ; **Cluster**: eye pain, tearing, 15 to 180 min ; **Tension**: band-like
+D Clinical ; Image for **red flags (SNOOP)** ; IIH: papilledema, high opening pressure
+T Migraine: **NSAID, triptan** ± antiemetic, or a gepant ; Prevention: propranolol, topiramate, **CGRP drugs** ; Cluster: **100% oxygen, sumatriptan SC**, verapamil to prevent ; IIH: weight loss, **acetazolamide**
+W Triptans: no in **CAD, stroke, uncontrolled HTN** ; **Aura + estrogen contraception = no** (stroke) ; New headache after 20 weeks: **check for preeclampsia** ; Topiramate and valproate: teratogenic
+M **SNOOP**: Systemic, Neuro signs, Onset sudden, Older than 50, Pattern change or Pregnancy.
+X Throbbing one-sided headache after zigzag lights
+Q A 26-year-old has migraine with aura and wants contraception. Which is contraindicated? || Combined estrogen-progestin pill || Levonorgestrel IUD || Copper IUD || Etonogestrel implant || Estrogen with migraine with aura raises stroke risk (US MEC category 4). Progestin-only and copper methods are fine.
+
+# seizure | ne | Seizures and status epilepticus
+G A burst of abnormal firing. Past 5 minutes, it is an emergency.
+P Epilepsy, alcohol withdrawal, low glucose or sodium, stroke, tumor ; Pregnant or postpartum: **eclampsia**
+S **Focal** aware or impaired ; **Generalized**: tonic-clonic, absence ; Postictal confusion, side tongue bite
+D Glucose, sodium, hCG, drug levels ; **EEG**, MRI ; Absence: **3 Hz spike and wave**
+T Status (**5 min or more**): **lorazepam 4 mg IV or midazolam 10 mg IM** ; Then **levetiracetam, fosphenytoin or valproate** ; Absence: ethosuximide ; Eclampsia: **magnesium**
+W Valproate: **neural tube defects**, avoid if pregnancy is possible ; Lamotrigine and levetiracetam preferred in pregnancy, levels fall ; Enzyme inducers weaken the pill
+M Benzo first, load second, **tube and drip** third.
+X Child stares blankly for 10 seconds, many times a day
+Q A woman 5 days postpartum has a seizure. BP is 172/110. First drug? || Magnesium sulfate || Phenytoin || Levetiracetam || Valproate || Eclampsia can happen up to 6 weeks postpartum. Magnesium is first-line, then control the BP.
+
+# park | ne | Parkinson disease and tremor
+G Loss of dopamine slows movement.
+P Substantia nigra loss, Lewy bodies ; Drug-induced: **antipsychotics, metoclopramide**
+S **Resting pill-rolling tremor**, rigidity, bradykinesia, shuffling, masked face ; **Essential tremor**: with action, better with alcohol
+D Clinical ; Response to levodopa
+T **Carbidopa-levodopa** most effective ; Dopamine agonist, MAO-B inhibitor ; Essential tremor: **propranolol or primidone** ; Restless legs: iron if ferritin 75 or less, gabapentin
+W Dopamine agonists: **gambling, hypersexuality** ; Avoid metoclopramide and haloperidol ; Huntington: chorea + psychiatric change, CAG repeats
+M **TRAP**: Tremor, Rigidity, Akinesia, Postural instability.
+X Slow shuffling gait and a tremor at rest
+Q A 50-year-old has a bilateral hand tremor when pouring drinks. Wine helps. First-line drug? || Propranolol || Levodopa || Haloperidol || Donepezil || Essential tremor is an action tremor that eases with alcohol. Use propranolol or primidone.
+
+# msmg | ne | MS, myasthenia and Guillain-Barré
+G Three immune attacks: on the brain, the junction and the nerve.
+P **MS**: CNS myelin ; **MG**: ACh receptor, **thymoma** ; **GBS**: after Campylobacter or virus
+S MS: **optic neuritis**, numbness, spread in time and space ; MG: ptosis, diplopia, **worse with use** ; GBS: **ascending weakness, no reflexes**
+D MS: **MRI plaques**, oligoclonal bands ; MG: ACh receptor antibody, chest CT ; GBS: LP **high protein, normal cells**
+T MS flare: **IV methylprednisolone** ; MS long term: anti-CD20 or other disease-modifying drug ; MG: **pyridostigmine**, steroids, thymectomy ; GBS and MG crisis: **IVIG or plasma exchange**
+W GBS and MG: follow **vital capacity**, intubate near 20 mL/kg ; **Steroids do not help GBS** ; **Magnesium is dangerous in MG** (preeclampsia: use levetiracetam)
+M Lambert-Eaton gets **better** with use, linked to small cell cancer.
+X Drooping eyelids and double vision by evening
+Q A patient with myasthenia gravis develops preeclampsia with severe features. What must you avoid? || Magnesium sulfate || Low-dose aspirin || Levetiracetam || Hydralazine || Magnesium blocks acetylcholine release and can cause respiratory failure in MG. Use levetiracetam for seizure prevention.
+
+# delirium | ne | Delirium and dementia
+G Delirium is sudden and fluctuates. Dementia is slow and steady.
+P Delirium: **infection, drugs, withdrawal, urine retention** ; Dementia: **Alzheimer**, vascular, Lewy body, frontotemporal
+S Delirium: **inattention**, day-night swings ; Lewy: hallucinations + parkinsonism ; FTD: personality change ; NPH: **wet, wobbly, wacky**
+D Delirium: **CAM**, meds, UA, labs ; Dementia: MoCA, **B12, TSH**, MRI ; Alzheimer: amyloid or tau biomarkers
+T Delirium: **fix the cause**, reorient, sleep, glasses ; Alzheimer: **donepezil**, add memantine ; Early Alzheimer: lecanemab or donanemab for some
+W **Avoid benzodiazepines** unless alcohol withdrawal ; Antipsychotics raise mortality in dementia, very dangerous in Lewy body ; Anti-amyloid drugs: **ARIA** (swelling, bleeding)
+M New confusion in an older adult = **delirium until proven otherwise**.
+X Sudden inattention that fluctuates over the day
+Q An 80-year-old is gradually more confused, with a magnetic gait and new incontinence. MRI shows big ventricles. Next? || High-volume lumbar puncture || Donepezil || Haloperidol || Carotid ultrasound || Normal pressure hydrocephalus may improve after CSF removal, which predicts benefit from a shunt.
