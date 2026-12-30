@@ -95,10 +95,10 @@ function hubHTML() {
   const open = S.tasks.filter(t => !t.done).sort((a, b) => a.createdAt - b.createdAt);
   const doneToday = S.tasks.filter(t => t.done && t.doneAt && new Date(t.doneAt).toISOString().slice(0, 10) === new Date().toISOString().slice(0, 10));
   const left = n ? n.avail - n.spent : 0;
-  let h = `<form class="cap" id="capForm" autocomplete="off"><input id="capIn" placeholder="12.40 Aldi · call EPB · try Niedlov's" value="${esc(S.capText)}" aria-label="Quick capture"><button class="btn" aria-label="Capture">${ic('plus')}</button></form>` + moveCountdownHTML() + pushCardHTML();
+  let h = `<form class="cap" id="capForm" autocomplete="off"><input id="capIn" placeholder="12.40 Aldi · call EPB" value="${esc(S.capText)}" aria-label="Quick capture"><button class="btn" aria-label="Capture">${ic('plus')}</button></form>` + moveCountdownHTML() + pushCardHTML();
   h += `<div class="stats">
     <button class="stat" data-tab="budget"><div class="k">Left this month</div><div class="v num ${left < 0 ? 'neg' : ''}">${md ? fmt0(left) : '--'}</div></button>
-    <button class="stat" data-tab="bills"><div class="k">Bills next 7 days</div><div class="v num">${soon.length + late.length ? fmt0([...soon, ...late].reduce((a, b) => a + Math.max(0, b.pl - b.sp), 0)) : '$0'}</div></button></div>`;
+    <button class="stat" data-tab="bills"><div class="k">Due this week</div><div class="v num">${soon.length + late.length ? fmt0([...soon, ...late].reduce((a, b) => a + Math.max(0, b.pl - b.sp), 0)) : '$0'}</div></button></div>`;
   if (S.inbox.length) h += `<button class="notice" data-tab="inbox"><span class="ico">${ic('bank')}</span><span>${S.inbox.length} bank transaction${S.inbox.length > 1 ? 's' : ''}<small>Waiting to be filed</small></span><span class="go">Review</span></button>`;
   if (late.length || soon.length) h += `<div class="ghead">Bills</div><div class="card">${[...late, ...soon].map(b => `<button class="brow" data-action="bill" data-id="${esc(b.l.id)}"><span class="bday num">${String(b.day).padStart(2, '0')}</span><span class="bname"><b>${esc(b.l.name)}</b><small>${b.day < td ? 'Past due' : b.day === td ? 'Due today' : 'Due in ' + (b.day - td) + ' day' + (b.day - td > 1 ? 's' : '')}</small></span><span class="bamt num">${fmt(b.pl - b.sp)}</span></button>`).join('')}</div>`;
   const car = carStatus(); if (car.alerts.length) h += `<button class="notice" data-tab="city" data-car="1"><span class="ico">${ic('car')}</span><span>${esc(car.alerts[0])}<small>${car.alerts.length > 1 ? (car.alerts.length - 1) + ' more car reminder' + (car.alerts.length > 2 ? 's' : '') : esc(S.car.name || 'Car')}</small></span><span class="go">Open</span></button>`;
@@ -108,7 +108,7 @@ function hubHTML() {
   h += `</div>`;
   const want = S.places.filter(p => p.status === 'want');
   if (want.length) h += `<button class="ghead linkhead" data-tab="city">Places to try <span>${want.length} ›</span></button><div class="card">${want.slice(0, 5).map(p => `<div class="trow"><span class="pdot"></span><span>${esc(p.name)}</span><button class="tx" data-action="place-del" data-id="${esc(p.id)}" aria-label="Remove place">${ic('x')}</button></div>`).join('')}</div>`;
-  h += `<div class="ghead">Modules</div><div class="mods">${[['move', 'Move', 'truck'], ['budget', 'Budget', 'grid'], ['bills', 'Bills', 'cal'], ['money', 'Money', 'coin'], ['city', 'City', 'pin'], ['docs', 'Docs', 'doc'], ['debrief', 'Debrief', 'bolt'], ['expenses', 'Spending', 'receipt'], ['inbox', 'Bank inbox', 'bank'], ['report', 'Report', 'pie'], ['plan', 'Plan', 'sliders'], ['status', 'Status screen', 'flag'], ['widget', 'Widget', 'widget']]
+  h += `<div class="ghead">Modules</div><div class="mods">${[['move', 'Move', 'truck'], ['budget', 'Budget', 'grid'], ['bills', 'Bills', 'cal'], ['money', 'Money', 'coin'], ['city', 'City', 'pin'], ['docs', 'Docs', 'doc'], ['debrief', 'Debrief', 'bolt'], ['expenses', 'Spending', 'receipt'], ['inbox', 'Inbox', 'bank'], ['report', 'Report', 'pie'], ['plan', 'Plan', 'sliders'], ['status', 'Status', 'flag'], ['widget', 'Widget', 'widget']]
     .map(([k, l, i]) => `<button class="mod" data-tab="${k}">${ic(i)}<span>${l}</span></button>`).join('')}</div>`;
   return h;
 }

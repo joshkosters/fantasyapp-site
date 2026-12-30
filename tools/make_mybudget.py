@@ -14,6 +14,8 @@ def sub(old, new, s, count=1):
 
 
 h = src
+# Misc auto top-up keeps "Not budgeted" at $0, so that tile only shows when the plan is off.
+h = sub("  h += statCard(ltb >= 0 ? 'Not budgeted'", "  if (ltb) h += statCard(ltb >= 0 ? 'Not budgeted'", h)
 # --- solo: own data subtree, only Josh, no grocery list, no "who is it for" ---
 h = sub("const ALLOWED = { 'joshkosters@gmail.com': 'Josh', 'tlturner9@gmail.com': 'T' };",
         "const ALLOWED = { 'joshkosters@gmail.com': 'Josh' };", h)

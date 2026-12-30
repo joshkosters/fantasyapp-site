@@ -460,6 +460,23 @@ body.status-mode .wrap{max-width:none;padding:0}
 .bday{overflow:hidden}
 .sp b{font-size:clamp(28px,4.6vw,64px);white-space:nowrap}
 .wurl{font-size:12px;word-break:break-all;background:#151515;color:#ff7a45;border-radius:10px;padding:12px;margin-bottom:12px;user-select:all}
+/* unslop pass: orange marks the one thing to do; alerts are rows, not slabs */
+.notice{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.notice small{color:var(--muted)}
+.notice .ico{background:#151515;color:#ff7a45}
+.notice .go{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.stat .ic{display:none}
+.stat .k{padding-right:0}
+.stat .chip{background:none;padding:0;color:var(--muted)}
+.stat .chip.warn{color:#c9400e}
+.stat .chip.bad{color:var(--red)}
+.stats>div.stat:first-child{grid-column:1/-1}
+.stats>div.stat:first-child .v{font-size:44px;margin:4px 0 6px}
+.line .cav{display:none}
+.trow .pdot{background:#b9b9b3}
+.mods{grid-template-columns:repeat(4,1fr);gap:8px}
+.mod{aspect-ratio:auto;height:72px;gap:6px;font-size:10px;letter-spacing:.06em}
+.mod .i{width:22px;height:22px}
 
 </style>
 </head>
@@ -849,7 +866,7 @@ function budgetHTML(md) {
     h += statCard('Income in', fmt0(n.received), `of <b>${fmt0(n.income)}</b> expected`, `<span class="chip">${p}% received</span>`, 'down', '#dcdcd7', '#141414');
   }
   const ltb = n.income - n.planned;
-  h += statCard(ltb >= 0 ? 'Not budgeted' : 'Over-planned', fmt0(Math.abs(ltb)), ltb > 0 ? 'of income has no job yet' : ltb < 0 ? 'more planned than income' : 'every dollar has a job', `<span class="chip ${ltb < 0 ? 'bad' : ''}">${ltb === 0 ? 'Balanced ' + ic('check') : ltb > 0 ? 'Assign it' : 'Trim plan'}</span>`, 'target', '#ffe2d6', '#e0612f');
+  if (ltb) h += statCard(ltb >= 0 ? 'Not budgeted' : 'Over-planned', fmt0(Math.abs(ltb)), ltb > 0 ? 'of income has no job yet' : ltb < 0 ? 'more planned than income' : 'every dollar has a job', `<span class="chip ${ltb < 0 ? 'bad' : ''}">${ltb === 0 ? 'Balanced ' + ic('check') : ltb > 0 ? 'Assign it' : 'Trim plan'}</span>`, 'target', '#ffe2d6', '#e0612f');
   h += `</div>`;
 
   // pace / trend chart
@@ -1864,10 +1881,10 @@ function hubHTML() {
   const open = S.tasks.filter(t => !t.done).sort((a, b) => a.createdAt - b.createdAt);
   const doneToday = S.tasks.filter(t => t.done && t.doneAt && new Date(t.doneAt).toISOString().slice(0, 10) === new Date().toISOString().slice(0, 10));
   const left = n ? n.avail - n.spent : 0;
-  let h = `<form class="cap" id="capForm" autocomplete="off"><input id="capIn" placeholder="12.40 Aldi · call EPB · try Niedlov's" value="${esc(S.capText)}" aria-label="Quick capture"><button class="btn" aria-label="Capture">${ic('plus')}</button></form>` + moveCountdownHTML() + pushCardHTML();
+  let h = `<form class="cap" id="capForm" autocomplete="off"><input id="capIn" placeholder="12.40 Aldi · call EPB" value="${esc(S.capText)}" aria-label="Quick capture"><button class="btn" aria-label="Capture">${ic('plus')}</button></form>` + moveCountdownHTML() + pushCardHTML();
   h += `<div class="stats">
     <button class="stat" data-tab="budget"><div class="k">Left this month</div><div class="v num ${left < 0 ? 'neg' : ''}">${md ? fmt0(left) : '--'}</div></button>
-    <button class="stat" data-tab="bills"><div class="k">Bills next 7 days</div><div class="v num">${soon.length + late.length ? fmt0([...soon, ...late].reduce((a, b) => a + Math.max(0, b.pl - b.sp), 0)) : '$0'}</div></button></div>`;
+    <button class="stat" data-tab="bills"><div class="k">Due this week</div><div class="v num">${soon.length + late.length ? fmt0([...soon, ...late].reduce((a, b) => a + Math.max(0, b.pl - b.sp), 0)) : '$0'}</div></button></div>`;
   if (S.inbox.length) h += `<button class="notice" data-tab="inbox"><span class="ico">${ic('bank')}</span><span>${S.inbox.length} bank transaction${S.inbox.length > 1 ? 's' : ''}<small>Waiting to be filed</small></span><span class="go">Review</span></button>`;
   if (late.length || soon.length) h += `<div class="ghead">Bills</div><div class="card">${[...late, ...soon].map(b => `<button class="brow" data-action="bill" data-id="${esc(b.l.id)}"><span class="bday num">${String(b.day).padStart(2, '0')}</span><span class="bname"><b>${esc(b.l.name)}</b><small>${b.day < td ? 'Past due' : b.day === td ? 'Due today' : 'Due in ' + (b.day - td) + ' day' + (b.day - td > 1 ? 's' : '')}</small></span><span class="bamt num">${fmt(b.pl - b.sp)}</span></button>`).join('')}</div>`;
   const car = carStatus(); if (car.alerts.length) h += `<button class="notice" data-tab="city" data-car="1"><span class="ico">${ic('car')}</span><span>${esc(car.alerts[0])}<small>${car.alerts.length > 1 ? (car.alerts.length - 1) + ' more car reminder' + (car.alerts.length > 2 ? 's' : '') : esc(S.car.name || 'Car')}</small></span><span class="go">Open</span></button>`;
@@ -1877,7 +1894,7 @@ function hubHTML() {
   h += `</div>`;
   const want = S.places.filter(p => p.status === 'want');
   if (want.length) h += `<button class="ghead linkhead" data-tab="city">Places to try <span>${want.length} ›</span></button><div class="card">${want.slice(0, 5).map(p => `<div class="trow"><span class="pdot"></span><span>${esc(p.name)}</span><button class="tx" data-action="place-del" data-id="${esc(p.id)}" aria-label="Remove place">${ic('x')}</button></div>`).join('')}</div>`;
-  h += `<div class="ghead">Modules</div><div class="mods">${[['move', 'Move', 'truck'], ['budget', 'Budget', 'grid'], ['bills', 'Bills', 'cal'], ['money', 'Money', 'coin'], ['city', 'City', 'pin'], ['docs', 'Docs', 'doc'], ['debrief', 'Debrief', 'bolt'], ['expenses', 'Spending', 'receipt'], ['inbox', 'Bank inbox', 'bank'], ['report', 'Report', 'pie'], ['plan', 'Plan', 'sliders'], ['status', 'Status screen', 'flag'], ['widget', 'Widget', 'widget']]
+  h += `<div class="ghead">Modules</div><div class="mods">${[['move', 'Move', 'truck'], ['budget', 'Budget', 'grid'], ['bills', 'Bills', 'cal'], ['money', 'Money', 'coin'], ['city', 'City', 'pin'], ['docs', 'Docs', 'doc'], ['debrief', 'Debrief', 'bolt'], ['expenses', 'Spending', 'receipt'], ['inbox', 'Inbox', 'bank'], ['report', 'Report', 'pie'], ['plan', 'Plan', 'sliders'], ['status', 'Status', 'flag'], ['widget', 'Widget', 'widget']]
     .map(([k, l, i]) => `<button class="mod" data-tab="${k}">${ic(i)}<span>${l}</span></button>`).join('')}</div>`;
   return h;
 }
