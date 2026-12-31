@@ -26,7 +26,7 @@ export const DEFAULTS = {
   players: [{ id: '4433970', name: 'McCarthy' }, { id: '4429096', name: 'Corum' }, { id: '4837248', name: 'Mendoza' }, { id: '14880', name: 'Cousins' }],
   // Hidden scores. spoil: whole leagues ('nascar') or teams ('nfl:8'); veil: single games; seen: games already revealed.
   spoil: ['nascar'], veil: [], seen: [],
-  svc: ['yttv', 'prime'], alerts: { start: true, final: true, close: true, upset: true, race: true },
+  svc: ['yttv', 'prime'], theme: 'auto', alerts: { start: true, final: true, close: true, upset: true, race: true },
 };
 // Settings saved by an older version keep working, and leagues added later still show up.
 export const loadPrefs = raw => {
@@ -45,6 +45,10 @@ export const racePath = q => `${S}${LG.nascar.path}/scoreboard?dates=${q}`; // Y
 export const playerPath = p => `/apis/common/v3/sports/football/nfl/athletes/${p.id}`;
 export const newsPath = p => playerPath(p) + '/overview';
 export const linePath = (gid, team, pid) => `/v2/sports/football/leagues/nfl/events/${gid}/competitions/${gid}/competitors/${team}/roster/${pid}/statistics/0`;
+export const linesPath = g => { const [sport, league] = LG[g.lg].path.split('/'); return `/v2/sports/${sport}/leagues/${league}/events/${g.id}/competitions/${g.id}/odds`; };
+const lineText = o => o ? [o.details, o.overUnder ? 'O/U ' + o.overUnder : ''].filter(Boolean).join(', ') : '';
+// The last line before the game started. ESPN lists the moving in-game line as a separate "Live Odds" provider.
+export const parseLines = d => lineText((d?.items || []).find(o => !/live/i.test(o.provider?.name || '')));
 export const standPath = t => `/apis/v2/sports/${LG[t.lg].path}/standings${t.lg === 'nfl' ? '?level=3' : '?group=' + t.conf}`;
 
 const pad = n => String(n).padStart(2, '0');
@@ -75,7 +79,7 @@ export const norm = (ev, lg) => {
     id: String(ev.id), lg, t: Date.parse(ev.date || c.date), state: ty.state || 'pre', done: !!ty.completed, off: ty.state === 'post' && !ty.completed ? ty.description || 'Off' : /POSTPONED|CANCELED/.test(ty.name || '') ? ty.description : '',
     tbd: ev.timeValid === false || c.timeValid === false || /TBD/.test(ty.shortDetail || ''), det: ty.shortDetail || ty.detail || '', per: st.period || 0, clock: st.displayClock || '',
     tv: tv.slice(0, 2).join(', '), tvs: tv, note: c.notes?.[0]?.headline || '', venue: [c.venue?.fullName, c.venue?.address?.city].filter(Boolean).join(', '), neutral: !!c.neutralSite,
-    odds: o ? [o.details, o.overUnder ? 'O/U ' + o.overUnder : ''].filter(Boolean).join(', ') : '',
+    odds: ty.state === 'pre' ? lineText(o) : '',
     sit: s.downDistanceText || s.shortDownDistanceText || '', poss: String(s.possession || ''), red: !!s.isRedZone, last: s.lastPlay?.text || '',
     head: c.headlines?.[0]?.shortLinkText || '', link: (ev.links || []).find(l => /^https:\/\/([a-z]+\.)*espn\.com\//.test(l.href || ''))?.href || '', h: side(h), a: side(a),
   };

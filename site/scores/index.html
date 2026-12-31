@@ -6,6 +6,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png?v=1"><link rel="icon" href="icon-192.png?v=1">
 <link rel="preconnect" href="https://site.api.espn.com" crossorigin><link rel="preconnect" href="https://a.espncdn.com">
 <title>Scores</title>
+<script>/* before first paint, so a forced theme doesn't flash */try{var th=JSON.parse(localStorage.getItem('scores_prefs')||'{}').theme;if(th==='dark'||th==='light')document.documentElement.style.colorScheme=th}catch(e){}</script>
 <style>
 @font-face{font-family:Sans;src:url(sans.woff2) format('woff2');font-weight:1 1000;font-display:swap}
 @font-face{font-family:Cond;src:url(cond.woff2) format('woff2');font-weight:1 1000;font-display:swap}
@@ -52,7 +53,7 @@ h3{font-size:15px;font-weight:650;margin:14px 0 6px;color:var(--mute)}
 .tw{overflow-x:auto}.d .ac{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.d .ac>*{min-height:44px;display:inline-flex;align-items:center;padding:0 13px;border:1px solid var(--line);border-radius:10px;font-weight:600;text-decoration:none;color:var(--ink)}
 .sc{display:grid;grid-template-columns:auto 1fr auto;gap:7px 12px;margin:4px 0}.sc span:first-child{color:var(--mute)}.sc span:last-child{font-weight:650;text-align:right}.d h4{font-size:15px;margin:12px 0 4px}
 .empty{padding:26px 14px;text-align:center;color:var(--mute)}.sk{height:70px;border-radius:14px;background:var(--row)}
-a{color:var(--act)}.g .pl{grid-column:1/-1;font-size:15px;line-height:1.3;margin-top:3px}.pl b{font-weight:650}
+a{color:var(--act)}.ln{grid-column:1/-1;display:block;font-size:14px;line-height:1.3;color:var(--mute);margin-top:3px}.t .ln{grid-column:2/-1;color:inherit;margin:0}.t.live .ln{grid-column:1/-1}.b.rz .ln{color:inherit}.g .pl{grid-column:1/-1;font-size:15px;line-height:1.3;margin-top:3px}.pl b{font-weight:650}
 .d .ac .go{background:var(--ink);color:var(--bg);border-color:var(--ink)}.no{opacity:.5}
 .wn{margin-top:18px}.wn>p{font-weight:650;margin:0 0 6px;font-size:16px}.wn .gs{outline:2px solid var(--live);outline-offset:-2px}
 .wb{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin:0 14px 12px;border-radius:10px;border:1px solid var(--line);font-weight:650;text-decoration:none;color:inherit}.wb svg{fill:currentColor;stroke:none}.t .wb{border-color:color-mix(in srgb,var(--i) 45%,transparent)}.b .wb{margin:8px 0 0;font-size:14px}.b.rz .wb{border-color:currentColor}.b .pl{display:block;font-size:14px;line-height:1.3;margin-top:4px}.b .wb{white-space:nowrap}
@@ -71,7 +72,7 @@ dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:640px;max-heig
 .o.sub{padding-left:30px}details{border-bottom:1px solid var(--line)}summary{min-height:54px;display:flex;align-items:center;justify-content:space-between;font-weight:650;cursor:pointer;list-style:none;padding:0 4px;gap:12px}summary::-webkit-details-marker{display:none}summary span{color:var(--mute);font-weight:500;font-size:14px;text-align:right}details>div:last-child{padding-bottom:16px}
 .db .h{font-size:14px;color:var(--mute);margin:8px 2px}.db input[type=search]{width:100%;min-height:48px;font:inherit;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--row);color:var(--ink)}
 .bt{display:block;width:100%;min-height:48px;text-align:center;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:650;margin-top:8px}.o button:disabled{opacity:.28}
-input[type=checkbox]{appearance:none;width:46px;height:28px;border-radius:14px;background:var(--mute);position:relative;flex:none;margin:0 8px 0 0;cursor:pointer}input:checked{background:var(--act)}input::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:var(--row);top:3px;left:3px}input:checked::after{left:21px}
+input[type=radio]{width:22px;height:22px;margin:0 12px 0 0;accent-color:var(--act)}input[type=checkbox]{appearance:none;width:46px;height:28px;border-radius:14px;background:var(--mute);position:relative;flex:none;margin:0 8px 0 0;cursor:pointer}input[type=checkbox]:checked{background:var(--act)}input[type=checkbox]::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:var(--row);top:3px;left:3px}input[type=checkbox]:checked::after{left:21px}
 #toast{position:fixed;left:14px;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:612px;margin:auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:4px 6px 4px 16px;display:flex;justify-content:space-between;align-items:center;z-index:3}#toast[hidden]{display:none}#toast button{min-height:44px;padding:0 12px;font-weight:750;text-decoration:underline}
 </style></head><body>
 <header>
@@ -83,7 +84,7 @@ input[type=checkbox]{appearance:none;width:46px;height:28px;border-radius:14px;b
 <main><p id="stat" role="status"></p><div id="app"></div></main>
 <dialog id="dlg" aria-label="Menu"></dialog><div id="toast" role="status" hidden></div>
 <script type="module">
-import { LG, SERVICES, loadPrefs, scoreboardPath, schedulePath, playerPath, newsPath, linePath, racePath, standPath, ymd, addDays, sportsDay, parse, parsePlayer, parseNews, parseLine, parseStand, playerText, inOrder, ranked, top, has, keep, live, hot, teamView, idle, result, colors, veil, isHidden, spoilKey, canWatch, watchOn, watchNow, roots } from './core.js?v=6';
+import { LG, SERVICES, loadPrefs, scoreboardPath, schedulePath, playerPath, newsPath, linePath, linesPath, parseLines, racePath, standPath, ymd, addDays, sportsDay, parse, parsePlayer, parseNews, parseLine, parseStand, playerText, inOrder, ranked, top, has, keep, live, hot, teamView, idle, result, colors, veil, isHidden, spoilKey, canWatch, watchOn, watchNow, roots } from './core.js?v=7';
 const $ = q => document.querySelector(q), app = $('#app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const load = k => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -91,6 +92,8 @@ const save = (k, v) => { try { localStorage.setItem(k, v); } catch { /* private 
 let P = loadPrefs(load('scores_prefs')), off = 0, open = '', undo = null, toastT;
 let wall = LG[new URLSearchParams(location.search).get('board')] ? new URLSearchParams(location.search).get('board') : '';
 const more = new Set();
+const look = () => { document.documentElement.style.colorScheme = P.theme === 'auto' ? '' : P.theme; document.querySelectorAll('meta[name=theme-color]').forEach((m, i) => { m.content = (P.theme === 'auto' ? i : P.theme === 'dark') ? '#10151b' : '#edf0f3'; }); };
+look();
 // data key -> { v: parsed, at: last good load, tried, bad }
 const D = new Map(); try { for (const [k, v, at] of JSON.parse(load('scores_cache2')) || []) D.set(k, { v, at, tried: 0 }); } catch { /* no cache yet */ }
 const prefs = () => { save('scores_prefs', JSON.stringify(P)); syncAlerts(); };
@@ -155,6 +158,8 @@ function tick() {
       if (open && inGame({ lg: 'nfl', ...(openGame() || { h: {}, a: {} }) }).some(x => x.p.id === p.id)) pull('n|' + p.id, 30 * MIN, async () => parseNews(await get(newsPath(p))));
     }
   }
+  for (const [k, g] of wantLine) pull(k, k.endsWith('pre') ? 30 * MIN : DAY, async () => parseLines(await get(linesPath(g))));
+  wantLine.clear();
   const ot = P.teams.find(t => 't' + t.lg + t.id === open); // rooting guide loads only when its card is open
   if (ot && (ot.lg === 'nfl' || ot.conf)) { pull('st|' + ot.lg + '|' + (ot.lg === 'nfl' ? '' : ot.conf), 60 * MIN, async () => parseStand(await get(standPath(ot)), ot.lg)); if (ot.lg !== 'nfl') [0, 1, 2].forEach(i => pullBoard(ot.lg, ymd(addDays(sportsDay(Date.now()), i)))); }
   // A hidden league still loads on days one of my teams plays in it.
@@ -190,6 +195,13 @@ function playerNews(g) {
   return inGame(g).map(({ p, v }) => { const n = val('n|' + p.id), back = v.out && v.back > Date.now() ? ` Expected back around ${new Date(v.back).toLocaleDateString([], { month: 'short', day: 'numeric' })}.` : '';
     return v.note || n?.head ? `<h4>Latest on ${esc(p.name)}</h4><p>${v.out && v.note ? esc(v.note) + back : n?.link ? `<a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.head)}</a> <span class="mute">${dayName(n.when)}</span>` : esc(n?.head || v.note)}</p>` : ''; }).join('');
 }
+// Pregame betting line. The score feed drops it at kickoff, so drawing a game without one asks for it.
+const wantLine = new Map();
+const lineOf = g => {
+  if (!P.odds || g.race || g.off) return ''; const k = `o|${g.id}|${g.state === 'pre' ? 'pre' : 'set'}`, v = g.odds || val(k);
+  if (!g.odds && v === undefined && g.t < Date.now() + 7 * DAY) wantLine.set(k, g);
+  return v ? `<span class="ln">Line: ${esc(v)}</span>` : '';
+};
 function raceRow(g) {
   const k = 'g' + g.id, on = open === k, podium = g.state !== 'pre' && g.order?.length ? g.order.slice(0, 3).map((n, i) => `${i + 1}. ${esc(n)}`).join('&ensp;') : '';
   const w = g.state === 'hid' ? `<b>${dayName(g.t)}</b>Results hidden` : g.state === 'pre' && !g.off ? `<b>${dayName(g.t)}</b>${time(g)}${g.tv ? '<br>' + esc(g.tv) : ''}` : `<b class="${live(g) ? 'lv' : ''}">${esc(status(g))}</b>${live(g) ? esc(g.tv) : dayName(g.t)}`;
@@ -207,7 +219,7 @@ function detail(g, extra = '') {
   extra += playerNews(g); const n = Math.max(g.h.lines.length, g.a.lines.length);
   const tbl = g.state !== 'pre' && n ? `<div class="tw"><table><tr><th></th>${Array.from({ length: n }, (_, i) => `<th>${i + 1}</th>`).join('')}<th>Total</th></tr>${[g.a, g.h].map(s => `<tr><td>${esc(s.name)}</td>${Array.from({ length: n }, (_, i) => `<td>${esc(s.lines[i] ?? '')}</td>`).join('')}<td>${esc(s.score)}</td></tr>`).join('')}</table></div>` : '';
   const real = [g.a, g.h].filter(s => +s.id > 0);
-  return `<div class="d">${tbl}${live(g) && g.last ? `<p>${esc(g.last)}</p>` : ''}${g.head ? `<p>${esc(g.head)}</p>` : ''}${g.venue ? `<p class="mute">${esc(g.venue)}</p>` : ''}${P.odds && g.odds && g.state === 'pre' ? `<p class="mute">Line: ${esc(g.odds)}</p>` : ''}${extra}
+  return `<div class="d">${tbl}${live(g) && g.last ? `<p>${esc(g.last)}</p>` : ''}${g.head ? `<p>${esc(g.head)}</p>` : ''}${g.venue ? `<p class="mute">${esc(g.venue)}</p>` : ''}${extra}
   <div class="ac">${g.state === 'hid' ? scoreBtn(g) : ''}${g.link ? `<a href="${esc(g.link)}" target="_blank" rel="noopener">Open on ESPN</a>` : ''}${real.filter(s => !P.teams.some(t => t.lg === g.lg && t.id === s.id)).map(s => `<button data-a="follow" data-v="${esc(g.id)}|${esc(s.id)}">Follow ${esc(s.name)}</button>`).join('')}${P.teams.some(t => has(g, t)) ? '' : `<button data-a="hideg" data-v="${esc(g.id)}">Hide this game</button>${real.map(s => `<button data-a="hidet" data-v="${esc(g.id)}|${esc(s.id)}">Hide ${esc(s.name)}</button>`).join('')}`}${g.state === 'hid' ? '' : scoreBtn(g)}</div></div>`;
 }
 function row(g) {
@@ -216,14 +228,14 @@ function row(g) {
   const s = (x, o) => `<span class="s${g.done && o.win ? ' lo' : ''}">${img(x.logo)}<span class="tn">${rk(x)}${esc(x.name)}</span>${g.state === 'pre' || g.state === 'hid' || g.off ? `<span class="rc">${esc(x.rec)}</span>` : `<span class="n">${esc(x.score)}</span>`}</span>`;
   const skip = g.state !== 'post' && !canWatch(g, P.svc);
   const w = g.state === 'hid' ? `<b>${time(g)}</b>Score hidden` : live(g) ? `<b class="lv">${esc(status(g))}</b>${esc(g.sit || g.tv)}` : g.state === 'pre' && !g.off ? `<b>${time(g)}</b>${esc(g.tv)}` : `<b>${esc(status(g))}</b>`;
-  return `<div class="g"><button${skip ? ' class="no"' : ''} data-a="open" data-v="${esc(k)}" aria-expanded="${on}">${g.note ? `<span class="nt">${esc(g.note)}</span>` : ''}<span>${s(g.a, g.h)}${s(g.h, g.a)}</span><span class="w">${w}</span>${sub(g)}</button>${watchBtn(g)}${on ? detail(g) : ''}</div>`;
+  return `<div class="g"><button${skip ? ' class="no"' : ''} data-a="open" data-v="${esc(k)}" aria-expanded="${on}">${g.note ? `<span class="nt">${esc(g.note)}</span>` : ''}<span>${s(g.a, g.h)}${s(g.h, g.a)}</span><span class="w">${w}</span>${sub(g)}${lineOf(g)}</button>${watchBtn(g)}${on ? detail(g) : ''}</div>`;
 }
 function card(t) {
   const c = D.get(tkey(t)), key = 't' + t.lg + t.id, on = open === key, col = colors(t), sty = `style="--c:#${col.bg};--i:#${col.ink};--h:#${col.hi}"`;
   const nm = `<span class="nm">${esc(t.name)}${t.label ? ` <span>${esc(t.label)}</span>` : ''}</span>`;
   const v = teamView(sched(t) || [], board(t.lg, today()) || [], t, Date.now()), g = v.main;
   if (!g) return `<div class="t" ${sty}><button disabled>${img(t.logo, 38)}<span>${nm}<br><span class="sb">${!c || (!c.v && !c.bad) ? 'Loading schedule' : c.bad ? "Couldn't load schedule" : 'No games listed'}</span></span></button></div>`;
-  const r = result(g, t), body = on ? detail(g, guide(t) + plan(v, t, g) + `<div class="ac"><button data-a="team" data-v="${esc(key)}">All scores and schedule</button></div>`) : '', pline = sub(g);
+  const r = result(g, t), body = on ? detail(g, guide(t) + plan(v, t, g) + `<div class="ac"><button data-a="team" data-v="${esc(key)}">All scores and schedule</button></div>`) : '', pline = sub(g) + lineOf(g);
   const btn = `data-a="open" data-v="${esc(key)}" aria-expanded="${on}"`;
   if (live(g)) return `<div class="t live" ${sty}><button ${btn}><span class="st"><span>${esc(t.label || LG[t.lg].name)}</span><span>${esc(status(g))}</span></span>
     <span class="bug">${[g.a, g.h].map(s => `${img(s.id === t.id ? t.logo : s.logo, 34)}<b class="${s.id === t.id ? 'us' : ''}">${s.rank ? s.rank + ' ' : ''}${esc(s.name)}</b><span class="n ${s.id === t.id ? 'us' : ''}">${esc(s.score)}</span>`).join('')}</span>
@@ -263,7 +275,7 @@ function drawWall() {
   gs = gs.filter(g => follow(g) || keep(g, P)); if (!LG[wall].race) gs = ranked(gs, follow);
   const s = x => `<span class="s">${img(x.logo, 22)}<span class="tn">${rk(x)}${esc(x.name)}</span><span class="n">${esc(x.score)}</span></span>`;
   $('#dt').textContent = d.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
-  return `<div class="sh"><h2>${esc(LG[wall].name)}</h2><button data-a="wall" data-v="">Back to all</button></div>${gs.length ? `<div class="bg">${gs.map(g => g.race ? raceRow(g) : `<div class="b${live(g) && g.red ? ' rz' : ''}"><div class="bs"><b class="${live(g) ? 'lv' : ''}">${g.state === 'pre' && !g.off ? time(g) : g.state === 'hid' ? 'Hidden' : esc(status(g))}</b><span>${live(g) && g.red ? 'Red zone' : esc(g.tvs?.[0] || '')}</span></div>${g.state === 'pre' ? [g.a, g.h].map(x => s({ ...x, score: '' })).join('') : s(g.a) + s(g.h)}${sub(g)}${watchBtn(g, true)}</div>`).join('')}</div>` : '<p class="empty">No games this day.</p>'}`;
+  return `<div class="sh"><h2>${esc(LG[wall].name)}</h2><button data-a="wall" data-v="">Back to all</button></div>${gs.length ? `<div class="bg">${gs.map(g => g.race ? raceRow(g) : `<div class="b${live(g) && g.red ? ' rz' : ''}"><div class="bs"><b class="${live(g) ? 'lv' : ''}">${g.state === 'pre' && !g.off ? time(g) : g.state === 'hid' ? 'Hidden' : esc(status(g))}</b><span>${live(g) && g.red ? 'Red zone' : esc(g.tvs?.[0] || '')}</span></div>${g.state === 'pre' ? [g.a, g.h].map(x => s({ ...x, score: '' })).join('') : s(g.a) + s(g.h)}${sub(g)}${lineOf(g)}${watchBtn(g, true)}</div>`).join('')}</div>` : '<p class="empty">No games this day.</p>'}`;
 }
 function draw() {
   $('main').className = wall ? 'bd' : '';
@@ -327,7 +339,8 @@ function sheet() {
   ${box('leagues', 'Leagues and order', P.order.length - P.hideLg.length + ' showing', gs(P.order.map((l, i) => o(`${sw('lg', l, !P.hideLg.includes(l), LG[l].name)}${ar('lm', i + '|-1', !i, LG[l].name, 1)}${ar('lm', i + '|1', i === P.order.length - 1, LG[l].name)}`) + (LG[l].ranked && !P.hideLg.includes(l) ? `<div class="o sub">${sw('rk', l, P.rankedOnly.includes(l), 'Ranked teams only')}</div>` : '')).join('')))}
   ${box('alerts', 'Alerts', pushOn ? 'On' : 'Off', (pushOn ? '' : '<button class="bt" data-a="push">Turn on alerts</button>') + '<p class="h" id="pm" role="status">' + esc(pushMsg) + '</p>' + gs([['start', 'My teams are starting'], ['final', 'My teams\' final scores'], ['close', 'Close games, late (ranked, NFL, my teams)'], ['upset', 'Top-15 team losing late'], ['race', 'NASCAR race starting (never results)']].map(([k, n]) => o(sw('al', k, A[k], n))).join('')) + (pushOn ? '<button class="bt" data-a="unpush">Turn off alerts</button>' : ''))}
   ${box('svc', 'Where I can watch', P.svc.length ? P.svc.length + ' picked' : 'Not set', '<p class="h">Pick what you have. Games on anything else are dimmed, and Watch now skips them.</p>' + gs(SERVICES.map(([k, n]) => o(sw('sv', k, P.svc.includes(k), n))).join('')))}
-  ${box('more', 'Widget and betting lines', '', gs(o(sw('odds', '', P.odds, 'Show betting lines'))) + '<button class="bt" data-a="wlink">Copy widget link for KWGT</button><p class="h">Copy it again after you change teams or hidden scores.</p>')}
+  ${box('look', 'Dark mode', { auto: 'Same as phone', dark: 'On', light: 'Off' }[P.theme], gs([['auto', 'Same as phone'], ['dark', 'On'], ['light', 'Off']].map(([k, n]) => o(`<label><span>${n}</span><input type="radio" name="th" data-a="theme" data-v="${k}" ${P.theme === k ? 'checked' : ''}></label>`)).join('')))}
+  ${box('more', 'Betting lines and widget', P.odds ? 'Lines on' : '', gs(o(sw('odds', '', P.odds, 'Show pregame betting lines'))) + '<button class="bt" data-a="wlink">Copy widget link for KWGT</button><p class="h">Copy it again after you change teams or hidden scores.</p>')}
   ${P.hideTeams.length || P.hideGames.length ? box('hidden', 'Hidden teams and games', P.hideTeams.length + P.hideGames.length, gs(P.hideTeams.map((t, i) => o(`<span>${esc(t.name)}, ${esc(LG[t.lg]?.name)}</span>${rm('unt', i, t.name, 'Show')}`)).join('') + P.hideGames.map((g, i) => o(`<span>${esc(g.name)}</span>${rm('ung', i, g.name, 'Show')}`)).join(''))) : ''}</div>`;
   $('#dlg').scrollTop = y; if (f?.a) $(`#dlg [data-a="${f.a}"][data-v="${CSS.escape(f.v || '')}"]`)?.focus({ preventScroll: true });
 }
@@ -385,11 +398,12 @@ document.addEventListener('click', e => {
   if (a === 'wlink') { const u = `${location.origin}/api/scores-widget?t=${P.teams.map(t => t.lg + '.' + t.id).join(',')}${P.spoil.length ? '&h=' + P.spoil.map(k => k.replace(':', '.')).join(',') : ''}`; navigator.clipboard?.writeText(u).then(() => { b.textContent = 'Copied'; }, () => { b.textContent = u; }); return; }
   if (a === 'reveal') { P.veil = P.veil.filter(x => x !== id); P.seen = [...P.seen.filter(x => x !== id), id].slice(-150); toast('Score showing', was); }
   if (a === 'veil') { P.seen = P.seen.filter(x => x !== id); P.veil = [...P.veil.filter(x => x !== id), id].slice(-150); toast('Score hidden', was); }
+  if (a === 'theme') { P.theme = v; look(); }
   if (a === 'sp') { P.spoil = flip(P.spoil, v, b.checked);
     // Games that ended a while ago stay visible: hiding is for what's coming, not results already seen.
     if (b.checked) P.seen = [...new Set([...P.seen, ...[...D.values()].flatMap(c => Array.isArray(c.v) ? c.v : []).filter(x => x.done && x.t < Date.now() - DAY / 2 && isHidden(x, P)).map(x => x.id)])].slice(-150); } if (a === 'al') P.alerts[v] = b.checked; if (a === 'sv') P.svc = flip(P.svc, v, b.checked);
   if (a === 'unp') P.players.splice(+v, 1); if (a === 'addp') P.players.push({ id, name: tid.split(' ').slice(1).join(' ') || tid });
-  if (a === 'undo') { P = loadPrefs(undo); $('#toast').hidden = true; }
+  if (a === 'undo') { P = loadPrefs(undo); look(); $('#toast').hidden = true; }
   if (a === 'hidel') { P.hideLg = flip(P.hideLg, v, true); toast(`${LG[v].name} hidden`, was); }
   if (a === 'hideg' && g) { P.hideGames = [...P.hideGames.filter(x => x.t > Date.now() - 7 * 864e5), { id, t: g.t, name: `${g.a.name} at ${g.h.name}` }]; open = ''; toast('Game hidden', was); }
   if (a === 'hidet' && g) { P.hideTeams.push({ lg: g.lg, id: s.id, name: s.name }); open = ''; toast(`${s.name} games hidden`, was); }
@@ -400,7 +414,7 @@ document.addEventListener('click', e => {
   prefs(); draw(); if ($('#dlg').open) sheet(); tick();
 });
 document.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.style.visibility = 'hidden'; }, true);
-const keepCache = () => { const td = today(); save('scores_cache2', JSON.stringify([...D].filter(([k, c]) => c.v && (!k.startsWith('b|') || k.endsWith(td)) && !/^(st|n)\|/.test(k)).map(([k, c]) => [k, c.v, c.at]))); };
+const keepCache = () => { const td = today(); save('scores_cache2', JSON.stringify([...D].filter(([k, c]) => c.v && (!k.startsWith('b|') || k.endsWith(td)) && !/^(st|n)\|/.test(k) && !(/^[os]\|/.test(k) && c.at < Date.now() - 2 * DAY)).map(([k, c]) => [k, c.v, c.at]))); };
 document.addEventListener('visibilitychange', () => document.hidden ? keepCache() : (draw(), tick()));
 addEventListener('popstate', () => { page = ''; open = ''; scrollTo(0, 0); draw(); });
 addEventListener('pagehide', keepCache); addEventListener('online', tick);

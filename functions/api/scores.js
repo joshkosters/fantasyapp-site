@@ -6,6 +6,7 @@ const OK = [
   [/^\/apis\/site\/v2\/sports\/racing\/nascar-premier\/scoreboard\?dates=(\d{6}|\d{8})$/, 'https://site.api.espn.com', 15],
   [/^\/apis\/common\/v3\/sports\/football\/nfl\/athletes\/\d{1,9}(\/overview)?$/, 'https://site.web.api.espn.com', 600],
   [/^\/v2\/sports\/football\/leagues\/nfl\/events\/\d{1,12}\/competitions\/\d{1,12}\/competitors\/\d{1,4}\/roster\/\d{1,9}\/statistics\/0$/, 'https://sports.core.api.espn.com', 20],
+  [/^\/v2\/sports\/[a-z]+\/leagues\/[a-z0-9.-]+\/events\/\d{1,12}\/competitions\/\d{1,12}\/odds$/, 'https://sports.core.api.espn.com', 600],
   [/^\/apis\/v2\/sports\/[a-z]+\/[a-z-]+\/standings\?(level=3|group=\d{1,3})$/, 'https://site.api.espn.com', 900],
 ];
 export const target = p => { const r = OK.find(([re]) => re.test(p)); return r && { url: r[1] + p, ttl: r[2] }; };
