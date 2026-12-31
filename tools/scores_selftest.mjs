@@ -1,6 +1,8 @@
 // node tools/scores_selftest.mjs
 import assert from 'node:assert/strict';
-import { norm, teamView, result, top, keep, loadPrefs, sportsDay, ymd, colors, contrast, DEFAULTS, parsePlayer, hot, close, scoreboardPath, schedulePath, playerPath, LEAGUES } from '../site/scores/core.js';
+import { norm, teamView, result, top, keep, loadPrefs, sportsDay, ymd, colors, contrast, DEFAULTS, parsePlayer, hot, close, scoreboardPath, schedulePath, playerPath, LEAGUES , veil, isHidden, playerText, parseLine, canWatch, watchOn, watchNow, roots, alertsFor, normRace, linePath, racePath, standPath, newsPath, LG } from '../site/scores/core.js';
+import { okEndpoint, cleanPrefs, leaguesFor, nextLook, settle } from '../functions/api/scores-push.js';
+import { face, pick } from '../functions/api/scores-widget.js';
 import { target } from '../functions/api/scores.js';
 const now = Date.parse('2026-12-31T18:00Z'), H = 3600e3;
 const ev = (id, dt, state, h, a, x = {}) => ({ id, date: new Date(now + dt * H).toISOString(), competitions: [{ competitors: [['home', h], ['away', a]].map(([homeAway, [tid, score, rank = 99]]) => ({ homeAway, score, curatedRank: { current: rank }, winner: x.win === tid, team: { id: tid, shortDisplayName: 'T' + tid } })), status: { period: x.per || 0, displayClock: x.clock || '0:00', type: { state, completed: state === 'post' && !x.off, description: x.off, shortDetail: 'x' } }, notes: x.note ? [{ headline: x.note }] : [], broadcasts: x.tv ? [{ media: { shortName: x.tv } }] : [] }] });
@@ -27,13 +29,57 @@ p.hideTeams = [{ lg: 'cfb', id: '1b' }]; assert.ok(!keep(c('b', 1), p));
 assert.ok(close(G('9', -3, 'in', ['1', '20'], ['2', '24'], { per: 4 }))); assert.ok(!close(G('9', -3, 'in', ['1', '0'], ['2', '24'], { per: 4 })));
 assert.ok(hot([liveNow], now)); assert.ok(!hot([nxt], now));
 // prefs
-assert.deepEqual(loadPrefs('garbage{'), DEFAULTS); assert.equal(loadPrefs('{"order":["nba"]}').order.length, LEAGUES.length); assert.equal(loadPrefs('{"order":["nba"]}').order[0], 'nba');
+assert.deepEqual(loadPrefs('garbage{'), DEFAULTS); assert.equal(loadPrefs('{"order":["nba"]}').order.length, LEAGUES.length); 
 assert.equal(ymd(sportsDay(new Date(2027, 0, 1, 1, 30))), '20261231'); assert.equal(ymd(sportsDay(new Date(2027, 0, 1, 9))), '20270101');
 for (const x of [...DEFAULTS.teams, { color: 'ffcb05', alt: 'ffffff' }, { color: '', alt: '' }, { color: '888888' }]) { const k = colors(x); assert.ok(contrast(k.bg, k.ink) >= 4.5 && contrast(k.bg, k.hi) >= 4.5, x.color); }
-assert.equal(parsePlayer({ statistics: { labels: ['YDS', 'TD', 'INT', 'YDS', 'TD'], splits: [{ displayName: 'Regular Season', stats: ['2,075', '9', '8', '100', '1'] }] }, news: [] }).line, '2,075 yds, 9 TD, 8 INT');
-assert.deepEqual([parsePlayer({}).line, parsePlayer(null).head], ['', '']);
+// players
+const mc = parsePlayer({ athlete: { displayName: 'J.J. McCarthy', position: { abbreviation: 'QB' }, team: { id: '19' }, statsSummary: { statistics: [['YDS', '2,075'], ['TD', '9'], ['INT', '6']].map(([abbreviation, displayValue]) => ({ abbreviation, displayValue })) }, injuries: [{ status: 'Out', details: { type: 'Thumb' }, shortComment: '17-10 loss' }] } });
+assert.equal(mc.line, '2,075 yds, 9 TD, 6 INT'); assert.equal(playerText(nxt, mc), 'out, thumb'); assert.equal(playerText(liveNow, { ...mc, out: '' }, '3/4, 20 yds'), '3/4, 20 yds'); assert.equal(parsePlayer({}), null);
+const cat = (name, o) => ({ name, stats: Object.entries(o).map(([name, value]) => ({ name, value })) });
+assert.equal(parseLine({ splits: { categories: [cat('passing', { completions: 16, passingAttempts: 29, passingYards: 182, passingTouchdowns: 1 }), cat('rushing', { rushingAttempts: 2, rushingYards: 5 })] } }), '16/29, 182 yds, 1 TD');
+assert.equal(parseLine({ splits: { categories: [cat('rushing', { rushingAttempts: 19, rushingYards: 107 }), cat('receiving', { receptions: 2, receivingYards: 3 })] } }), '19 car, 107 yds; 2 rec, 3 yds'); assert.equal(parseLine(null), '');
+
+// hidden scores: nothing about the result survives, live or final, and both look identical
+const hp = loadPrefs(null); hp.spoil = ['nascar', 'nfl:19'];
+const mk = (st, x) => { const e = ev('77', -2, st, ['19', '41'], ['8', '39'], x); Object.assign(e.competitions[0], { situation: { downDistanceText: '3rd & 1', lastPlay: { text: 'TD SECRET' } }, headlines: [{ shortLinkText: 'SECRET win' }] }); e.links = [{ href: 'https://www.espn.com/nfl/recap/SECRET' }]; e.competitions[0].competitors.forEach(c => { c.linescores = [{ value: 41 }]; c.records = [{ type: 'total', summary: '9-6-1' }]; }); return norm(e, 'nfl'); };
+const A = JSON.stringify(veil(mk('in', { per: 4, clock: '1:00' }), hp)), B = JSON.stringify(veil(mk('post', { win: '19', per: 4 }), hp));
+assert.equal(A, B, 'live and final look the same when hidden'); assert.ok(!/41|39|SECRET|9-6|"win":true/.test(A), A);
+assert.equal(veil(nxt, hp).a.rec, ''); assert.equal(veil(nxt, hp).state, 'pre');
+hp.seen = ['77']; assert.equal(veil(mk('post', { win: '19' }), hp).h.score, '41', 'reveal works');
+hp.seen = []; assert.equal(playerText(veil(mk('in', {}), hp), mc, '20/20'), 'stats hidden');
+assert.equal(teamView([veil(G('88', -60, 'post', ['19', '3'], ['8', '0']), hp), nxt], [], t, now).main.id, '88', 'hidden game waits for me');
+assert.equal(isHidden(mk('in', {}), loadPrefs(null)), false); assert.ok(isHidden(mk('in', {}), { ...loadPrefs(null), veil: ['77'] }));
+const race = (dt, state, lap) => normRace({ id: 'r1', name: 'Daytona 500', date: new Date(now + dt * H).toISOString(), status: { period: lap, type: { state, completed: state === 'post', shortDetail: state === 'post' ? 'Final' : 'x' } }, competitions: [{ competitors: [{ order: 2, athlete: { displayName: 'Bee' } }, { order: 1, winner: true, athlete: { displayName: 'Ay' } }], broadcasts: [{ names: ['FOX'] }] }] });
+assert.deepEqual(race(-2, 'in', 90).order, ['Ay', 'Bee']);
+assert.equal(JSON.stringify(veil(race(-3, 'in', 90), hp)), JSON.stringify(veil(race(-3, 'post', 200), hp))); assert.ok(!/Ay|Bee|90/.test(JSON.stringify(veil(race(-3, 'in', 90), hp)).replace(/"t":\d+/, '')));
+assert.ok(loadPrefs('{"order":["mbb","cfb"]}').spoil.includes('nascar')); assert.equal(loadPrefs('{"order":["cfb","nfl","mbb","nba"]}').order[3], 'nascar', 'saved settings get NASCAR in the right spot');
+
+// alerts
+const ap = cleanPrefs(loadPrefs(null)), ids = (g, p = ap) => alertsFor([g], p, now).map(a => a.id);
+const T = (st, x, h = ['19', '20'], a = ['8', '24'], dt = -3) => G('9', dt, st, h, a, x);
+assert.deepEqual(ids(T('in', { per: 4, clock: '3:00' })), ['9:c']); assert.deepEqual(ids(T('post', { win: '8' })), ['9:f']); assert.deepEqual(ids(T('pre', {}, ['19', '0'], ['8', '0'], .1)), ['9:s']); assert.deepEqual(ids(T('pre', {}, ['19', '0'], ['8', '0'], 2)), []);
+const sp = { ...ap, spoil: ['nfl:19', 'nascar'] }; assert.deepEqual(ids(T('in', { per: 4, clock: '3:00' }), sp), []); assert.deepEqual(ids(T('post', { win: '8' }), sp), []);
+assert.deepEqual(ids(race(.1, 'pre', 0)), ['r1:s']); for (const st of ['in', 'post']) assert.ok(!/Ay|Bee/.test(JSON.stringify(alertsFor([race(-3, st, 9)], { ...ap, spoil: [] }, now))), 'races never alert a result');
+assert.deepEqual(ids(norm(ev('u', -2, 'in', ['1', '60', 3], ['2', '70'], { per: 2, clock: '4:00' }), 'mbb')), ['u:u']);
+assert.deepEqual(ids(norm(ev('u', -2, 'in', ['1', '60', 3], ['2', '70'], { per: 4, clock: '4:00' }), 'wbb')), [], 'hidden league stays quiet');
+const su = { sent: [] }; assert.equal(settle(su, 'nfl', [{ id: 'old' }], now), 0); assert.equal(settle(su, 'nfl', [{ id: 'old' }, { id: 'new' }], now), 1); assert.equal(settle(su, 'nfl', [{ id: 'new' }], now), 0); assert.deepEqual(su.box.map(x => x.id), ['new']);
+assert.equal(nextLook([liveNow], now), now + 120e3); assert.equal(nextLook([], now), now + 3600e3); assert.equal(nextLook([G('5', .5, 'pre', ['1', 0], ['2', 0])], now), now + 1200e3);
+assert.ok(okEndpoint('https://fcm.googleapis.com/fcm/send/x')); for (const e of ['http://fcm.googleapis.com/x', 'https://evil.com/fcm.googleapis.com', 'https://fcm.googleapis.com.evil.com/', '', null]) assert.ok(!okEndpoint(e));
+assert.deepEqual(leaguesFor([{ p: ap }]), ['cfb', 'nfl', 'mbb', 'nascar', 'wbb']); assert.doesNotThrow(() => cleanPrefs(null));
+
+// watching, rooting, widget
+const tv = (...tvs) => ({ tvs }); assert.ok(canWatch(tv('ESPN+'), [])); assert.ok(!canWatch(tv('ESPN+'), ['air'])); assert.ok(canWatch(tv('ABC', 'ESPN'), ['air'])); assert.ok(canWatch(tv('MysteryTV'), ['air'])); assert.ok(!canWatch(tv('Peacock'), ['cable']));
+assert.equal(watchNow([T('in', { per: 4, clock: '2:00' }), T('in', { per: 1 }, ['1', '0'], ['2', '30'])], []).why, 'Close game, late'); assert.equal(watchNow([T('in', { per: 2 }, ['1', '0'], ['2', '30'])], []), null); assert.equal(watchNow([veil(T('in', { per: 4 }), sp)], []), null);
+const wo = (x, svc = ['yttv', 'prime']) => watchOn({ state: 'in', t: now, ...x }, svc, now)?.name;
+assert.equal(wo(tv('ESPN+')), 'YouTube TV'); assert.equal(wo(tv('Prime Video')), 'Prime Video'); assert.equal(wo(tv('Peacock')), undefined); assert.equal(wo(tv('ESPN'), []), undefined); assert.equal(wo({ ...tv('FOX'), state: 'post' }), undefined);
+assert.equal(wo({ ...tv('FOX'), state: 'pre', t: now + H }), undefined); assert.equal(wo({ ...tv('FOX'), state: 'pre', t: now + H / 10 }), 'YouTube TV'); assert.equal(wo({ ...tv('FOX'), state: 'hid' }), 'YouTube TV');
+const S = (id, div, w, l, clinch = '') => ({ id, name: 'N' + id, div, w, l, clinch }), rows = [S('8', 'NFC North', 12, 3), S('3', 'NFC North', 12, 3), S('9', 'NFC North', 5, 10, 'e'), S('6', 'NFC East', 11, 4), S('2', 'AFC East', 12, 3)];
+const rg = roots(rows, [G('a', 5, 'pre', ['3', 0], ['2', 0]), G('b', 6, 'pre', ['6', 0], ['9', 0]), G('c', 6, 'pre', ['2', 0], ['9', 0]), G('d', 6, 'pre', ['8', 0], ['9', 0])], { lg: 'nfl', id: '8' }, now);
+assert.deepEqual(rg.map(x => [x.g.id, x.root.id]), [['a', '2'], ['b', '9']]);
+assert.equal(face({ g: liveNow, t }, now).big, '7-3'); assert.equal(face({ g: veil(liveNow, hp), t }, now).big, 'Hidden'); assert.equal(pick([{ g: nxt }, { g: liveNow }]).g, liveNow);
 // backup route accepts every address the app asks for, and nothing else
 for (const l of LEAGUES) for (const x of [0, 2, 3]) { assert.ok(target(scoreboardPath(l.id, '20261231'))); assert.ok(target(schedulePath({ lg: l.id, id: '130' }, x))); }
 assert.ok(target(playerPath({ id: '4433970' })));
+for (const x of [newsPath({ id: '1' }), linePath('401873155', '19', '4433970'), racePath('202702'), racePath('20270221'), standPath({ lg: 'nfl' }), standPath({ lg: 'mbb', conf: '7' })]) assert.ok(target(x), x);
 for (const x of ['', '//evil.com', '/apis/site/v2/sports/football/nfl/../../x', '/apis/site/v2/sports/football/nfl/scoreboard?dates=1&limit=300']) assert.equal(target(x), undefined);
 console.log('scores ok');

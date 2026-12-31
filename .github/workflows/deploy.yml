@@ -17,3 +17,9 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: bb563a99eb15bf1348a00fd7013134f7
+      # Once-a-minute timer for Scores alerts. Needs the token to also allow Account > Workers Scripts > Edit.
+      - run: npx --yes wrangler@3 deploy --config workers/scores-cron/wrangler.toml
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: bb563a99eb15bf1348a00fd7013134f7
