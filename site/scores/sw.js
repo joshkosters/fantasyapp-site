@@ -1,6 +1,6 @@
 // Scores: offline support. Network first for the page, cache fallback.
-const C = 'scores-v8';
-const CORE = ['/scores/', '/scores/core.js?v=8', '/scores/manifest.webmanifest', '/scores/icon-192.png?v=1', '/scores/sans.woff2', '/scores/cond.woff2'];
+const C = 'scores-v9';
+const CORE = ['/scores/', '/scores/core.js?v=8', '/scores/manifest.webmanifest', '/scores/icon-192.png?v=2', '/scores/sans.woff2', '/scores/cond.woff2'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(CORE)).catch(() => {})); });
 self.addEventListener('activate', e => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k.startsWith('scores-') && k !== C) await caches.delete(k);
@@ -32,7 +32,7 @@ self.addEventListener('push', e => e.waitUntil((async () => {
     const s = await self.registration.pushManager.getSubscription(), h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s.endpoint)));
     list = (await (await fetch('/api/scores-push?inbox=' + [...h.slice(0, 16)].map(b => b.toString(16).padStart(2, '0')).join(''), { cache: 'no-store' })).json()).alerts || [];
   } catch (err) {}
-  const base = { icon: '/scores/icon-192.png', badge: '/scores/icon-192.png' };
+  const base = { icon: '/scores/icon-192.png?v=2', badge: '/scores/badge.png' };
   if (!list.length) return self.registration.showNotification('Scores', { ...base, body: 'Something is happening in one of your games.', tag: 'scores' });
   for (const a of list) await self.registration.showNotification(a.title, { ...base, body: a.body, tag: a.id });
 })()));
