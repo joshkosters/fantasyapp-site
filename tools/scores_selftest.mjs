@@ -1,6 +1,6 @@
 // node tools/scores_selftest.mjs
 import assert from 'node:assert/strict';
-import { norm, teamView, result, top, keep, loadPrefs, sportsDay, ymd, colors, contrast, DEFAULTS, parsePlayer, hot, close, scoreboardPath, schedulePath, playerPath, LEAGUES , veil, idle, isHidden, playerText, parseLine, canWatch, watchOn, watchNow, roots, alertsFor, normRace, linePath, racePath, standPath, newsPath, LG } from '../site/scores/core.js';
+import { norm, teamView, result, top, keep, loadPrefs, sportsDay, ymd, colors, contrast, DEFAULTS, parsePlayer, hot, close, scoreboardPath, schedulePath, playerPath, ranked, LEAGUES , veil, idle, isHidden, playerText, parseLine, canWatch, watchOn, watchNow, roots, alertsFor, normRace, linePath, racePath, standPath, newsPath, LG } from '../site/scores/core.js';
 import { okEndpoint, cleanPrefs, leaguesFor, nextLook, settle } from '../functions/api/scores-push.js';
 import { face, pick } from '../functions/api/scores-widget.js';
 import { target } from '../functions/api/scores.js';
@@ -19,6 +19,14 @@ const v = teamView([old, nxt], [liveNow], t, now); assert.equal(v.main.state, 'i
 assert.equal(teamView([G('3', -5, 'post', ['19', '1'], ['8', '0'], { win: '19' }), nxt], [], t, now).main.id, '3', 'recent final stays up');
 assert.equal(teamView([old], [], t, now).main.id, '1'); assert.equal(teamView([], [], t, now).main, null);
 assert.equal(teamView([G('4', -3, 'post', ['19', '0'], ['8', '0'], { off: 'Canceled' }), nxt], [], t, now).main.id, '2', 'canceled game is skipped');
+// list order
+{ const R = (id, st, hr, ar, hrec = '5-5', arec = '5-5', lg = 'mbb', x = {}) => { const g = norm(ev(id, st === 'pre' ? 3 : -2, st, ['h' + id, '1', hr], ['a' + id, '0', ar], x), lg); g.h.rec = hrec; g.a.rec = arec; return g; };
+  const gs = [R('fin1', 'post', 1, 2), R('preUn', 'pre', 99, 99), R('liveUn', 'in', 99, 99), R('pre9', 'pre', 9, 99), R('live20', 'in', 20, 99), R('preMine', 'pre', 99, 99), R('liveMine', 'in', 99, 99), R('pre5v6', 'pre', 5, 6)];
+  assert.deepEqual(ranked(gs, g => /Mine/.test(g.id)).map(g => g.id), ['liveMine', 'live20', 'liveUn', 'preMine', 'fin1', 'pre5v6', 'pre9', 'preUn']);
+  const nf = [R('bad', 'pre', 99, 99, '2-13', '3-12', 'nfl'), R('good', 'pre', 99, 99, '13-2', '12-3', 'nfl'), R('mid', 'pre', 99, 99, '13-2', '3-12', 'nfl'), R('tie', 'pre', 99, 99, '8-6-1', '9-6', 'nfl')];
+  assert.deepEqual(ranked(nf).map(g => g.id), ['good', 'tie', 'mid', 'bad']);
+  const small = Array.from({ length: 6 }, (_, i) => R('s' + i, 'in', 99, 99)), t5 = top([...small, R('pre9', 'pre', 9, 99), R('zMine', 'pre', 99, 99)], 5, g => g.id === 'zMine').map(g => g.id);
+  assert.ok(t5.includes('pre9') && t5.includes('zMine')); assert.deepEqual(t5.slice(-2), ['zMine', 'pre9']); }
 // out of season
 const D1 = 24, idl = (...gs) => idle(teamView(gs, [], t, now), now), past = d => G('p' + d, -d * D1, 'post', ['19', '1'], ['8', '0'], { win: '19' }), soon = d => G('n' + d, d * D1, 'pre', ['19', '0'], ['8', '0']);
 assert.ok(idl(past(33))); assert.ok(!idl(past(20))); assert.ok(idl(past(33), soon(200))); assert.ok(!idl(past(33), soon(20))); assert.ok(!idl()); assert.ok(!idle(teamView([past(33)], [liveNow], t, now), now));

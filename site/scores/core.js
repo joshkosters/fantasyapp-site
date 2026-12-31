@@ -160,22 +160,27 @@ export const close = g => {
   return g.per >= 2 && diff <= 1 && parseInt(g.clock) >= 75;
 };
 const mins = g => { const [m, s] = g.clock.split(':'); return s === undefined ? 0 : +m; };
-export const weight = g => {
-  let w = 0;
+// How good the matchup is, ignoring the score: big-game notes, rankings, then both teams' records.
+// Records are eased toward .500 so a 1-0 team doesn't outrank a 12-2 one. A hidden record counts as average.
+const pct = rec => { const [w, l, t = 0] = String(rec || '').split('-').map(Number); return Number.isFinite(w) && Number.isFinite(l) ? (w + t / 2 + 2) / (w + l + t + 4) : .5; };
+export const quality = g => {
   if (g.race) return 50;
-  if (/playoff|championship|super bowl|final four/i.test(g.note)) w += 60; else if (g.note && FOOT(g)) w += 12;
-  for (const s of [g.h, g.a]) if (s.rank) w += 40 - s.rank;
-  if (g.h.rank && g.a.rank) w += 20;
-  if (g.state === 'in') w += 14; // below any ranked game, so tiny live games don't crowd them out
-  if (close(g)) w += 40;
-  if (/ABC|CBS|FOX|NBC|ESPN(?!\+)|TNT|Prime|Netflix|Peacock/i.test(g.tv)) w += 6;
-  if (g.off) w -= 60;
-  return w;
+  let q = (pct(g.h.rec) + pct(g.a.rec)) * 7;
+  if (/playoff|championship|super bowl|final four/i.test(g.note)) q += 60; else if (g.note && FOOT(g)) q += 12;
+  for (const s of [g.h, g.a]) if (s.rank) q += 40 - s.rank;
+  if (g.h.rank && g.a.rank) q += 20;
+  return g.off ? q - 100 : q;
 };
+// quality plus what's happening now. Used for Watch now and for choosing which games fit in a short list.
+export const weight = g => quality(g) + (g.state === 'in' ? 14 : 0) + (close(g) ? 40 : 0) + (/ABC|CBS|FOX|NBC|ESPN(?!\+)|TNT|Prime|Netflix|Peacock/i.test(g.tv) ? 6 : 0);
 // A hidden game sorts with live ones whether or not it has ended, so its position says nothing.
 const PHASE = { in: 0, hid: 0, pre: 1, post: 2 };
 export const inOrder = gs => [...gs].sort((a, b) => PHASE[a.state] - PHASE[b.state] || a.t - b.t || a.id.localeCompare(b.id));
-export const top = (gs, n) => inOrder([...gs].sort((a, b) => weight(b) - weight(a) || a.t - b.t).slice(0, n));
+// List order: live first, then everything else. In each group, games I follow come first, then the best matchups.
+const now1 = g => (g.state === 'in' || g.state === 'hid' ? 0 : 1);
+export const ranked = (gs, mine = () => false) => [...gs].sort((a, b) => now1(a) - now1(b) || mine(b) - mine(a) || quality(b) - quality(a) || a.t - b.t || a.id.localeCompare(b.id));
+// A short list keeps the most important games (so small live games can't push a ranked one out), in that same order.
+export const top = (gs, n, mine = () => false) => ranked([...gs].sort((a, b) => mine(b) - mine(a) || weight(b) - weight(a) || a.t - b.t).slice(0, n), mine);
 
 export const has = (g, t) => !g.race && g.lg === t.lg && (g.h.id === t.id || g.a.id === t.id);
 export const keep = (g, p) => !p.hideGames.some(x => x.id === g.id) && !p.hideTeams.some(t => has(g, t)) && !(LG[g.lg].ranked && p.rankedOnly.includes(g.lg) && !g.h.rank && !g.a.rank);
