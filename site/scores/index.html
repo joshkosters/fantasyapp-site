@@ -19,7 +19,8 @@ h1,h2,p{margin:0}button{font:inherit;color:inherit;background:none;border:0;padd
 svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .mute{color:var(--mute)}.n{font-family:Cond,sans-serif;font-variant-numeric:tabular-nums;font-weight:750;line-height:1}
 header{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:6px}
-header h1{flex:1;font:750 30px/1 Cond;text-align:center}header h1 button{min-height:48px;padding:0 10px;font:inherit}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.hb{min-height:44px;padding:0 14px;border-radius:12px;font:750 24px/1 Cond;color:var(--mute);white-space:nowrap}.hb[aria-current=page]{background:var(--ink);color:var(--bg)}.dn{flex:1;display:flex;align-items:center;justify-content:center}.dn .hb{min-width:92px;text-align:center}
 .ic{width:48px;height:48px;display:grid;place-items:center;border-radius:12px;flex:none}
 #stat{font-size:14px;color:var(--mute);text-align:center;min-height:20px;margin-bottom:8px}#stat.bad{color:var(--live);font-weight:650}
 /* pinned teams */
@@ -76,9 +77,13 @@ input[type=radio]{width:22px;height:22px;margin:0 12px 0 0;accent-color:var(--ac
 #toast{position:fixed;left:14px;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:612px;margin:auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:4px 6px 4px 16px;display:flex;justify-content:space-between;align-items:center;z-index:3}#toast[hidden]{display:none}#toast button{min-height:44px;padding:0 12px;font-weight:750;text-decoration:underline}
 </style></head><body>
 <header>
+<h1 class="vh">Scores</h1>
+<button class="hb" data-a="home" id="hm">Home</button>
+<div class="dn">
 <button class="ic" data-a="day" data-v="-1" aria-label="Previous day"><svg width="24" height="24" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
-<h1><button data-a="today" id="dt"></button></h1>
+<button class="hb" data-a="today" id="dt">Today</button>
 <button class="ic" data-a="day" data-v="1" aria-label="Next day"><svg width="24" height="24" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+</div>
 <button class="ic" data-a="set" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button>
 </header>
 <main><p id="stat" role="status"></p><div id="app"></div></main>
@@ -89,7 +94,7 @@ const $ = q => document.querySelector(q), app = $('#app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const load = k => { try { return localStorage.getItem(k); } catch { return null; } };
 const save = (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode or full: settings last for this visit */ } };
-let P = loadPrefs(load('scores_prefs')), off = 0, open = '', undo = null, toastT;
+let P = loadPrefs(load('scores_prefs')), off = 0, home = true, open = '', undo = null, toastT;
 let wall = LG[new URLSearchParams(location.search).get('board')] ? new URLSearchParams(location.search).get('board') : '';
 const more = new Set();
 const look = () => { document.documentElement.style.colorScheme = P.theme === 'auto' ? '' : P.theme; document.querySelectorAll('meta[name=theme-color]').forEach((m, i) => { m.content = (P.theme === 'auto' ? i : P.theme === 'dark') ? '#10151b' : '#edf0f3'; }); };
@@ -148,9 +153,9 @@ function tick() {
   if (document.hidden) return;
   const d = ymd(day()), td = today(); if (wall && !shown().includes(wall)) pullBoard(wall, d);
   P.teams.forEach(pullTeam);
-  shown().forEach(lg => LG[lg].race && !off ? pullRaces() : pullBoard(lg, d));
+  shown().forEach(lg => LG[lg].race && home ? pullRaces() : pullBoard(lg, d));
   if (P.players.length) {
-    if (!off) nflDays().forEach(x => pullBoard('nfl', x));
+    if (home) nflDays().forEach(x => pullBoard('nfl', x));
     for (const p of P.players) {
       pull('p|' + p.id, 30 * MIN, async () => parsePlayer(await get(playerPath(p))));
       const team = val('p|' + p.id)?.team, g = team && (raw('nfl', d) || []).find(g => g.state !== 'pre' && !g.off && !isHidden(g, P) && (g.h.id === team || g.a.id === team));
@@ -168,7 +173,7 @@ function tick() {
     if (plays(td)) pullBoard(lg, td); if (d !== td && plays(d)) pullBoard(lg, d);
   }
   // Football: walk forward to the next day that has games.
-  if (!off) for (const lg of shown().filter(l => LG[l].ahead || l === wall)) for (let i = 1; i <= 6; i++) {
+  if (home) for (const lg of shown().filter(l => LG[l].ahead || l === wall)) for (let i = 1; i <= 6; i++) {
     const x = ymd(addDays(day(), i)), c = D.get(`b|${lg}|${x}`); pullBoard(lg, x);
     if (!c?.v || c.v.length) break;
   }
@@ -259,7 +264,6 @@ let page = '';
 const teamName = t => t.name + (t.label ? ' ' + t.label.toLowerCase() : LG[t.lg].ranked ? ', ' + LG[t.lg].name.toLowerCase() : '');
 const viewOf = t => teamView(sched(t) || [], board(t.lg, today()) || [], t, Date.now());
 function drawTeam(t) {
-  $('#dt').textContent = 'Schedule';
   const c = D.get(tkey(t)), v = viewOf(t), col = colors(t), on = v.main && live(v.main) ? v.main : null, rec = v.past.at(-1) && result(v.past.at(-1), t).us.rec;
   const date = g => new Date(g.t).toLocaleDateString([], { weekday: 'short' }) + '<br>' + new Date(g.t).toLocaleDateString([], { month: 'short', day: 'numeric' });
   const li = g => { const r = result(g, t); return `<div class="sl"><span>${date(g)}</span>${img(r.them.logo)}<span><b>${r.at} ${rk(r.them)}${esc(r.them.name)}</b>${g.note ? `<small>${esc(g.note)}</small>` : ''}</span>${g.state === 'pre' ? `<span class="r"><strong>${time(g)}</strong>${esc(g.tv)}</span>` : g.state === 'hid' ? `<button class="link" data-a="reveal" data-v="${esc(g.id)}">Show score</button>` : `<span class="n"><i>${r.wl}</i>${esc(r.score)}</span>`}</div>`; };
@@ -270,40 +274,43 @@ function drawTeam(t) {
 }
 function drawWall() {
   let d = day(), gs = LG[wall].race ? races() : board(wall, ymd(d)) || [];
-  if (!off && !gs.length) for (let i = 1; i <= 6; i++) { const x = board(wall, ymd(addDays(day(), i))); if (x?.length) { gs = x; d = addDays(day(), i); break; } }
+  if (home && !gs.length) for (let i = 1; i <= 6; i++) { const x = board(wall, ymd(addDays(day(), i))); if (x?.length) { gs = x; d = addDays(day(), i); break; } }
   gs = gs.filter(g => follow(g) || keep(g, P)); if (!LG[wall].race) gs = ranked(gs, follow);
   const s = x => `<span class="s">${img(x.logo, 22)}<span class="tn">${rk(x)}${esc(x.name)}</span><span class="n">${esc(x.score)}</span></span>`;
-  $('#dt').textContent = d.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
-  return `<div class="sh"><h2>${esc(LG[wall].name)}</h2><button data-a="wall" data-v="">Back to all</button></div>${gs.length ? `<div class="bg">${gs.map(g => g.race ? raceRow(g) : `<div class="b${live(g) && g.red ? ' rz' : ''}"><div class="bs"><b class="${live(g) ? 'lv' : ''}">${g.state === 'pre' && !g.off ? time(g) : g.state === 'hid' ? 'Hidden' : esc(status(g))}</b><span>${live(g) && g.red ? 'Red zone' : esc(g.tvs?.[0] || '')}</span></div>${g.state === 'pre' ? [g.a, g.h].map(x => s({ ...x, score: '' })).join('') : s(g.a) + s(g.h)}${sub(g)}${lineOf(g)}${watchBtn(g, true)}</div>`).join('')}</div>` : '<p class="empty">No games this day.</p>'}`;
+  return `<div class="sh"><h2>${esc(LG[wall].name)}, ${d.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' })}</h2><button data-a="wall" data-v="">Back to all</button></div>${gs.length ? `<div class="bg">${gs.map(g => g.race ? raceRow(g) : `<div class="b${live(g) && g.red ? ' rz' : ''}"><div class="bs"><b class="${live(g) ? 'lv' : ''}">${g.state === 'pre' && !g.off ? time(g) : g.state === 'hid' ? 'Hidden' : esc(status(g))}</b><span>${live(g) && g.red ? 'Red zone' : esc(g.tvs?.[0] || '')}</span></div>${g.state === 'pre' ? [g.a, g.h].map(x => s({ ...x, score: '' })).join('') : s(g.a) + s(g.h)}${sub(g)}${lineOf(g)}${watchBtn(g, true)}</div>`).join('')}</div>` : '<p class="empty">No games this day.</p>'}`;
 }
 function draw() {
   $('main').className = wall ? 'bd' : '';
+  $('#dt').textContent = off === 0 ? 'Today' : off === 1 ? 'Tomorrow' : off === -1 ? 'Yesterday' : day().toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
+  for (const [id, on] of [['#hm', home && !page], ['#dt', !home && !page]]) on ? $(id).setAttribute('aria-current', 'page') : $(id).removeAttribute('aria-current');
   const pt = page && P.teams.find(t => 't' + t.lg + t.id === page);
   if (pt) { const h = drawTeam(pt); if (h !== draw.h) app.innerHTML = draw.h = h; return stat(); }
   if (wall) { const h = drawWall(); if (h !== draw.h) app.innerHTML = draw.h = h; return stat(); }
   const d = ymd(day()), mine = g => P.teams.some(t => has(g, t));
-  $('#dt').textContent = off === 0 ? 'Today' : off === 1 ? 'Tomorrow' : off === -1 ? 'Yesterday' : day().toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
   let h = '';
   const up = new Set();
-  if (!off) {
+  if (home) {
     h += `<div class="mine">${P.teams.filter(t => !val(tkey(t)) || !idle(viewOf(t), Date.now())).map(card).join('')}</div>`;
+  } else {
+    const ids = new Set(), gs = P.teams.flatMap(t => [...(board(t.lg, d) || []), ...(sched(t) || [])].filter(g => has(g, t) && ymd(sportsDay(g.t)) === d)).filter(g => !ids.has(g.id) && ids.add(g.id));
+    if (gs.length) h += `<section style="margin-top:8px"><div class="sh"><h2>My teams</h2></div><div class="gs">${ranked(gs, follow).map(g => row({ ...g, note: [P.teams.find(t => has(g, t)).label || LG[g.lg].name, g.note].filter(Boolean).join(', ') })).join('')}</div></section>`;
+  }
+  if (!off) { // the best live game, on Home and on Today
     const pool = shown().flatMap(lg => LG[lg].race ? [] : board(lg, d) || []).filter(g => !mine(g) && keep(g, P)), w = watchNow(pool, P.svc);
     if (w) { up.add(w.g.id); h += `<section class="wn"><p>Watch now: ${esc(w.why)}</p><div class="gs">${row(w.g)}</div></section>`; }
+  }
+  if (home) {
     // Each followed player's game this week, unless it's already on one of my team cards.
     const all = nfl(), pg = new Map();
     for (const p of P.players) { const id = val('p|' + p.id)?.team, g = id && all.find(g => (g.h.id === id || g.a.id === id) && !g.off); if (g && !mine(g) && !up.has(g.id)) pg.set(g.id, g); }
     if (pg.size) { for (const id of pg.keys()) up.add(id); h += `<section><div class="sh"><h2>Players I follow</h2></div>${byDay([...pg.values()])}</section>`; }
   }
-  else {
-    const ids = new Set(), gs = P.teams.flatMap(t => [...(board(t.lg, d) || []), ...(sched(t) || [])].filter(g => has(g, t) && ymd(sportsDay(g.t)) === d)).filter(g => !ids.has(g.id) && ids.add(g.id));
-    if (gs.length) h += `<section style="margin-top:8px"><div class="sh"><h2>My teams</h2></div><div class="gs">${ranked(gs, follow).map(row).join('')}</div></section>`;
-  }
   let any = false, wait = false;
   shown().forEach((lg, i) => {
-    const race = LG[lg].race && !off, c = D.get(race ? 'r' : `b|${lg}|${d}`), n = i < 3 ? 5 : 3; if (!c || (!c.v && !c.bad)) wait = true;
-    const gs = (race ? races() : hide(c?.v) || []).filter(g => !mine(g) && !up.has(g.id) && keep(g, P));
+    const race = LG[lg].race && home, c = D.get(race ? 'r' : `b|${lg}|${d}`), n = i < 3 ? 5 : 3; if (!c || (!c.v && !c.bad)) wait = true;
+    const gs = (race ? races() : hide(c?.v) || []).filter(g => !mine(g) && !up.has(g.id) && keep(g, P) && (home || !g.race || ymd(sportsDay(g.t)) === d));
     let nx = '';
-    if (!off && LG[lg].ahead) for (let k = 1; k <= 6; k++) {
+    if (home && LG[lg].ahead) for (let k = 1; k <= 6; k++) {
       const dd = addDays(day(), k), fg = (board(lg, ymd(dd)) || []).filter(g => !mine(g) && !up.has(g.id) && keep(g, P));
       if (fg.length) { nx = `<h3>${k === 1 ? 'Tomorrow' : dd.toLocaleDateString([], { weekday: 'long', month: 'short', day: 'numeric' })}</h3>${list(fg, i < 3 ? 4 : 3, lg + 'next')}`; break; }
     }
@@ -318,7 +325,7 @@ function draw() {
   stat();
 }
 function stat() {
-  const d = ymd(day()), cs = (wall ? [wall] : shown()).map(l => D.get(LG[l].race && !off ? 'r' : `b|${l}|${d}`)).filter(Boolean), good = cs.filter(c => c.at), bad = cs.filter(c => c.bad), el = $('#stat');
+  const d = ymd(day()), cs = (wall ? [wall] : shown()).map(l => D.get(LG[l].race && home ? 'r' : `b|${l}|${d}`)).filter(Boolean), good = cs.filter(c => c.at), bad = cs.filter(c => c.bad), el = $('#stat');
   const at = Math.max(0, ...good.map(c => c.at)), clock = new Date(at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   el.className = bad.length ? 'bad' : '';
   const tx = bad.length ? (bad.length === cs.length ? "Can't reach ESPN" : "Some leagues didn't load") + (at ? `. Last update ${clock}` : '') + '. Retrying.' : at ? `Updated ${clock}` : 'Loading scores';
@@ -385,7 +392,8 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-a]'); if (!b) return;
   const { a, v } = b.dataset, was = JSON.stringify(P), [id, tid] = (v || '').split('|');
   const g = ['follow', 'hidet', 'hideg'].includes(a) && find(id), s = g && (g.h.id === tid ? g.h : g.a);
-  if (a === 'day' || a === 'today') { page = ''; off = a === 'day' ? off + +v : 0; open = ''; more.clear(); scrollTo(0, 0); draw(); tick(); return; }
+  if (a === 'home') { home = true; off = 0; page = wall = open = ''; more.clear(); history.replaceState(null, '', './'); scrollTo(0, 0); draw(); return tick(); }
+  if (a === 'day' || a === 'today') { page = ''; home = false; off = a === 'day' ? off + +v : 0; open = ''; more.clear(); scrollTo(0, 0); draw(); tick(); return; }
   if (a === 'open') { open = open === v ? '' : v; draw(); return tick(); }
   if (a === 'more') { more.has(v) ? more.delete(v) : more.add(v); return draw(); }
   if (a === 'set') { sheet(); return $('#dlg').showModal(); }
