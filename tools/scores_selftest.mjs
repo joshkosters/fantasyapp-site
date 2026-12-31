@@ -1,6 +1,6 @@
 // node tools/scores_selftest.mjs
 import assert from 'node:assert/strict';
-import { norm, teamView, result, top, keep, loadPrefs, sportsDay, ymd, colors, contrast, DEFAULTS, parsePlayer, hot, close, scoreboardPath, schedulePath, playerPath, LEAGUES , veil, isHidden, playerText, parseLine, canWatch, watchOn, watchNow, roots, alertsFor, normRace, linePath, racePath, standPath, newsPath, LG } from '../site/scores/core.js';
+import { norm, teamView, result, top, keep, loadPrefs, sportsDay, ymd, colors, contrast, DEFAULTS, parsePlayer, hot, close, scoreboardPath, schedulePath, playerPath, LEAGUES , veil, idle, isHidden, playerText, parseLine, canWatch, watchOn, watchNow, roots, alertsFor, normRace, linePath, racePath, standPath, newsPath, LG } from '../site/scores/core.js';
 import { okEndpoint, cleanPrefs, leaguesFor, nextLook, settle } from '../functions/api/scores-push.js';
 import { face, pick } from '../functions/api/scores-widget.js';
 import { target } from '../functions/api/scores.js';
@@ -19,6 +19,9 @@ const v = teamView([old, nxt], [liveNow], t, now); assert.equal(v.main.state, 'i
 assert.equal(teamView([G('3', -5, 'post', ['19', '1'], ['8', '0'], { win: '19' }), nxt], [], t, now).main.id, '3', 'recent final stays up');
 assert.equal(teamView([old], [], t, now).main.id, '1'); assert.equal(teamView([], [], t, now).main, null);
 assert.equal(teamView([G('4', -3, 'post', ['19', '0'], ['8', '0'], { off: 'Canceled' }), nxt], [], t, now).main.id, '2', 'canceled game is skipped');
+// out of season
+const D1 = 24, idl = (...gs) => idle(teamView(gs, [], t, now), now), past = d => G('p' + d, -d * D1, 'post', ['19', '1'], ['8', '0'], { win: '19' }), soon = d => G('n' + d, d * D1, 'pre', ['19', '0'], ['8', '0']);
+assert.ok(idl(past(33))); assert.ok(!idl(past(20))); assert.ok(idl(past(33), soon(200))); assert.ok(!idl(past(33), soon(20))); assert.ok(!idl()); assert.ok(!idle(teamView([past(33)], [liveNow], t, now), now));
 // picks
 const c = (id, r, note) => norm(ev(id, 1, 'pre', ['1' + id, '0', r], ['2' + id, '0'], { note }), 'cfb');
 assert.deepEqual(top([c('a', 99), c('b', 1), c('d', 99, 'College Football Playoff Quarterfinal'), c('e', 20)], 2).map(g => g.id).sort(), ['b', 'd']);

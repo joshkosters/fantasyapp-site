@@ -193,6 +193,8 @@ export const teamView = (sched, board, t, now) => {
   const last = past.filter(g => g.done).at(-1), fresh = last && now - last.t < 18 * 3600e3 && !(next[0] && next[0].t - now < 6 * 3600e3);
   return { main: on || hid || (fresh ? last : next[0]) || last || null, past, next };
 };
+// Out of season: nothing played in three weeks and nothing coming in the next three. The card leaves the front page.
+export const idle = (v, now) => { const w = 21 * 864e5, last = v.past.at(-1), next = v.next[0]; return !!v.main && !live(v.main) && !(last && now - last.t < w) && !(next && next.t - now < w); };
 export const result = (g, t) => {
   const us = g.h.id === t.id ? g.h : g.a, them = us === g.h ? g.a : g.h;
   return { us, them, at: us === g.h ? 'vs' : g.neutral ? 'vs' : 'at', wl: us.win || (!them.win && +us.score > +them.score) ? 'W' : them.win || +us.score < +them.score ? 'L' : 'T', score: `${us.score}-${them.score}` };

@@ -61,6 +61,9 @@ a{color:var(--act)}.g .pl{grid-column:1/-1;font-size:15px;line-height:1.3;margin
 .b{background:var(--row);border-radius:12px;padding:9px 12px 10px;width:100%;align-self:start}.b .bs{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute);margin-bottom:4px;white-space:nowrap}.b .bs b{color:var(--ink);font-weight:650}.b .bs b.lv{color:var(--live)}
 .b .s{grid-template-columns:22px 1fr auto;gap:8px}.b .s img{width:22px;height:22px}.b.rz{background:var(--live);color:var(--bg)}.b.rz .bs,.b.rz .bs b,.b.rz .bs b.lv,.b.rz .rk{color:inherit}
 @media(min-width:1400px){.bg{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.b{zoom:1.35}}
+.sl{display:grid;grid-template-columns:62px 26px 1fr auto;gap:4px 10px;align-items:center;min-height:52px;padding:7px 14px}.sl+.sl{border-top:1px solid var(--line)}.sl img{width:26px;height:26px;object-fit:contain}.sl>:first-child{color:var(--mute);font-size:14px;line-height:1.25}.sl b{font-weight:600}.sl small{display:block;font-size:14px;color:var(--mute);line-height:1.25}.sl .n{font-size:24px;text-align:right}.sl .n i{font-style:normal;color:var(--mute);margin-right:5px}.sl .r{text-align:right;font-size:14px;color:var(--mute);line-height:1.3}.sl .r strong{display:block;font-size:16px;font-weight:650;color:var(--ink)}
+.th{color:var(--i);background:var(--c);border-radius:14px;padding:14px;display:flex;align-items:center;gap:12px}.th img{width:44px;height:44px}.th h2{flex:1}.th h2 span{font-weight:500;display:block;font:500 15px/1.3 Sans}.th button{min-height:44px;padding:0 4px;font-weight:650}
+.o .tl{flex:1;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:600}.o .tl small{font-size:14px;font-weight:500;color:var(--mute)}
 /* settings */
 dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:640px;max-height:88dvh;border-radius:20px 20px 0 0;background:var(--bg);color:var(--ink);overscroll-behavior:contain}dialog::backdrop{background:#0009}
 .dh{position:sticky;top:0;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:10px 8px 6px 16px;z-index:1}.db{padding:0 14px calc(30px + env(safe-area-inset-bottom))}.db h3{font-size:16px;color:var(--ink);margin:20px 0 6px}
@@ -75,12 +78,12 @@ input[type=checkbox]{appearance:none;width:46px;height:28px;border-radius:14px;b
 <button class="ic" data-a="day" data-v="-1" aria-label="Previous day"><svg width="24" height="24" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
 <h1><button data-a="today" id="dt"></button></h1>
 <button class="ic" data-a="day" data-v="1" aria-label="Next day"><svg width="24" height="24" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
-<button class="ic" data-a="set" aria-label="Settings"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button>
+<button class="ic" data-a="set" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button>
 </header>
 <main><p id="stat" role="status"></p><div id="app"></div></main>
-<dialog id="dlg" aria-label="Settings"></dialog><div id="toast" role="status" hidden></div>
+<dialog id="dlg" aria-label="Menu"></dialog><div id="toast" role="status" hidden></div>
 <script type="module">
-import { LG, SERVICES, loadPrefs, scoreboardPath, schedulePath, playerPath, newsPath, linePath, racePath, standPath, ymd, addDays, sportsDay, parse, parsePlayer, parseNews, parseLine, parseStand, playerText, inOrder, top, has, keep, live, hot, close, teamView, result, colors, veil, isHidden, spoilKey, canWatch, watchOn, watchNow, roots } from './core.js?v=3';
+import { LG, SERVICES, loadPrefs, scoreboardPath, schedulePath, playerPath, newsPath, linePath, racePath, standPath, ymd, addDays, sportsDay, parse, parsePlayer, parseNews, parseLine, parseStand, playerText, inOrder, top, has, keep, live, hot, close, teamView, idle, result, colors, veil, isHidden, spoilKey, canWatch, watchOn, watchNow, roots } from './core.js?v=4';
 const $ = q => document.querySelector(q), app = $('#app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const load = k => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -219,7 +222,7 @@ function card(t) {
   const nm = `<span class="nm">${esc(t.name)}${t.label ? ` <span>${esc(t.label)}</span>` : ''}</span>`;
   const v = teamView(sched(t) || [], board(t.lg, today()) || [], t, Date.now()), g = v.main;
   if (!g) return `<div class="t" ${sty}><button disabled>${img(t.logo, 38)}<span>${nm}<br><span class="sb">${!c || (!c.v && !c.bad) ? 'Loading schedule' : c.bad ? "Couldn't load schedule" : 'No games listed'}</span></span></button></div>`;
-  const r = result(g, t), body = on ? detail(g, guide(t) + plan(v, t, g)) : '', pline = sub(g);
+  const r = result(g, t), body = on ? detail(g, guide(t) + plan(v, t, g) + `<div class="ac"><button data-a="team" data-v="${esc(key)}">All scores and schedule</button></div>`) : '', pline = sub(g);
   const btn = `data-a="open" data-v="${esc(key)}" aria-expanded="${on}"`;
   if (live(g)) return `<div class="t live" ${sty}><button ${btn}><span class="st"><span>${esc(t.label || LG[t.lg].name)}</span><span>${esc(status(g))}</span></span>
     <span class="bug">${[g.a, g.h].map(s => `${img(s.id === t.id ? t.logo : s.logo, 34)}<b class="${s.id === t.id ? 'us' : ''}">${s.rank ? s.rank + ' ' : ''}${esc(s.name)}</b><span class="n ${s.id === t.id ? 'us' : ''}">${esc(s.score)}</span>`).join('')}</span>
@@ -240,6 +243,19 @@ function list(gs, n, key) {
   const all = more.has(key), s = all ? inOrder(gs) : top(gs, n);
   return `<div class="gs">${s.map(row).join('')}${gs.length > n ? `<button class="more" data-a="more" data-v="${key}">${all ? 'Show fewer' : `Show all ${gs.length} games`}</button>` : ''}</div>`;
 }
+let page = '';
+const teamName = t => t.name + (t.label ? ' ' + t.label.toLowerCase() : LG[t.lg].ranked ? ', ' + LG[t.lg].name.toLowerCase() : '');
+const viewOf = t => teamView(sched(t) || [], board(t.lg, today()) || [], t, Date.now());
+function drawTeam(t) {
+  $('#dt').textContent = 'Schedule';
+  const c = D.get(tkey(t)), v = viewOf(t), col = colors(t), on = v.main && live(v.main) ? v.main : null, rec = v.past.at(-1) && result(v.past.at(-1), t).us.rec;
+  const date = g => new Date(g.t).toLocaleDateString([], { weekday: 'short' }) + '<br>' + new Date(g.t).toLocaleDateString([], { month: 'short', day: 'numeric' });
+  const li = g => { const r = result(g, t); return `<div class="sl"><span>${date(g)}</span>${img(r.them.logo)}<span><b>${r.at} ${rk(r.them)}${esc(r.them.name)}</b>${g.note ? `<small>${esc(g.note)}</small>` : ''}</span>${g.state === 'pre' ? `<span class="r"><strong>${time(g)}</strong>${esc(g.tv)}</span>` : g.state === 'hid' ? `<button class="link" data-a="reveal" data-v="${esc(g.id)}">Show score</button>` : `<span class="n"><i>${r.wl}</i>${esc(r.score)}</span>`}</div>`; };
+  const sec = (h, gs) => gs.length ? `<section><h2>${h}</h2><div class="gs" style="margin-top:8px">${gs.map(li).join('')}</div></section>` : '';
+  return `<div class="th" style="--c:#${col.bg};--i:#${col.ink}">${img(t.logo, 44)}<h2>${esc(t.name)}<span>${esc([t.label || LG[t.lg].name, rec].filter(Boolean).join(', '))}</span></h2><button data-a="back">Back</button></div>
+    ${on ? `<section><h2>On now</h2><div class="gs" style="margin-top:8px">${row(on)}</div></section>` : ''}${sec('Coming up', v.next)}${sec('Past scores', [...v.past].reverse())}
+    ${v.next.length || !c?.v ? '' : '<p class="empty">No upcoming games listed yet. They\'ll show here once ESPN has the schedule.</p>'}${c?.v ? '' : `<p class="empty">${c?.bad ? "Couldn't load the schedule. Retrying." : 'Loading schedule'}</p>`}`;
+}
 function drawWall() {
   let d = day(), gs = LG[wall].race ? races() : board(wall, ymd(d)) || [];
   if (!off && !gs.length) for (let i = 1; i <= 6; i++) { const x = board(wall, ymd(addDays(day(), i))); if (x?.length) { gs = x; d = addDays(day(), i); break; } }
@@ -251,13 +267,15 @@ function drawWall() {
 }
 function draw() {
   $('main').className = wall ? 'bd' : '';
+  const pt = page && P.teams.find(t => 't' + t.lg + t.id === page);
+  if (pt) { const h = drawTeam(pt); if (h !== draw.h) app.innerHTML = draw.h = h; return stat(); }
   if (wall) { const h = drawWall(); if (h !== draw.h) app.innerHTML = draw.h = h; return stat(); }
   const d = ymd(day()), mine = g => P.teams.some(t => has(g, t));
   $('#dt').textContent = off === 0 ? 'Today' : off === 1 ? 'Tomorrow' : off === -1 ? 'Yesterday' : day().toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
   let h = '';
   const up = new Set();
   if (!off) {
-    h += `<div class="mine">${P.teams.map(card).join('')}</div>`;
+    h += `<div class="mine">${P.teams.filter(t => !val(tkey(t)) || !idle(viewOf(t), Date.now())).map(card).join('')}</div>`;
     const pool = shown().flatMap(lg => LG[lg].race ? [] : board(lg, d) || []).filter(g => !mine(g) && keep(g, P)), w = watchNow(pool, P.svc);
     if (w) { up.add(w.g.id); h += `<section class="wn"><p>Watch now: ${esc(w.why)}</p><div class="gs">${row(w.g)}</div></section>`; }
     // Each followed player's game this week, unless it's already on one of my team cards.
@@ -298,11 +316,12 @@ function stat() {
 const ar = (a, v, dis, l, up) => `<button class="ic" data-a="${a}" data-v="${v}" ${dis ? 'disabled' : ''} aria-label="Move ${esc(l)} ${up ? 'up' : 'down'}"><svg width="22" height="22" viewBox="0 0 24 24"><path d="${up ? 'm6 15 6-6 6 6' : 'm6 9 6 6 6-6'}"/></svg></button>`;
 const sw = (a, v, on, l) => `<label><span>${esc(l)}</span><input type="checkbox" role="switch" data-a="${a}" data-v="${v}" ${on ? 'checked' : ''}></label>`;
 function sheet() {
-  const f = document.activeElement?.dataset, y = $('#dlg').scrollTop, tn = t => t.name + (t.label ? ' ' + t.label.toLowerCase() : LG[t.lg].ranked ? ', ' + LG[t.lg].name.toLowerCase() : '');
+  const f = document.activeElement?.dataset, y = $('#dlg').scrollTop, tn = teamName;
   const box = (k, name, note, body) => `<details data-k="${k}" ${secs.has(k) ? 'open' : ''}><summary>${name}<span>${esc(note)}</span></summary><div>${body}</div></details>`, gs = x => `<div class="gs">${x}</div>`, o = x => `<div class="o">${x}</div>`;
   const rm = (a, v, l, t = 'Remove') => `<button class="link" data-a="${a}" data-v="${v}" aria-label="${t} ${esc(l)}">${t}</button>`, A = P.alerts;
-  $('#dlg').innerHTML = `<div class="dh"><h2>Settings</h2><button class="link" data-a="done">Done</button></div><div class="db">
-  ${box('teams', 'My teams', P.teams.length, gs(P.teams.map((t, i) => o(`<span>${esc(tn(t))}</span>${ar('tm', i + '|-1', !i, tn(t), 1)}${ar('tm', i + '|1', i === P.teams.length - 1, tn(t))}${rm('unf', i, tn(t))}`)).join('')) + '<p class="h">To add a team, tap one of its games and choose Follow.</p>')}
+  $('#dlg').innerHTML = `<div class="dh"><h2>Menu</h2><button class="link" data-a="done">Done</button></div><div class="db">
+  <h3>My teams</h3>${gs(P.teams.map(t => o(`<button class="tl" data-a="team" data-v="${esc('t' + t.lg + t.id)}"><span>${esc(tn(t))}</span><small>${val(tkey(t)) && idle(viewOf(t), Date.now()) ? 'Out of season' : ''}</small></button><span class="ic" style="flex:none" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>`)).join(''))}<h3>Settings</h3>
+  ${box('teams', 'Team order', '', gs(P.teams.map((t, i) => o(`<span>${esc(tn(t))}</span>${ar('tm', i + '|-1', !i, tn(t), 1)}${ar('tm', i + '|1', i === P.teams.length - 1, tn(t))}${rm('unf', i, tn(t))}`)).join('')) + '<p class="h">To add a team, tap one of its games and choose Follow. A team leaves the front page after three weeks without a game, and comes back when one is close.</p>')}
   ${box('players', 'Players I follow', P.players.map(p => p.name).join(', '), gs(P.players.map((p, i) => o(`<span>${esc(p.name)}</span>${rm('unp', i, p.name)}`)).join('')) + `<p class="h"><label for="ps">Add an NFL player</label></p><input id="ps" type="search" placeholder="Player name" autocomplete="off"><div id="pr"></div>`)}
   ${box('spoil', 'Hide scores until I look', P.spoil.length ? P.spoil.length + ' on' : 'Off', '<p class="h">Scores, results, records and stats stay hidden until you tap the game and choose Show. Alerts won\'t give them away either.</p>' + gs([...P.teams.map(t => [spoilKey(t), tn(t)]), ...P.order.map(l => [l, 'All ' + LG[l].name])].map(([k, n]) => o(sw('sp', k, P.spoil.includes(k), n))).join('')))}
   ${box('leagues', 'Leagues and order', P.order.length - P.hideLg.length + ' showing', gs(P.order.map((l, i) => o(`${sw('lg', l, !P.hideLg.includes(l), LG[l].name)}${ar('lm', i + '|-1', !i, LG[l].name, 1)}${ar('lm', i + '|1', i === P.order.length - 1, LG[l].name)}`) + (LG[l].ranked && !P.hideLg.includes(l) ? `<div class="o sub">${sw('rk', l, P.rankedOnly.includes(l), 'Ranked teams only')}</div>` : '')).join('')))}
@@ -354,11 +373,13 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-a]'); if (!b) return;
   const { a, v } = b.dataset, was = JSON.stringify(P), [id, tid] = (v || '').split('|');
   const g = ['follow', 'hidet', 'hideg'].includes(a) && find(id), s = g && (g.h.id === tid ? g.h : g.a);
-  if (a === 'day' || a === 'today') { off = a === 'day' ? off + +v : 0; open = ''; more.clear(); scrollTo(0, 0); draw(); tick(); return; }
+  if (a === 'day' || a === 'today') { page = ''; off = a === 'day' ? off + +v : 0; open = ''; more.clear(); scrollTo(0, 0); draw(); tick(); return; }
   if (a === 'open') { open = open === v ? '' : v; draw(); return tick(); }
   if (a === 'more') { more.has(v) ? more.delete(v) : more.add(v); return draw(); }
   if (a === 'set') { sheet(); return $('#dlg').showModal(); }
   if (a === 'done') return $('#dlg').close();
+  if (a === 'team') { if (!page) history.pushState({ team: 1 }, ''); page = v; open = ''; $('#dlg').close(); scrollTo(0, 0); draw(); return tick(); }
+  if (a === 'back') return history.back();
   if (a === 'wall') { wall = v; open = ''; history.replaceState(null, '', v ? '?board=' + v : './'); scrollTo(0, 0); draw(); return tick(); }
   if (a === 'push') return turnOn(); if (a === 'unpush') return turnOff();
   if (a === 'wlink') { const u = `${location.origin}/api/scores-widget?t=${P.teams.map(t => t.lg + '.' + t.id).join(',')}${P.spoil.length ? '&h=' + P.spoil.map(k => k.replace(':', '.')).join(',') : ''}`; navigator.clipboard?.writeText(u).then(() => { b.textContent = 'Copied'; }, () => { b.textContent = u; }); return; }
@@ -381,6 +402,7 @@ document.addEventListener('click', e => {
 document.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.style.visibility = 'hidden'; }, true);
 const keepCache = () => { const td = today(); save('scores_cache2', JSON.stringify([...D].filter(([k, c]) => c.v && (!k.startsWith('b|') || k.endsWith(td)) && !/^(st|n)\|/.test(k)).map(([k, c]) => [k, c.v, c.at]))); };
 document.addEventListener('visibilitychange', () => document.hidden ? keepCache() : (draw(), tick()));
+addEventListener('popstate', () => { page = ''; open = ''; scrollTo(0, 0); draw(); });
 addEventListener('pagehide', keepCache); addEventListener('online', tick);
 setInterval(tick, 5000); setInterval(draw, 60e3); draw(); tick();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
