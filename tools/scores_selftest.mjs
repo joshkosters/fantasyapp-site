@@ -22,7 +22,9 @@ assert.equal(teamView([G('4', -3, 'post', ['19', '0'], ['8', '0'], { off: 'Cance
 // list order
 { const R = (id, st, hr, ar, hrec = '5-5', arec = '5-5', lg = 'mbb', x = {}) => { const g = norm(ev(id, st === 'pre' ? 3 : -2, st, ['h' + id, '1', hr], ['a' + id, '0', ar], x), lg); g.h.rec = hrec; g.a.rec = arec; return g; };
   const gs = [R('fin1', 'post', 1, 2), R('preUn', 'pre', 99, 99), R('liveUn', 'in', 99, 99), R('pre9', 'pre', 9, 99), R('live20', 'in', 20, 99), R('preMine', 'pre', 99, 99), R('liveMine', 'in', 99, 99), R('pre5v6', 'pre', 5, 6)];
-  assert.deepEqual(ranked(gs, g => /Mine/.test(g.id)).map(g => g.id), ['liveMine', 'live20', 'liveUn', 'preMine', 'fin1', 'pre5v6', 'pre9', 'preUn']);
+  assert.deepEqual(ranked(gs, g => /Mine/.test(g.id)).map(g => g.id), ['liveMine', 'live20', 'liveUn', 'preMine', 'pre5v6', 'pre9', 'preUn', 'fin1']);
+  const at = (id, min, rank) => { const g = R(id, 'pre', rank, 99); g.t = Date.parse('2026-12-31T17:00Z') + min * 60e3; return g; };
+  assert.deepEqual(ranked([at('late1', 240, 1), at('noonUn', 0, 99), at('1230r5', 30, 5), at('noon20', 0, 20)]).map(g => g.id), ['1230r5', 'noon20', 'noonUn', 'late1']);
   const nf = [R('bad', 'pre', 99, 99, '2-13', '3-12', 'nfl'), R('good', 'pre', 99, 99, '13-2', '12-3', 'nfl'), R('mid', 'pre', 99, 99, '13-2', '3-12', 'nfl'), R('tie', 'pre', 99, 99, '8-6-1', '9-6', 'nfl')];
   assert.deepEqual(ranked(nf).map(g => g.id), ['good', 'tie', 'mid', 'bad']);
   const small = Array.from({ length: 6 }, (_, i) => R('s' + i, 'in', 99, 99)), t5 = top([...small, R('pre9', 'pre', 9, 99), R('zMine', 'pre', 99, 99)], 5, g => g.id === 'zMine').map(g => g.id);

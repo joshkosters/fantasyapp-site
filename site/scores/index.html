@@ -83,7 +83,7 @@ input[type=checkbox]{appearance:none;width:46px;height:28px;border-radius:14px;b
 <main><p id="stat" role="status"></p><div id="app"></div></main>
 <dialog id="dlg" aria-label="Menu"></dialog><div id="toast" role="status" hidden></div>
 <script type="module">
-import { LG, SERVICES, loadPrefs, scoreboardPath, schedulePath, playerPath, newsPath, linePath, racePath, standPath, ymd, addDays, sportsDay, parse, parsePlayer, parseNews, parseLine, parseStand, playerText, inOrder, ranked, top, has, keep, live, hot, teamView, idle, result, colors, veil, isHidden, spoilKey, canWatch, watchOn, watchNow, roots } from './core.js?v=5';
+import { LG, SERVICES, loadPrefs, scoreboardPath, schedulePath, playerPath, newsPath, linePath, racePath, standPath, ymd, addDays, sportsDay, parse, parsePlayer, parseNews, parseLine, parseStand, playerText, inOrder, ranked, top, has, keep, live, hot, teamView, idle, result, colors, veil, isHidden, spoilKey, canWatch, watchOn, watchNow, roots } from './core.js?v=6';
 const $ = q => document.querySelector(q), app = $('#app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const load = k => { try { return localStorage.getItem(k); } catch { return null; } };
