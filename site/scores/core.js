@@ -91,11 +91,11 @@ const mins = g => { const [m, s] = g.clock.split(':'); return s === undefined ? 
 export const weight = g => {
   let w = 0;
   if (/playoff|championship|super bowl|final four/i.test(g.note)) w += 60; else if (g.note && FOOT(g)) w += 12;
-  for (const s of [g.h, g.a]) if (s.rank) w += 30 - s.rank;
+  for (const s of [g.h, g.a]) if (s.rank) w += 40 - s.rank;
   if (g.h.rank && g.a.rank) w += 20;
-  if (g.state === 'in') w += 40;
+  if (g.state === 'in') w += 14; // below any ranked game, so tiny live games don't crowd them out
   if (close(g)) w += 40;
-  if (/ABC|CBS|FOX|NBC|ESPN|TNT|Prime|Netflix|Peacock/i.test(g.tv)) w += 6;
+  if (/ABC|CBS|FOX|NBC|ESPN(?!\+)|TNT|Prime|Netflix|Peacock/i.test(g.tv)) w += 6;
   if (g.off) w -= 60;
   return w;
 };

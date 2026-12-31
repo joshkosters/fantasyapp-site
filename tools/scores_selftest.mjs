@@ -20,6 +20,8 @@ assert.equal(teamView([G('4', -3, 'post', ['19', '0'], ['8', '0'], { off: 'Cance
 // picks
 const c = (id, r, note) => norm(ev(id, 1, 'pre', ['1' + id, '0', r], ['2' + id, '0'], { note }), 'cfb');
 assert.deepEqual(top([c('a', 99), c('b', 1), c('d', 99, 'College Football Playoff Quarterfinal'), c('e', 20)], 2).map(g => g.id).sort(), ['b', 'd']);
+const live0 = norm(ev('l', -1, 'in', ['7', '9'], ['8', '7'], { per: 1, clock: '15:00' }), 'mbb'), rankd = norm(ev('r', 5, 'pre', ['9', '0'], ['5', '0', 25]), 'mbb');
+assert.equal(top([live0, rankd], 1)[0].id, 'r', 'ranked beats a random live game');
 const p = loadPrefs(null); assert.ok(keep(c('a', 99), p)); p.rankedOnly = ['cfb']; assert.ok(!keep(c('a', 99), p)); assert.ok(keep(c('b', 1), p));
 p.hideTeams = [{ lg: 'cfb', id: '1b' }]; assert.ok(!keep(c('b', 1), p));
 assert.ok(close(G('9', -3, 'in', ['1', '20'], ['2', '24'], { per: 4 }))); assert.ok(!close(G('9', -3, 'in', ['1', '0'], ['2', '24'], { per: 4 })));

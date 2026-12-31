@@ -69,7 +69,7 @@ input[type=checkbox]{appearance:none;width:46px;height:28px;border-radius:14px;b
 <main><p id="stat" role="status"></p><div id="app"></div></main>
 <dialog id="dlg" aria-label="Settings"></dialog><div id="toast" role="status" hidden></div>
 <script type="module">
-import { LG, loadPrefs, scoreboardPath, schedulePath, playerPath, ymd, addDays, sportsDay, parse, parsePlayer, inOrder, top, has, keep, live, hot, teamView, result, colors } from './core.js?v=1';
+import { LG, loadPrefs, scoreboardPath, schedulePath, playerPath, ymd, addDays, sportsDay, parse, parsePlayer, inOrder, top, has, keep, live, hot, teamView, result, colors } from './core.js?v=2';
 const $ = q => document.querySelector(q), app = $('#app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const load = k => { try { return localStorage.getItem(k); } catch { return null; } };
