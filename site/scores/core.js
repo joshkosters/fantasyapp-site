@@ -145,9 +145,9 @@ export const SERVICES = [
   ['yttv', 'YouTube TV', /^(ABC|CBS|FOX|NBC|CW|The CW|ION|ESPN.*|SECN\+?|SEC Network\+?|ACCNX?|ACC Network|BTN|Big Ten Network|FS1|FS2|TNT|TBS|truTV|USA|USA Net|USA Network|CBSSN|CBS Sports Network|NFL Net|NFL Network|NBA TV|NBCSN|GOLF|Golf Channel)$/i, 'https://tv.youtube.com/', 'com.google.android.apps.youtube.unplugged'],
   ['air', 'Antenna or locals (ABC, CBS, FOX, NBC)', /^(ABC|CBS|FOX|NBC|CW|The CW|ION)$/i],
   ['cable', 'Cable or another live TV service', /^(ABC|CBS|FOX|NBC|CW|The CW|ESPN|ESPN2|ESPNU|ESPNEWS|SECN|ACCN|ACC Network|SEC Network|BTN|Big Ten Network|FS1|FS2|TNT|TBS|truTV|USA|USA Net|USA Network|CBSSN|NFL Net|NFL Network|NBA TV|NHL Net|NHL Network|MLB Net|MLBN|NBCSN|GOLF)$/i],
-  ['espn', 'ESPN app (ESPN+, Unlimited)', /^(ESPN\+|ESPN\+.*|ESPN Unlimited|ESPN|ESPN2|ESPNU|SECN\+?|ACCNX|ACCN)$/i],
-  ['peacock', 'Peacock', /peacock/i], ['paramount', 'Paramount+', /paramount/i], ['prime', 'Prime Video', /prime/i, 'https://app.primevideo.com/', 'com.amazon.avod.thirdpartyclient'], ['hbo', 'HBO Max', /max|^tnt$|^tbs$|^trutv$/i],
-  ['netflix', 'Netflix', /netflix/i], ['apple', 'Apple TV', /apple/i], ['foxone', 'Fox One', /^(fox|fs1|fs2|btn|big ten network|fox one)$/i], ['flo', 'FloSports', /flo/i], ['b1g', 'B1G+', /b1g/i],
+  ['espn', 'ESPN app (ESPN+, Unlimited)', /^(ESPN\+|ESPN\+.*|ESPN Unlimited|ESPN|ESPN2|ESPNU|SECN\+?|ACCNX|ACCN)$/i, 'https://www.espn.com/watch/', 'com.espn.score_center'],
+  ['peacock', 'Peacock', /peacock/i, 'https://www.peacocktv.com/', 'com.peacocktv.peacockandroid'], ['paramount', 'Paramount+', /paramount/i, 'https://www.paramountplus.com/', 'com.cbs.app'], ['prime', 'Prime Video', /prime/i, 'https://app.primevideo.com/', 'com.amazon.avod.thirdpartyclient'], ['hbo', 'HBO Max', /max|^tnt$|^tbs$|^trutv$/i, 'https://play.hbomax.com/', 'com.wbd.stream'],
+  ['netflix', 'Netflix', /netflix/i, 'https://www.netflix.com/', 'com.netflix.mediaclient'], ['apple', 'Apple TV', /apple/i, 'https://tv.apple.com/'], ['foxone', 'Fox One', /^(fox|fs1|fs2|btn|big ten network|fox one)$/i, 'https://www.fox.com/'], ['flo', 'FloSports', /flo/i, 'https://www.flosports.tv/'], ['b1g', 'B1G+', /b1g/i, 'https://www.bigtenplus.com/'],
 ];
 // false only when I've picked services and every listed channel is outside them. Unknown channels are left alone.
 export const canWatch = (g, svc) => !svc.length || !g.tvs?.length || g.tvs.some(n => svc.some(id => SERVICES.find(s => s[0] === id)?.[2].test(n))) || !g.tvs.some(n => SERVICES.some(s => s[2].test(n)));
@@ -222,7 +222,7 @@ export const colors = t => {
 export const watchOn = (g, svc, now) => {
   if (g.off || g.state === 'post' || (g.state === 'pre' && (g.tbd || g.t > now + 15 * 60e3))) return null;
   const s = SERVICES.find(([id, , re, url]) => url && svc.includes(id) && (g.tvs || []).some(n => re.test(n)));
-  return s ? { name: s[1], url: s[3], app: s[4], on: g.tvs.find(n => s[2].test(n)) } : null;
+  return s ? { name: s[1].split(' (')[0], url: s[3], app: s[4], on: g.tvs.find(n => s[2].test(n)) } : null;
 };
 // The one game most worth turning on: live, not hidden, on something I have.
 export const late = g => FOOT(g) || g.lg === 'nba' || g.lg === 'wbb' || g.lg === 'wnba' ? g.per >= 4 : g.lg === 'mbb' ? g.per >= 2 && mins(g) <= 10 : g.lg === 'nhl' ? g.per >= 3 : g.lg === 'mlb' ? g.per >= 8 : false;
