@@ -72,7 +72,7 @@ dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:640px;max-heig
 .o{display:flex;align-items:center;min-height:52px;padding:2px 4px 2px 14px;gap:4px}.o+.o{border-top:1px solid var(--line)}.o>span:first-child,.o>label{flex:1}.o label{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;cursor:pointer}
 .o.sub{padding-left:30px}details{border-bottom:1px solid var(--line)}summary{min-height:54px;display:flex;align-items:center;justify-content:space-between;font-weight:650;cursor:pointer;list-style:none;padding:0 4px;gap:12px}summary::-webkit-details-marker{display:none}summary span{color:var(--mute);font-weight:500;font-size:14px;text-align:right}details>div:last-child{padding-bottom:16px}
 .db .h{font-size:14px;color:var(--mute);margin:8px 2px}.db input[type=search]{width:100%;min-height:48px;font:inherit;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--row);color:var(--ink)}
-.bt{display:block;width:100%;min-height:48px;text-align:center;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:650;margin-top:8px}.o button:disabled{opacity:.28}
+.bt.alt{background:none;color:var(--ink);border:1px solid var(--line)}.ac2 .h:empty{display:none}.o small{font-size:14px}.bt{display:block;width:100%;min-height:48px;text-align:center;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:650;margin-top:8px}.o button:disabled{opacity:.28}
 input[type=radio]{width:22px;height:22px;margin:0 12px 0 0;accent-color:var(--act)}input[type=checkbox]{appearance:none;width:46px;height:28px;border-radius:14px;background:var(--mute);position:relative;flex:none;margin:0 8px 0 0;cursor:pointer}input[type=checkbox]:checked{background:var(--act)}input[type=checkbox]::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:var(--row);top:3px;left:3px}input[type=checkbox]:checked::after{left:21px}
 #toast{position:fixed;left:14px;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:612px;margin:auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:4px 6px 4px 16px;display:flex;justify-content:space-between;align-items:center;z-index:3}#toast[hidden]{display:none}#toast button{min-height:44px;padding:0 12px;font-weight:750;text-decoration:underline}
 </style></head><body>
@@ -94,14 +94,14 @@ const $ = q => document.querySelector(q), app = $('#app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const load = k => { try { return localStorage.getItem(k); } catch { return null; } };
 const save = (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode or full: settings last for this visit */ } };
-let P = loadPrefs(load('scores_prefs')), off = 0, home = true, open = '', undo = null, toastT;
+let P = loadPrefs(load('scores_prefs')), off = 0, home = true, open = '', who = null, undo = null, toastT;
 let wall = LG[new URLSearchParams(location.search).get('board')] ? new URLSearchParams(location.search).get('board') : '';
 const more = new Set();
 const look = () => { document.documentElement.style.colorScheme = P.theme === 'auto' ? '' : P.theme; document.querySelectorAll('meta[name=theme-color]').forEach((m, i) => { m.content = (P.theme === 'auto' ? i : P.theme === 'dark') ? '#10151b' : '#edf0f3'; }); };
 look();
 // data key -> { v: parsed, at: last good load, tried, bad }
 const D = new Map(); try { for (const [k, v, at] of JSON.parse(load('scores_cache2')) || []) D.set(k, { v, at, tried: 0 }); } catch { /* no cache yet */ }
-const prefs = () => { save('scores_prefs', JSON.stringify(P)); syncAlerts(); };
+const prefs = () => { save('scores_prefs', JSON.stringify(P)); syncAlerts(); queueSend(); };
 const day = () => addDays(sportsDay(Date.now()), off), today = () => ymd(sportsDay(Date.now()));
 const tkey = t => `t|${t.lg}|${t.id}`, val = k => D.get(k)?.v;
 // raw() is only for deciding what to fetch. Everything drawn comes from board(), sched() and races(), which hide scores.
@@ -130,7 +130,12 @@ async function pull(key, every, fn) {
   busy.delete(key); draw(); tick(); // tick again: this answer may decide what to load next
 }
 const FAST = 20e3, MIN = 60e3;
-const pullBoard = (lg, d) => { const b = raw(lg, d); return pull(`b|${lg}|${d}`, b && hot(b, Date.now()) ? FAST : d === today() ? 5 * MIN : 20 * MIN, async () => parse(await get(LG[lg].race ? racePath(d) : scoreboardPath(lg, d)), lg)); };
+const pullBoard = (lg, d) => { const b = raw(lg, d); return pull(`b|${lg}|${d}`, b && hot(b, Date.now()) ? FAST : d === today() ? 5 * MIN : 20 * MIN, async () => {
+  const gs = parse(await get(LG[lg].race ? racePath(d) : scoreboardPath(lg, d)), lg);
+  // A team added by search has no conference yet; its next listed game tells us (used by the rooting guide and alerts).
+  for (const t of P.teams) if (t.lg === lg && LG[lg].ranked && !t.conf) { const g = gs.find(g => has(g, t)), c = g && (g.h.id === t.id ? g.h : g.a).conf; if (c) { t.conf = c; prefs(); } }
+  return gs;
+}); };
 // NASCAR: load months until one has an upcoming race. While a race is on, refresh only that day.
 const pullRaces = () => { const now = Date.now(), old = val('r'), on = old && hot(old, now); return pull('r', on ? FAST : 30 * MIN, async () => {
   if (on) { const fresh = parse(await get(racePath(today())), 'nascar'), ids = new Set(fresh.map(g => g.id)); return [...old.filter(g => !ids.has(g.id)), ...fresh]; }
@@ -290,7 +295,7 @@ function draw() {
   let h = '';
   const up = new Set();
   if (home) {
-    h += `<div class="mine">${P.teams.filter(t => !val(tkey(t)) || !idle(viewOf(t), Date.now())).map(card).join('')}</div>`;
+    h += `<div class="mine">${P.teams.filter(t => !val(tkey(t)) || !idle(viewOf(t), Date.now())).map(card).join('')}</div>${P.teams.length ? '' : '<div class="gs"><p class="empty">Pick the teams you follow and they\'ll stay up here.<button class="bt" data-a="pick">Pick my teams</button></p></div>'}`;
   } else {
     const ids = new Set(), gs = P.teams.flatMap(t => [...(board(t.lg, d) || []), ...(sched(t) || [])].filter(g => has(g, t) && ymd(sportsDay(g.t)) === d)).filter(g => !ids.has(g.id) && ids.add(g.id));
     if (gs.length) h += `<section style="margin-top:8px"><div class="sh"><h2>My teams</h2></div><div class="gs">${ranked(gs, follow).map(g => row({ ...g, note: [P.teams.find(t => has(g, t)).label || LG[g.lg].name, g.note].filter(Boolean).join(', ') })).join('')}</div></section>`;
@@ -338,8 +343,9 @@ function sheet() {
   const box = (k, name, note, body) => `<details data-k="${k}" ${secs.has(k) ? 'open' : ''}><summary>${name}<span>${esc(note)}</span></summary><div>${body}</div></details>`, gs = x => `<div class="gs">${x}</div>`, o = x => `<div class="o">${x}</div>`;
   const rm = (a, v, l, t = 'Remove') => `<button class="link" data-a="${a}" data-v="${v}" aria-label="${t} ${esc(l)}">${t}</button>`, A = P.alerts;
   $('#dlg').innerHTML = `<div class="dh"><h2>Menu</h2><button class="link" data-a="done">Done</button></div><div class="db">
-  <h3>My teams</h3>${gs(P.teams.map(t => o(`<button class="tl" data-a="team" data-v="${esc('t' + t.lg + t.id)}"><span>${esc(tn(t))}</span><small>${val(tkey(t)) && idle(viewOf(t), Date.now()) ? 'Out of season' : ''}</small></button><span class="ic" style="flex:none" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>`)).join(''))}<h3>Settings</h3>
-  ${box('teams', 'Team order', '', gs(P.teams.map((t, i) => o(`<span>${esc(tn(t))}</span>${ar('tm', i + '|-1', !i, tn(t), 1)}${ar('tm', i + '|1', i === P.teams.length - 1, tn(t))}${rm('unf', i, tn(t))}`)).join('')) + '<p class="h">To add a team, tap one of its games and choose Follow. A team leaves the front page after three weeks without a game, and comes back when one is close.</p>')}
+  <div class="ac2">${asking ? `<p><b>Welcome, ${esc(who.name)}.</b> This is your first time here. How do you want to start?</p><button class="bt" data-a="gnew">Pick my own teams</button><button class="bt alt" data-a="gkeep">Keep the setup on this device</button>` : who ? `<div class="gs"><div class="o"><span><b>${esc(who.name)}</b><br><small class="mute">${esc(who.email)}</small></span><button class="link" data-a="gout">Sign out</button></div></div>` : '<button class="bt" data-a="gin">Sign in with Google</button><p class="h">Saves your teams and settings to your own profile, on any device you use.</p>'}<p class="h" role="status">${esc(acctMsg)}</p></div>
+  <h3>My teams</h3>${gs(P.teams.map(t => o(`<button class="tl" data-a="team" data-v="${esc('t' + t.lg + t.id)}"><span>${esc(tn(t))}</span><small>${val(tkey(t)) && idle(viewOf(t), Date.now()) ? 'Out of season' : ''}</small></button><span class="ic" style="flex:none" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>`)).join('') || '<p class="empty">No teams yet.</p>')}<h3>Settings</h3>
+  ${box('teams', 'Add or reorder teams', '', '<p class="h"><label for="ts">Find a team</label></p><input id="ts" type="search" placeholder="Team or school" autocomplete="off"><div id="tr" style="margin-bottom:12px"></div>' + gs(P.teams.map((t, i) => o(`<span>${esc(tn(t))}</span>${ar('tm', i + '|-1', !i, tn(t), 1)}${ar('tm', i + '|1', i === P.teams.length - 1, tn(t))}${rm('unf', i, tn(t))}`)).join('')) + '<p class="h">You can also tap any game and choose Follow. A team leaves the front page after three weeks without a game, and comes back when one is close.</p>')}
   ${box('svc', 'My streaming services', P.svc.length ? SERVICES.filter(x => P.svc.includes(x[0])).map(x => x[1].split(' (')[0]).join(', ') : 'Not set', '<p class="h">Pick what you have. Live games on those get a Watch button, and Watch now only picks from them.</p>' + gs(SERVICES.map(([k, n]) => o(sw('sv', k, P.svc.includes(k), n))).join('')))}
   ${box('players', 'Players I follow', P.players.map(p => p.name).join(', '), gs(P.players.map((p, i) => o(`<span>${esc(p.name)}</span>${rm('unp', i, p.name)}`)).join('')) + `<p class="h"><label for="ps">Add an NFL player</label></p><input id="ps" type="search" placeholder="Player name" autocomplete="off"><div id="pr"></div>`)}
   ${box('spoil', 'Hide scores until I look', P.spoil.length ? P.spoil.length + ' on' : 'Off', '<p class="h">Scores, results, records and stats stay hidden until you tap the game and choose Show. Alerts won\'t give them away either.</p>' + gs([...P.teams.map(t => [spoilKey(t), tn(t)]), ...P.order.map(l => [l, 'All ' + LG[l].name])].map(([k, n]) => o(sw('sp', k, P.spoil.includes(k), n))).join('')))}
@@ -352,19 +358,81 @@ function sheet() {
 }
 const secs = new Set();
 document.addEventListener('toggle', e => { const k = e.target.dataset?.k; if (k) e.target.open ? secs.add(k) : secs.delete(k); }, true);
-let findT; document.addEventListener('input', e => { if (e.target.id !== 'ps') return; clearTimeout(findT); findT = setTimeout(async () => {
-  const q = e.target.value.trim(), el = $('#pr'); if (!el) return; if (q.length < 3) { el.innerHTML = ''; return; }
+const mkTeam = (lg, s) => ({ lg, id: s.id, name: s.name, label: LG[lg].ranked ? LG[lg].name.replace(/college /i, '').replace(/^./, c => c.toUpperCase()) : '', color: s.color, alt: s.alt, conf: s.conf, logo: s.logo.replace('/500/', '/500-dark/') });
+let found = [];
+const lookup = async (type, q) => (await (await fetch(`https://site.web.api.espn.com/apis/common/v3/search?region=us&lang=en&limit=20&type=${type}&query=` + encodeURIComponent(q), { signal: AbortSignal.timeout(9000) })).json()).items || [];
+let findT; document.addEventListener('input', e => { const team = e.target.id === 'ts'; if (!team && e.target.id !== 'ps') return; clearTimeout(findT); findT = setTimeout(async () => {
+  const q = e.target.value.trim(), el = $(team ? '#tr' : '#pr'); if (!el) return; if (q.length < 3) { el.innerHTML = ''; return; }
+  const list = rows => rows.length ? `<div class="gs" style="margin-top:8px">${rows.map(([n, a, v]) => `<div class="o"><span>${esc(n)}</span><button class="link" data-a="${a}" data-v="${esc(v)}">Follow</button></div>`).join('')}</div>` : `<p class="h">No ${team ? 'teams' : 'NFL players'} found.</p>`;
   try {
-    const r = await (await fetch('https://site.web.api.espn.com/apis/common/v3/search?region=us&lang=en&limit=8&type=player&query=' + encodeURIComponent(q), { signal: AbortSignal.timeout(9000) })).json();
-    const hit = (r.items || []).filter(x => x.league === 'nfl' && !P.players.some(p => p.id === x.id));
-    el.innerHTML = hit.length ? `<div class="gs" style="margin-top:8px">${hit.map(x => `<div class="o"><span>${esc(x.displayName)}</span><button class="link" data-a="addp" data-v="${esc(x.id)}|${esc(x.displayName)}">Follow</button></div>`).join('')}</div>` : '<p class="h">No NFL players found.</p>';
+    const items = await lookup(team ? 'team' : 'player', q); if (e.target.value.trim() !== q) return;
+    if (team) {
+      found = items.map(x => { const l = Object.values(LG).find(l => !l.race && l.path === x.sport + '/' + x.league); return l && mkTeam(l.id, { id: String(x.id), name: (l.ranked ? x.location : x.sport === 'soccer' ? x.displayName : x.name) || x.displayName, color: x.color || '', alt: x.alternateColor || '', logo: x.logos?.[0]?.href || '' }); }).filter(t => t && !P.teams.some(p => p.lg === t.lg && p.id === t.id));
+      el.innerHTML = list(found.map((t, i) => [`${t.name}, ${LG[t.lg].name}`, 'addt', i]));
+    } else el.innerHTML = list(items.filter(x => x.league === 'nfl' && !P.players.some(p => p.id === x.id)).map(x => [x.displayName, 'addp', x.id + '|' + x.displayName]));
   } catch { el.innerHTML = '<p class="h">Search didn\'t load. Try again.</p>'; }
 }, 350); });
+/* ---------- Profiles ----------
+   Google sign-in through Firebase (project fantasyapp-io). One private document per person holds their settings.
+   Without signing in, settings stay on this device exactly as before. */
+const FB = { apiKey: 'AIzaSyDdnswvuiieByPB8mg5NURVt9P5CZDTra8', authDomain: 'fantasyapp-io.firebaseapp.com', projectId: 'fantasyapp-io', appId: '1:1067031376837:web:a96cd4f38ed8aa1869d1ac' };
+let authP, asking = false, acctMsg = '', sendT; try { who = JSON.parse(load('scores_who')); } catch { who = null; }
+const tag = src => new Promise((ok, no) => { const el = Object.assign(document.createElement('script'), { src, onload: ok, onerror: no }); document.head.append(el); });
+const auth = () => authP ||= (async () => {
+  for (const f of ['app', 'auth']) await tag(`https://www.gstatic.com/firebasejs/10.12.5/firebase-${f}-compat.js`);
+  firebase.initializeApp(FB); await new Promise(r => { const off = firebase.auth().onAuthStateChanged(() => { off(); r(); }); }); return firebase.auth();
+})().catch(e => { authP = null; throw e; });
+const cloud = async body => {
+  const u = (await auth()).currentUser; if (!u) throw Error('signed out');
+  const r = await fetch(`https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents/scores_users/${u.uid}`, { method: body ? 'PATCH' : 'GET', headers: { authorization: 'Bearer ' + await u.getIdToken(), ...(body && { 'content-type': 'application/json' }) }, body, signal: AbortSignal.timeout(12000) });
+  if (r.status === 404 && !body) return null; if (!r.ok) throw Error('profile ' + r.status);
+  return body ? true : (await r.json()).fields?.v?.stringValue || null;
+};
+const acct = m => { acctMsg = m; if ($('#dlg').open) sheet(); };
+const use = raw => { P = loadPrefs(raw); save('scores_prefs', JSON.stringify(P)); look(); open = ''; draw(); tick(); syncAlerts(); if ($('#dlg').open) sheet(); };
+async function send() {
+  const v = JSON.stringify(P), id = who?.uid; if (!id || asking) return;
+  try { await cloud(JSON.stringify({ fields: { v: { stringValue: v } } })); if (who?.uid === id && v === JSON.stringify(P)) save('scores_dirty', ''); if (acctMsg) acct(''); } catch { acct("Your last change hasn't saved to your profile yet. It'll retry when you reopen the app."); }
+}
+const queueSend = () => { if (!who || asking) return; save('scores_dirty', '1'); clearTimeout(sendT); sendT = setTimeout(send, 1200); };
+// Changes made here but not saved yet win; otherwise take what's in the profile, which may have changed on another device.
+async function pullProfile() {
+  if (!who || asking) return;
+  try {
+    if ((await auth()).currentUser?.uid !== who.uid) { acct('Your sign-in expired. Sign in again to keep your devices in sync.'); return; }
+    if (load('scores_dirty')) return send();
+    const v = await cloud(); if (load('scores_dirty')) return; if (!v) { asking = true; return acct(''); } if (v !== JSON.stringify(P)) use(v);
+  } catch { /* offline: this device's copy keeps working */ }
+}
+async function signIn() {
+  acct('');
+  try {
+    const a = await auth(), g = new firebase.auth.GoogleAuthProvider(); g.setCustomParameters({ prompt: 'select_account' });
+    const { user } = await a.signInWithPopup(g), v = await cloud();
+    if (!who) save('scores_guest', JSON.stringify(P)); // put back on sign-out, so one person's setup never leaks into another's
+    who = { uid: user.uid, name: user.displayName || user.email, email: user.email }; save('scores_who', JSON.stringify(who)); save('scores_dirty', '');
+    asking = !v; v ? use(v) : sheet();
+  } catch (e) {
+    if (/popup-closed|cancelled-popup/.test(e?.code)) return;
+    if (!who && authP) (await auth().catch(() => null))?.signOut();
+    acct(e?.code === 'auth/popup-blocked' ? 'Your browser blocked the sign-in window. Allow pop-ups for fantasyapp.io and try again.' : "Sign-in didn't finish. Try again.");
+  }
+}
+function choose(keepMine) {
+  asking = false; if (!keepMine) { use(JSON.stringify({ teams: [], players: [], spoil: [], svc: [], hideLg: [] })); secs.add('teams'); }
+  queueSend(); sheet(); if (!keepMine) $('#ts')?.focus();
+}
+async function signOut() {
+  clearTimeout(sendT); if (load('scores_dirty') && !asking) await send();
+  if (load('scores_dirty') && !asking) return acct("Your last change hasn't saved yet. Get back online, then sign out.");
+  try { await (await auth()).signOut(); } catch { return acct("Couldn't sign out. Try again."); }
+  who = null; asking = false; save('scores_who', ''); save('scores_dirty', ''); use(load('scores_guest'));
+}
 /* ---------- Alerts ---------- */
 let pushOn = load('scores_push') === '1', pushMsg = '', syncT;
 const say = m => { pushMsg = m; if ($('#dlg').open) sheet(); };
 const post = b => fetch('/api/scores-push', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) });
-const slim = () => ({ teams: P.teams.map(t => ({ lg: t.lg, id: t.id })), hideLg: P.hideLg, hideTeams: P.hideTeams.map(t => ({ lg: t.lg, id: t.id })), hideGames: P.hideGames.map(g => ({ id: g.id })), rankedOnly: P.rankedOnly, spoil: P.spoil, veil: P.veil, seen: P.seen, alerts: P.alerts });
+const slim = () => ({ teams: P.teams.map(t => ({ lg: t.lg, id: t.id, conf: t.conf })), hideLg: P.hideLg, hideTeams: P.hideTeams.map(t => ({ lg: t.lg, id: t.id })), hideGames: P.hideGames.map(g => ({ id: g.id })), rankedOnly: P.rankedOnly, spoil: P.spoil, veil: P.veil, seen: P.seen, alerts: P.alerts });
 const mySub = async () => (await navigator.serviceWorker?.getRegistration('/scores/'))?.pushManager?.getSubscription();
 function syncAlerts() { if (!pushOn) return; clearTimeout(syncT); syncT = setTimeout(async () => { try { const s = await mySub(); if (s) await post({ endpoint: s.endpoint, prefs: slim() }); } catch { /* sent again on the next change */ } }, 1500); }
 async function turnOn() {
@@ -396,7 +464,7 @@ document.addEventListener('click', e => {
   if (a === 'day' || a === 'today') { page = ''; home = false; off = a === 'day' ? off + +v : 0; open = ''; more.clear(); scrollTo(0, 0); draw(); tick(); return; }
   if (a === 'open') { open = open === v ? '' : v; draw(); return tick(); }
   if (a === 'more') { more.has(v) ? more.delete(v) : more.add(v); return draw(); }
-  if (a === 'set') { sheet(); return $('#dlg').showModal(); }
+  if (a === 'set') { if (!who) auth().catch(() => {}); /* ready before the tap, or the browser blocks the window */ sheet(); return $('#dlg').showModal(); }
   if (a === 'done') return $('#dlg').close();
   if (a === 'team') { if (!page) history.pushState({ team: 1 }, ''); page = v; open = ''; $('#dlg').close(); scrollTo(0, 0); draw(); return tick(); }
   if (a === 'back') return history.back();
@@ -409,22 +477,25 @@ document.addEventListener('click', e => {
   if (a === 'sp') { P.spoil = flip(P.spoil, v, b.checked);
     // Games that ended a while ago stay visible: hiding is for what's coming, not results already seen.
     if (b.checked) P.seen = [...new Set([...P.seen, ...[...D.values()].flatMap(c => Array.isArray(c.v) ? c.v : []).filter(x => x.done && x.t < Date.now() - DAY / 2 && isHidden(x, P)).map(x => x.id)])].slice(-150); } if (a === 'al') P.alerts[v] = b.checked; if (a === 'sv') P.svc = flip(P.svc, v, b.checked);
-  if (a === 'unp') P.players.splice(+v, 1); if (a === 'addp') P.players.push({ id, name: tid.split(' ').slice(1).join(' ') || tid });
+  if (a === 'unp') P.players.splice(+v, 1); if (a === 'addp') { P.players.push({ id, name: tid.split(' ').slice(1).join(' ') || tid }); }
   if (a === 'undo') { P = loadPrefs(undo); look(); $('#toast').hidden = true; }
   if (a === 'hidel') { P.hideLg = flip(P.hideLg, v, true); toast(`${LG[v].name} hidden`, was); }
   if (a === 'hideg' && g) { P.hideGames = [...P.hideGames.filter(x => x.t > Date.now() - 7 * 864e5), { id, t: g.t, name: `${g.a.name} at ${g.h.name}` }]; open = ''; toast('Game hidden', was); }
   if (a === 'hidet' && g) { P.hideTeams.push({ lg: g.lg, id: s.id, name: s.name }); open = ''; toast(`${s.name} games hidden`, was); }
-  if (a === 'follow' && g) { P.teams.push({ lg: g.lg, id: s.id, name: s.name, label: LG[g.lg].ranked ? LG[g.lg].name.replace(/college /, '') : '', color: s.color, alt: s.alt, conf: s.conf, logo: s.logo.replace('/500/', '/500-dark/') }); P.hideTeams = P.hideTeams.filter(t => !(t.lg === g.lg && t.id === s.id)); open = ''; toast(`Following ${s.name}`, was); }
+  if (a === 'follow' && g) { P.teams.push(mkTeam(g.lg, s)); P.hideTeams = P.hideTeams.filter(t => !(t.lg === g.lg && t.id === s.id)); open = ''; toast(`Following ${s.name}`, was); }
+  if (a === 'addt') { P.teams.push(found[+v]); b.textContent = 'Added'; b.disabled = true; }
+  if (a === 'pick') { secs.add('teams'); sheet(); $('#dlg').showModal(); return $('#ts').focus(); }
+  if (a === 'gin') return signIn(); if (a === 'gout') return signOut(); if (a === 'gkeep' || a === 'gnew') return choose(a === 'gkeep');
   if (a === 'tm') swap(P.teams, v); if (a === 'lm') swap(P.order, v);
   if (a === 'unf') P.teams.splice(+v, 1); if (a === 'unt') P.hideTeams.splice(+v, 1); if (a === 'ung') P.hideGames.splice(+v, 1);
   if (a === 'lg') P.hideLg = flip(P.hideLg, v, !b.checked); if (a === 'rk') P.rankedOnly = flip(P.rankedOnly, v, b.checked); if (a === 'odds') P.odds = b.checked;
-  prefs(); draw(); if ($('#dlg').open) sheet(); tick();
+  prefs(); draw(); if ($('#dlg').open && a !== 'addt') sheet(); tick();
 });
 document.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.style.visibility = 'hidden'; }, true);
 const keepCache = () => { const td = today(); save('scores_cache2', JSON.stringify([...D].filter(([k, c]) => c.v && (!k.startsWith('b|') || k.endsWith(td)) && !/^(st|n)\|/.test(k) && !(/^[os]\|/.test(k) && c.at < Date.now() - 2 * DAY)).map(([k, c]) => [k, c.v, c.at]))); };
-document.addEventListener('visibilitychange', () => document.hidden ? keepCache() : (draw(), tick()));
+document.addEventListener('visibilitychange', () => document.hidden ? keepCache() : (draw(), tick(), pullProfile()));
 addEventListener('popstate', () => { page = ''; open = ''; scrollTo(0, 0); draw(); });
 addEventListener('pagehide', keepCache); addEventListener('online', tick);
-setInterval(tick, 5000); setInterval(draw, 60e3); draw(); tick();
+setInterval(tick, 5000); setInterval(draw, 60e3); draw(); tick(); pullProfile();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 </script></body></html>

@@ -5,7 +5,7 @@
 import { json, vapidAuth } from '../../lib/us_server.js';
 import { LG, DEFAULTS, parse, alertsFor, hot } from '../../site/scores/core.js';
 const DB = 'https://firestore.googleapis.com/v1/projects/fantasyapp-io/databases/(default)/documents/scores_push/', KEY = 'AIzaSyDdnswvuiieByPB8mg5NURVt9P5CZDTra8';
-const MAX = 6, MIN = 60e3;
+const MAX = 25, MIN = 60e3;
 const hex = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('');
 const docUrl = async env => `${DB}${await hex('scores|' + JSON.parse(env.VAPID_PRIVATE_JWK).d)}?key=${KEY}`;
 const blank = () => ({ subs: [], next: {}, ran: 0, cron: 0 });
@@ -22,7 +22,7 @@ async function write(env, st) {
 // Only real push services, so this can't be used to make requests to other sites.
 export const okEndpoint = e => { try { const u = new URL(e); return u.protocol === 'https:' && e.length < 800 && /^(fcm\.googleapis\.com|[a-z0-9.-]+\.push\.services\.mozilla\.com|web\.push\.apple\.com|[a-z0-9.-]+\.notify\.windows\.com)$/.test(u.hostname); } catch { return false; } };
 export const cleanPrefs = p => {
-  const ids = (a, n = 60) => (Array.isArray(a) ? a : []).filter(x => typeof x === 'string' && x.length < 30).slice(-n), ts = a => (Array.isArray(a) ? a : []).filter(t => LG[t?.lg] && /^-?\d{1,8}$/.test(t.id)).slice(0, 40).map(t => ({ lg: t.lg, id: t.id }));
+  const ids = (a, n = 60) => (Array.isArray(a) ? a : []).filter(x => typeof x === 'string' && x.length < 30).slice(-n), ts = a => (Array.isArray(a) ? a : []).filter(t => LG[t?.lg] && /^-?\d{1,8}$/.test(t.id)).slice(0, 40).map(t => ({ lg: t.lg, id: t.id, ...(/^\d{1,4}$/.test(t.conf || '') && { conf: t.conf }) }));
   return { teams: ts(p?.teams), hideTeams: ts(p?.hideTeams), hideLg: ids(p?.hideLg), rankedOnly: ids(p?.rankedOnly), spoil: ids(p?.spoil), veil: ids(p?.veil), seen: ids(p?.seen, 150), hideGames: ids((p?.hideGames || []).map?.(g => g?.id)).map(id => ({ id })),
     alerts: Object.fromEntries(Object.keys(DEFAULTS.alerts).map(k => [k, p?.alerts?.[k] !== false])) };
 };
@@ -54,10 +54,11 @@ async function run(env) {
   if (now - st.ran < 40e3) return { skipped: 'just ran' };
   const lg = leaguesFor(st.subs).filter(l => (st.next[l] || 0) <= now).sort((a, b) => (st.next[a] || 0) - (st.next[b] || 0))[0];
   if (!lg) return { idle: true };
-  let gs; const conf = LG[lg].ranked && (lg === 'cfb' ? '5' : '7'); // shortcut: Big Ten only, add each team's own conference if he follows one elsewhere
+  // shortcut: 3 conferences per check to stay inside the free CPU limit, raise it on a paid plan
+  let gs; const confs = LG[lg].ranked ? [...new Set(st.subs.flatMap(s => s.p.teams.filter(t => t.lg === lg && t.conf).map(t => t.conf)))].slice(0, 3) : [];
   try {
     gs = await games(lg, etDay(now));
-    if (conf && st.subs.some(s => s.p.teams.some(t => t.lg === lg))) { const have = new Set(gs.map(g => g.id)); gs.push(...(await games(lg, etDay(now), conf)).filter(g => !have.has(g.id))); }
+    for (const c of confs) { const have = new Set(gs.map(g => g.id)); gs.push(...(await games(lg, etDay(now), c)).filter(g => !have.has(g.id))); }
   } catch (e) { st.ran = now; st.next[lg] = now + 3 * MIN; await write(env, st); return { lg, error: String(e.message) }; }
   st.ran = now; st.next[lg] = nextLook(gs, now);
   const due = st.subs.filter(s => settle(s, lg, alertsFor(gs, s.p, now), now) > 0);

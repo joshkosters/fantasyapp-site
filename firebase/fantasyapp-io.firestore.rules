@@ -46,6 +46,15 @@ service cloud.firestore {
       allow list, delete: if false;
     }
 
+    // ----- Scores profiles (fantasyapp.io/scores): each signed-in person's own settings. Nobody else can read them.
+    match /scores_users/{uid} {
+      allow get, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['v'])
+        && request.resource.data.v is string && request.resource.data.v.size() < 60000;
+      allow list: if false;
+    }
+
     // ----- CFB 27 MAC Dynasty hub (fantasyapp.io/dynasty) -----
     function signedIn() { return request.auth != null; }
     function commish() {

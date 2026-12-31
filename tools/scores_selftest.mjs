@@ -82,6 +82,8 @@ assert.deepEqual(ids(norm(ev('u', -2, 'in', ['1', '60', 3], ['2', '70'], { per: 
 const su = { sent: [] }; assert.equal(settle(su, 'nfl', [{ id: 'old' }], now), 0); assert.equal(settle(su, 'nfl', [{ id: 'old' }, { id: 'new' }], now), 1); assert.equal(settle(su, 'nfl', [{ id: 'new' }], now), 0); assert.deepEqual(su.box.map(x => x.id), ['new']);
 assert.equal(nextLook([liveNow], now), now + 120e3); assert.equal(nextLook([], now), now + 3600e3); assert.equal(nextLook([G('5', .5, 'pre', ['1', 0], ['2', 0])], now), now + 1200e3);
 assert.ok(okEndpoint('https://fcm.googleapis.com/fcm/send/x')); for (const e of ['http://fcm.googleapis.com/x', 'https://evil.com/fcm.googleapis.com', 'https://fcm.googleapis.com.evil.com/', '', null]) assert.ok(!okEndpoint(e));
+assert.deepEqual(cleanPrefs({ teams: [{ lg: 'cfb', id: '333', conf: '8' }, { lg: 'cfb', id: '1', conf: 'x&y' }] }).teams, [{ lg: 'cfb', id: '333', conf: '8' }, { lg: 'cfb', id: '1' }]);
+{ const e = loadPrefs(JSON.stringify({ teams: [], players: [], spoil: [], svc: [], hideLg: [] })); assert.ok(!e.teams.length && !e.players.length && !e.spoil.length && e.order.length === LEAGUES.length, 'a fresh profile starts empty'); }
 assert.deepEqual(leaguesFor([{ p: ap }]), ['cfb', 'nfl', 'mbb', 'nascar', 'wbb']); assert.doesNotThrow(() => cleanPrefs(null));
 
 // watching, rooting, widget
