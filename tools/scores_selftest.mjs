@@ -1,6 +1,6 @@
 // node tools/scores_selftest.mjs
 import assert from 'node:assert/strict';
-import { norm, teamView, result, top, keep, loadPrefs, sportsDay, ymd, colors, contrast, DEFAULTS, parsePlayer, hot, close, scoreboardPath, schedulePath, playerPath, linesPath, parseLines, ranked, LEAGUES , veil, idle, isHidden, playerText, parseLine, canWatch, watchOn, watchNow, roots, alertsFor, normRace, linePath, racePath, standPath, newsPath, LG } from '../site/scores/core.js';
+import { norm, teamView, result, top, keep, loadPrefs, sportsDay, ymd, colors, contrast, DEFAULTS, parsePlayer, hot, close, scoreboardPath, schedulePath, playerPath, linesPath, parseLines, parseNews, changes, sift, ranked, LEAGUES , veil, idle, isHidden, playerText, parseLine, canWatch, watchOn, watchNow, roots, alertsFor, normRace, linePath, racePath, standPath, newsPath, LG } from '../site/scores/core.js';
 import { okEndpoint, cleanPrefs, leaguesFor, nextLook, settle } from '../functions/api/scores-push.js';
 import { face, pick } from '../functions/api/scores-widget.js';
 import { target } from '../functions/api/scores.js';
@@ -23,6 +23,14 @@ assert.equal(teamView([G('4', -3, 'post', ['19', '0'], ['8', '0'], { off: 'Cance
 assert.equal(parseLines({ items: [{ provider: { name: 'DraftKings - Live Odds' }, details: 'FLA -7.5', overUnder: 37.5 }, { provider: { name: 'DraftKings' }, details: 'FLA -1.5', overUnder: 48.5 }] }), 'FLA -1.5, O/U 48.5'); assert.equal(parseLines({ items: [{ provider: { name: 'DraftKings - Live Odds' }, details: 'X' }] }), ''); assert.equal(parseLines(null), '');
 { const o = ev('o', -1, 'in', ['1', '0'], ['2', '0']); o.competitions[0].odds = [{ details: 'LIVE -9' }]; assert.equal(norm(o, 'nfl').odds, ''); }
 for (const l of LEAGUES) if (!l.race) assert.ok(target(linesPath({ lg: l.id, id: '401' })), l.id);
+// updates: finals, lead changes, overtime; nothing from hidden games
+{ const g = (st, h, a, x) => G('c', -3, st, ['1', h], ['2', a], x), k = (o, n) => changes(o, n).map(e => e.text);
+  assert.deepEqual(k(g('in', '7', '3', { per: 2 }), g('in', '7', '10', { per: 2 })), ['T2 took the lead: T2 10, T1 7']);
+  assert.deepEqual(k(g('in', '7', '3', { per: 2 }), g('in', '14', '3', { per: 2 })), []); assert.deepEqual(k(g('in', '7', '3', {}), g('post', '7', '3', { win: '1' })), ['Final: T2 3, T1 7']);
+  assert.deepEqual(k(g('in', '7', '7', { per: 4 }), g('in', '7', '7', { per: 5 })), ['Overtime: T2 7, T1 7']); assert.deepEqual(k(undefined, g('post', '7', '3')), []);
+  const hp2 = { ...loadPrefs(null), spoil: ['nfl:1'] }; assert.deepEqual(k(veil(g('in', '7', '3', {}), hp2), veil(g('post', '7', '13', {}), hp2)), []);
+  assert.deepEqual(['all', 'live', 'pre', 'ranked', 'mine'].map(f => sift([liveNow, nxt, G('rk', 1, 'pre', ['1', '0', 1], ['2', '0'])], f, g => g === nxt).length), [3, 1, 2, 1, 1]); }
+assert.equal(parseNews({ statistics: { names: ['rushingYards', 'rushingTouchdowns', 'receivingYards'], splits: [{ displayName: 'Last 5 Games', stats: ['589', '3', '56'] }] } }).trend, '589 yds, 3 TD'); assert.equal(parseNews({}).trend, '');
 // list order
 { const R = (id, st, hr, ar, hrec = '5-5', arec = '5-5', lg = 'mbb', x = {}) => { const g = norm(ev(id, st === 'pre' ? 3 : -2, st, ['h' + id, '1', hr], ['a' + id, '0', ar], x), lg); g.h.rec = hrec; g.a.rec = arec; return g; };
   const gs = [R('fin1', 'post', 1, 2), R('preUn', 'pre', 99, 99), R('liveUn', 'in', 99, 99), R('pre9', 'pre', 9, 99), R('live20', 'in', 20, 99), R('preMine', 'pre', 99, 99), R('liveMine', 'in', 99, 99), R('pre5v6', 'pre', 5, 6)];

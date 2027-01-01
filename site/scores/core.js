@@ -26,6 +26,7 @@ export const DEFAULTS = {
   players: [{ id: '4433970', name: 'McCarthy' }, { id: '4429096', name: 'Corum' }, { id: '4837248', name: 'Mendoza' }, { id: '14880', name: 'Cousins' }],
   // Hidden scores. spoil: whole leagues ('nascar') or teams ('nfl:8'); veil: single games; seen: games already revealed.
   spoil: ['nascar'], veil: [], seen: [],
+  saved: [], folded: [], // games I bookmarked ({ id, lg, t }) and leagues I've collapsed
   svc: ['yttv', 'prime'], theme: 'auto', alerts: { start: true, final: true, close: true, upset: true, race: true },
 };
 // Settings saved by an older version keep working, and leagues added later still show up.
@@ -116,11 +117,18 @@ export const parsePlayer = d => {
   const a = d?.athlete; if (!a) return null;
   const v = k => a.statsSummary?.statistics?.find(x => x.abbreviation === k)?.displayValue, i = a.injuries?.[0], q = a.position?.abbreviation === 'QB';
   return {
-    team: String(a.team?.id || ''), tname: a.team?.name || '', full: a.displayName || '', line: [v('YDS') && v('YDS') + ' yds', v('TD') && v('TD') + ' TD', q && v('INT') && v('INT') + ' INT'].filter(Boolean).join(', '),
+    team: String(a.team?.id || ''), tname: a.team?.name || a.team?.displayName || '', pos: a.position?.abbreviation || '', shot: a.headshot?.href || '', full: a.displayName || '', line: [v('YDS') && v('YDS') + ' yds', v('TD') && v('TD') + ' TD', q && v('INT') && v('INT') + ' INT'].filter(Boolean).join(', '),
     out: i ? (i.status || '').toLowerCase() : '', part: (i?.details?.type || '').toLowerCase(), back: Date.parse(i?.details?.returnDate) || 0, note: i?.shortComment || '',
   };
 };
-export const parseNews = d => { const n = d?.news?.[0], u = n?.links?.web?.href || ''; return { head: n?.headline || '', when: Date.parse(n?.published) || 0, link: /^https:\/\/([a-z]+\.)*espn\.com\//.test(u) ? u : '' }; };
+// "Last 5 Games" totals in the same terms as the season line: passing for quarterbacks, otherwise rushing or receiving.
+const trend = d => {
+  const st = d?.statistics, s5 = st?.splits?.find(s => s.displayName === 'Last 5 Games'), v = k => { const i = (st?.names || []).indexOf(k); return i < 0 ? '' : s5?.stats?.[i] || ''; };
+  const num = x => Number(String(x).replace(/,/g, '')) || 0, kind = ['passing', 'rushing', 'receiving'].sort((a, b) => num(v(b + 'Yards')) - num(v(a + 'Yards')))[0];
+  if (!s5 || !num(v(kind + 'Yards'))) return '';
+  return [v(kind + 'Yards') + ' yds', v(kind + 'Touchdowns') && v(kind + 'Touchdowns') + ' TD', kind === 'passing' && v('interceptions') && v('interceptions') + ' INT'].filter(Boolean).join(', ');
+};
+export const parseNews = d => { const n = d?.news?.[0], u = n?.links?.web?.href || ''; return { trend: trend(d), head: n?.headline || '', when: Date.parse(n?.published) || 0, link: /^https:\/\/([a-z]+\.)*espn\.com\//.test(u) ? u : '' }; };
 export const parseLine = d => {
   const cat = n => { const c = d?.splits?.categories?.find(x => x.name === n); return k => Number(c?.stats?.find(x => x.name === k)?.value) || 0; };
   const p = cat('passing'), r = cat('rushing'), c = cat('receiving'), out = [], td = n => n ? `, ${n} TD` : '';
@@ -239,6 +247,22 @@ export const watchNow = (gs, svc) => {
   }).filter(x => x.why && x.v > 20).sort((a, b) => b.v - a.v);
   return c[0] || null;
 };
+
+// What changed between two looks at the same game. Expects both already passed through veil(), so hidden games say nothing.
+const REG = { cfb: 4, nfl: 4, mbb: 2, nba: 4, wbb: 4, wnba: 4, nhl: 3, mlb: 9 }, HOOPS = ['mbb', 'nba', 'wbb', 'wnba'];
+export const changes = (o, n) => {
+  if (!o || n.race || n.state === 'hid' || o.state === 'hid' || n.off) return [];
+  const out = [], sc2 = `${n.a.name} ${n.a.score}, ${n.h.name} ${n.h.score}`, lead = g => Math.sign(+g.h.score - +g.a.score), add = (k, text) => out.push({ k: `${n.id}:${k}`, gid: n.id, text });
+  if (n.done && !o.done) add('f', `Final: ${sc2}`);
+  if (live(n)) {
+    if (REG[n.lg] && n.per > REG[n.lg] && (o.per || 0) <= REG[n.lg]) add('ot', `${n.lg === 'mlb' ? 'Extra innings' : 'Overtime'}: ${sc2}`);
+    // Basketball trades the lead constantly, so only late changes count there.
+    if (live(o) && lead(n) && lead(n) !== lead(o) && (!HOOPS.includes(n.lg) || late(n))) add('l' + sc2, `${(lead(n) > 0 ? n.h : n.a).name} took the lead: ${sc2}`);
+  }
+  return out;
+};
+export const FILTERS = [['all', 'All'], ['live', 'Live'], ['pre', 'Upcoming'], ['ranked', 'Ranked'], ['mine', 'Following']];
+export const sift = (gs, f, mine) => gs.filter(g => f === 'all' || (f === 'live' ? live(g) : f === 'pre' ? g.state === 'pre' : f === 'ranked' ? !g.race && !!(g.h.rank || g.a.rank) : mine(g)));
 
 /* ---------- Rooting guide ----------
    Standings only: it looks at teams in the same conference race within two games. It doesn't work out tiebreakers. */
