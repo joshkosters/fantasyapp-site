@@ -4,7 +4,9 @@ export const LEAGUES = [
   { id: 'cfb', name: 'College football', path: 'football/college-football', groups: 80, ranked: true, post: true, ahead: true },
   { id: 'nfl', name: 'NFL', path: 'football/nfl', post: true, ahead: true },
   { id: 'mbb', name: "Men's college basketball", path: 'basketball/mens-college-basketball', groups: 50, ranked: true, post: true },
-  { id: 'nascar', name: 'NASCAR Cup', path: 'racing/nascar-premier', race: true },
+  { id: 'nascar', name: 'NASCAR Cup', path: 'racing/nascar-premier', race: 1 }, // race = NASCAR's own series number
+  { id: 'oreilly', name: "NASCAR O'Reilly", path: 'racing/nascar-secondary', race: 2 },
+  { id: 'truck', name: 'NASCAR Trucks', path: 'racing/nascar-truck', race: 3 },
   { id: 'nba', name: 'NBA', path: 'basketball/nba', post: true },
   { id: 'nhl', name: 'NHL', path: 'hockey/nhl', post: true },
   { id: 'mlb', name: 'MLB', path: 'baseball/mlb', post: true },
@@ -25,7 +27,7 @@ export const DEFAULTS = {
   order: LEAGUES.map(l => l.id), hideLg: ['wbb', 'wnba'], rankedOnly: [], hideTeams: [], hideGames: [], odds: false,
   players: [{ id: '4433970', name: 'McCarthy' }, { id: '4429096', name: 'Corum' }, { id: '4837248', name: 'Mendoza' }, { id: '14880', name: 'Cousins' }],
   // Hidden scores. spoil: whole leagues ('nascar') or teams ('nfl:8'); veil: single games; seen: games already revealed.
-  spoil: ['nascar'], veil: [], seen: [],
+  spoil: ['nascar', 'oreilly', 'truck'], veil: [], seen: [],
   saved: [], folded: [], // games I bookmarked ({ id, lg, t }) and leagues I've collapsed
   svc: ['yttv', 'prime'], theme: 'auto', alerts: { start: true, final: true, close: true, upset: true, race: true },
 };
@@ -34,6 +36,7 @@ export const loadPrefs = raw => {
   let p; try { p = JSON.parse(raw); } catch { p = null; }
   p = { ...structuredClone(DEFAULTS), ...(p && typeof p === 'object' ? p : {}) };
   p.order = p.order.filter(id => LG[id]);
+  if (p.spoil.includes('nascar')) for (const l of ['oreilly', 'truck']) if (!p.order.includes(l) && !p.spoil.includes(l)) p.spoil.push(l); // hiding Cup results covers the newer series too
   LEAGUES.forEach((l, i) => { if (!p.order.includes(l.id)) p.order.splice(i ? p.order.indexOf(LEAGUES[i - 1].id) + 1 : 0, 0, l.id); }); // a new league lands after its usual neighbor
   p.alerts = { ...DEFAULTS.alerts, ...p.alerts };
   p.teams = p.teams.filter(t => LG[t.lg]).map(t => { const d = DEFAULTS.teams.find(x => x.lg === t.lg && x.id === t.id); return d?.conf && !t.conf ? { ...t, conf: d.conf } : t; });
@@ -42,7 +45,7 @@ export const loadPrefs = raw => {
 
 export const scoreboardPath = (lg, day) => `${S}${LG[lg].path}/scoreboard?dates=${day}&limit=300${LG[lg].groups ? '&groups=' + LG[lg].groups : ''}`;
 export const schedulePath = (t, type) => `${S}${LG[t.lg].path}/teams/${t.id}/schedule${type ? '?seasontype=' + type : ''}`;
-export const racePath = q => `${S}${LG.nascar.path}/scoreboard?dates=${q}`; // YYYYMM or YYYYMMDD
+export const racePath = (lg, q) => `${S}${LG[lg].path}/scoreboard?dates=${q}`; // YYYYMM or YYYYMMDD
 export const playerPath = p => `/apis/common/v3/sports/football/nfl/athletes/${p.id}`;
 export const newsPath = p => playerPath(p) + '/overview';
 export const linePath = (gid, team, pid) => `/v2/sports/football/leagues/nfl/events/${gid}/competitions/${gid}/competitors/${team}/roster/${pid}/statistics/0`;
@@ -86,16 +89,16 @@ export const norm = (ev, lg) => {
   };
 };
 // A race: one event, many drivers. Same basic fields as a game so sorting and hiding treat it alike.
-export const normRace = ev => {
+export const normRace = (ev, lg = 'nascar') => {
   const c = ev?.competitions?.[0]; if (!c) return null;
   const ty = (ev.status || c.status || {}).type || {}, tv = [...new Set((c.broadcasts || ev.broadcasts || []).flatMap(b => b.names || [b.media?.shortName]).filter(Boolean))];
   return {
-    id: String(ev.id), lg: 'nascar', race: true, name: ev.name || 'NASCAR Cup race', t: Date.parse(ev.date || c.date), state: ty.state || 'pre', done: !!ty.completed,
+    id: String(ev.id), lg, race: true, name: (ev.name || LG[lg].name + ' race').replace(/^NASCAR (O.Reilly|Truck)( Auto Parts)? Series/, '$1 Series'), t: Date.parse(ev.date || c.date), state: ty.state || 'pre', done: !!ty.completed,
     off: /POSTPONED|CANCELED/.test(ty.name || '') ? ty.description : '', tbd: c.timeValid === false, det: ty.shortDetail || '', lap: ev.status?.period || c.status?.period || 0, tv: tv.slice(0, 2).join(', '), tvs: tv,
-    order: (c.competitors || []).filter(x => x.athlete).sort((a, b) => a.order - b.order).slice(0, 40).map(x => x.athlete.displayName),
+    order: (c.competitors || []).filter(x => x.athlete).sort((a, b) => a.order - b.order).slice(0, 40).map(x => ({ id: String(x.id || ''), name: x.athlete.displayName })),
   };
 };
-export const parse = (data, lg) => (data?.events || []).map(e => LG[lg].race ? normRace(e) : norm(e, lg)).filter(Boolean);
+export const parse = (data, lg) => (data?.events || []).map(e => LG[lg].race ? normRace(e, lg) : norm(e, lg)).filter(Boolean);
 
 /* ---------- Hidden scores ----------
    veil() runs before anything is drawn, sorted or sent as an alert. A hidden game keeps only what you'd know before
@@ -146,6 +149,17 @@ export const playerText = (g, pl, stat) => {
   if (g.state !== 'pre') return stat === undefined ? '' : 'no stats yet';
   return [pl.out && pl.out !== 'active' ? pl.out + (pl.part ? ' (' + pl.part + ')' : '') : '', pl.line && pl.line + ' this season'].filter(Boolean).join(', ');
 };
+
+/* ---------- Drivers ----------
+   ESPN and NASCAR spell some names differently (Nick and Nicholas Sanchez, John Hunter and John H. Nemechek). Last names
+   must match, then the start of the first name. A middle name on one side only means someone else: Austin J Hill isn't Austin Hill. */
+const nameOf = s => { const w = String(s).normalize('NFD').replace(/[\u0300-\u036f.'’]/g, '').toLowerCase().replace(/\b(jr|sr|ii|iii|iv)\b/g, '').trim().split(/\s+/); return [w[0].slice(0, 3), w.slice(1, -1).join(' '), w.at(-1)]; };
+export const sameDriver = (a, b) => { const [f, m, l] = nameOf(a), [f2, m2, l2] = nameOf(b); return l === l2 && f === f2 && !m === !m2 && (m.startsWith(m2) || m2.startsWith(m)); };
+// A followed driver in one race: undefined if not in it, otherwise car number and, once it's running, position.
+export const driverIn = (g, d, list) => { const e = list?.find(x => sameDriver(x.n, d.full)), i = (g.order || []).findIndex(x => 'd' + x.id === d.id); return e || i >= 0 ? { car: e?.c || '', pos: g.state === 'in' || g.state === 'post' ? i + 1 : 0 } : undefined; };
+export const nth = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+// Which of a driver's races leads their card: on now, then next up, then the last one run. A hidden race counts as on by the clock alone.
+export const leadRace = (gs, now) => { const on = g => live(g) || (g.state === 'hid' && now - g.t < 4 * 3600e3); return gs.find(on) || gs.filter(g => g.state === 'pre').sort((a, b) => a.t - b.t)[0] || [...gs].sort((a, b) => b.t - a.t)[0]; };
 
 /* ---------- Where I can watch ---------- */
 // [id, label, channels it carries, web address, Android app]. YouTube TV has carried ESPN Unlimited (so ESPN+ games) since Sept 2026.

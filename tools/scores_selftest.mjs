@@ -1,6 +1,7 @@
 // node tools/scores_selftest.mjs
 import assert from 'node:assert/strict';
-import { norm, teamView, result, top, keep, loadPrefs, sportsDay, ymd, colors, contrast, DEFAULTS, parsePlayer, hot, close, scoreboardPath, schedulePath, playerPath, linesPath, parseLines, parseNews, changes, sift, ranked, LEAGUES , veil, idle, isHidden, playerText, parseLine, canWatch, watchOn, watchNow, roots, alertsFor, normRace, linePath, racePath, standPath, newsPath, LG } from '../site/scores/core.js';
+import { norm, teamView, result, top, keep, loadPrefs, sportsDay, ymd, colors, contrast, DEFAULTS, parsePlayer, hot, close, scoreboardPath, schedulePath, playerPath, linesPath, parseLines, parseNews, changes, sift, ranked, LEAGUES , veil, idle, isHidden, playerText, parseLine, canWatch, watchOn, watchNow, roots, alertsFor, normRace, linePath, racePath, standPath, newsPath, LG, sameDriver, driverIn, nth, leadRace } from '../site/scores/core.js';
+import { raceOn, regulars, entries } from '../functions/api/scores-entries.js';
 import { okEndpoint, cleanPrefs, leaguesFor, nextLook, settle } from '../functions/api/scores-push.js';
 import { face, pick } from '../functions/api/scores-widget.js';
 import { target } from '../functions/api/scores.js';
@@ -75,7 +76,7 @@ hp.seen = []; assert.equal(playerText(veil(mk('in', {}), hp), mc, '20/20'), 'sta
 assert.equal(teamView([veil(G('88', -60, 'post', ['19', '3'], ['8', '0']), hp), nxt], [], t, now).main.id, '88', 'hidden game waits for me');
 assert.equal(isHidden(mk('in', {}), loadPrefs(null)), false); assert.ok(isHidden(mk('in', {}), { ...loadPrefs(null), veil: ['77'] }));
 const race = (dt, state, lap) => normRace({ id: 'r1', name: 'Daytona 500', date: new Date(now + dt * H).toISOString(), status: { period: lap, type: { state, completed: state === 'post', shortDetail: state === 'post' ? 'Final' : 'x' } }, competitions: [{ competitors: [{ order: 2, athlete: { displayName: 'Bee' } }, { order: 1, winner: true, athlete: { displayName: 'Ay' } }], broadcasts: [{ names: ['FOX'] }] }] });
-assert.deepEqual(race(-2, 'in', 90).order, ['Ay', 'Bee']);
+assert.deepEqual(race(-2, 'in', 90).order.map(x => x.name), ['Ay', 'Bee']);
 assert.equal(JSON.stringify(veil(race(-3, 'in', 90), hp)), JSON.stringify(veil(race(-3, 'post', 200), hp))); assert.ok(!/Ay|Bee|90/.test(JSON.stringify(veil(race(-3, 'in', 90), hp)).replace(/"t":\d+/, '')));
 assert.ok(loadPrefs('{"order":["mbb","cfb"]}').spoil.includes('nascar')); assert.equal(loadPrefs('{"order":["cfb","nfl","mbb","nba"]}').order[3], 'nascar', 'saved settings get NASCAR in the right spot');
 
@@ -92,7 +93,7 @@ assert.equal(nextLook([liveNow], now), now + 120e3); assert.equal(nextLook([], n
 assert.ok(okEndpoint('https://fcm.googleapis.com/fcm/send/x')); for (const e of ['http://fcm.googleapis.com/x', 'https://evil.com/fcm.googleapis.com', 'https://fcm.googleapis.com.evil.com/', '', null]) assert.ok(!okEndpoint(e));
 assert.deepEqual(cleanPrefs({ teams: [{ lg: 'cfb', id: '333', conf: '8' }, { lg: 'cfb', id: '1', conf: 'x&y' }] }).teams, [{ lg: 'cfb', id: '333', conf: '8' }, { lg: 'cfb', id: '1' }]);
 { const e = loadPrefs(JSON.stringify({ teams: [], players: [], spoil: [], svc: [], hideLg: [] })); assert.ok(!e.teams.length && !e.players.length && !e.spoil.length && e.order.length === LEAGUES.length, 'a fresh profile starts empty'); }
-assert.deepEqual(leaguesFor([{ p: ap }]), ['cfb', 'nfl', 'mbb', 'nascar', 'wbb']); assert.doesNotThrow(() => cleanPrefs(null));
+assert.deepEqual(leaguesFor([{ p: ap }]), ['cfb', 'nfl', 'mbb', 'nascar', 'oreilly', 'truck', 'wbb']); assert.doesNotThrow(() => cleanPrefs(null));
 
 // watching, rooting, widget
 const tv = (...tvs) => ({ tvs }); assert.ok(canWatch(tv('ESPN+'), [])); assert.ok(!canWatch(tv('ESPN+'), ['air'])); assert.ok(canWatch(tv('ABC', 'ESPN'), ['air'])); assert.ok(canWatch(tv('MysteryTV'), ['air'])); assert.ok(!canWatch(tv('Peacock'), ['cable']));
@@ -107,6 +108,20 @@ assert.equal(face({ g: liveNow, t }, now).big, '7-3'); assert.equal(face({ g: ve
 // backup route accepts every address the app asks for, and nothing else
 for (const l of LEAGUES) for (const x of [0, 2, 3]) { assert.ok(target(scoreboardPath(l.id, '20261231'))); assert.ok(target(schedulePath({ lg: l.id, id: '130' }, x))); }
 assert.ok(target(playerPath({ id: '4433970' })));
-for (const x of [newsPath({ id: '1' }), linePath('401873155', '19', '4433970'), racePath('202702'), racePath('20270221'), standPath({ lg: 'nfl' }), standPath({ lg: 'mbb', conf: '7' })]) assert.ok(target(x), x);
+for (const x of [newsPath({ id: '1' }), linePath('401873155', '19', '4433970'), racePath('nascar', '202702'), racePath('oreilly', '20270221'), racePath('truck', '202702'), standPath({ lg: 'nfl' }), standPath({ lg: 'mbb', conf: '7' })]) assert.ok(target(x), x);
 for (const x of ['', '//evil.com', '/apis/site/v2/sports/football/nfl/../../x', '/apis/site/v2/sports/football/nfl/scoreboard?dates=1&limit=300']) assert.equal(target(x), undefined);
+// NASCAR: three series, followed drivers, and Cup regulars in the lower series
+{ const old = loadPrefs('{"order":["nascar","cfb"],"spoil":["nascar"]}'); assert.deepEqual(old.spoil, ['nascar', 'oreilly', 'truck']); assert.deepEqual(old.order.slice(old.order.indexOf('nascar'), old.order.indexOf('nascar') + 3), ['nascar', 'oreilly', 'truck']);
+  old.spoil = ['nascar']; assert.deepEqual(loadPrefs(JSON.stringify(old)).spoil, ['nascar'], 'showing one series again sticks'); }
+assert.equal(normRace({ id: '1', name: "NASCAR O'Reilly Auto Parts Series at Daytona", competitions: [{}] }, 'oreilly').name, "O'Reilly Series at Daytona");
+for (const [a, b] of [['Nicholas Sanchez', 'Nick Sanchez'], ['John H. Nemechek', 'John Hunter Nemechek'], ['Daniel Suárez', 'Daniel Suarez'], ['Ricky Stenhouse Jr.', 'Ricky Stenhouse'], ['AJ Allmendinger', 'A.J. Allmendinger'], ['Shane Van Gisbergen', 'Shane van Gisbergen']]) assert.ok(sameDriver(a, b), a);
+for (const [a, b] of [['Austin J Hill', 'Austin Hill'], ['Kyle Busch', 'Kurt Busch'], ['Ty Dillon', 'Austin Dillon'], ['Jeb Burton', 'Harrison Burton']]) assert.ok(!sameDriver(a, b), a);
+{ const list = entries({ weekend_race: [{ results: [{ driver_fullname: 'Justin Allgaier', driver_id: 34, car_number: '7', finishing_position: 1, points_earned: 69 }, { driver_fullname: 'William Byron', driver_id: 4184, car_number: '88', finishing_position: 13 }, { driver_fullname: 'Austin Hill', driver_id: 4133, car_number: '21' }, { driver_fullname: '* Kyle Larson(i)', driver_id: 4030, car_number: '5' }] }] },
+    regulars([{ driver_id: 4184, points: 900, starts: 36 }, { driver_id: 4030, points: 1000, starts: 36 }, { driver_id: 4133, points: 0, starts: 26 }, { driver_id: 454, points: 200, starts: 12 }]));
+  assert.deepEqual(list, [{ n: 'Kyle Larson', c: '5', cup: true }, { n: 'Justin Allgaier', c: '7' }, { n: 'Austin Hill', c: '21' }, { n: 'William Byron', c: '88', cup: true }], 'car order, no results, part-time Cup drivers left out');
+  const by = { id: 'd1', full: 'William Byron' }; assert.deepEqual(driverIn(race(5, 'pre', 0), by, list), { car: '88', pos: 0 }); assert.equal(driverIn(race(5, 'pre', 0), { id: 'd9', full: 'No One' }, list), undefined);
+  const run = { ...race(-1, 'in', 9), order: [{ id: '7', name: 'X' }, { id: '1', name: 'William Byron' }] }; assert.equal(driverIn(run, by, list).pos, 2); assert.equal(driverIn(veil(run, hp), by, list).pos, 0, 'hidden race gives no position'); }
+assert.equal(regulars([]).size, 0); assert.deepEqual([1, 2, 3, 4, 11, 12, 13, 21, 22, 30].map(nth), ['1st', '2nd', '3rd', '4th', '11th', '12th', '13th', '21st', '22nd', '30th']);
+assert.equal(raceOn([{ race_id: 1, race_date: '2027-02-19T00:00:00' }, { race_id: 2, race_date: '2027-02-20T17:00:00' }], '20270220').race_id, 2); assert.equal(raceOn([{ race_id: 2, race_date: '2027-02-20T17:00:00' }], '20270301'), undefined);
+{ const r = (id, h, state) => ({ id, t: now + h * H, state }); assert.equal(leadRace([r('a', -30, 'hid'), r('b', 20, 'pre'), r('c', 5, 'pre')], now).id, 'c'); assert.equal(leadRace([r('a', -2, 'hid'), r('c', 5, 'pre')], now).id, 'a'); assert.equal(leadRace([r('a', -30, 'post')], now).id, 'a'); }
 console.log('scores ok');

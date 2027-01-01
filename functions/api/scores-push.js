@@ -26,7 +26,7 @@ export const cleanPrefs = p => {
   return { teams: ts(p?.teams), hideTeams: ts(p?.hideTeams), hideLg: ids(p?.hideLg), rankedOnly: ids(p?.rankedOnly), spoil: ids(p?.spoil), veil: ids(p?.veil), seen: ids(p?.seen, 150), hideGames: ids((p?.hideGames || []).map?.(g => g?.id)).map(id => ({ id })),
     alerts: Object.fromEntries(Object.keys(DEFAULTS.alerts).map(k => [k, p?.alerts?.[k] !== false])) };
 };
-export const leaguesFor = subs => ['cfb', 'nfl', 'mbb', 'nascar', 'nba', 'nhl', 'mlb', 'wbb'].filter(l => subs.some(s => s.p.teams.some(t => t.lg === l) || (!s.p.hideLg.includes(l) && ['cfb', 'nfl', 'mbb', 'nascar'].includes(l))));
+export const leaguesFor = subs => ['cfb', 'nfl', 'mbb', 'nascar', 'oreilly', 'truck', 'nba', 'nhl', 'mlb', 'wbb'].filter(l => subs.some(s => s.p.teams.some(t => t.lg === l) || (!s.p.hideLg.includes(l) && ['cfb', 'nfl', 'mbb', 'nascar', 'oreilly', 'truck'].includes(l))));
 const etDay = now => { const d = new Date(new Date(now - 4 * 3600e3).toLocaleString('en-US', { timeZone: 'America/New_York' })); return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`; };
 async function games(lg, day, conf) {
   // No group = ESPN's own short list of ranked games, which keeps this small. A conference adds my unranked teams.

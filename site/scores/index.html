@@ -29,7 +29,7 @@ header{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-i
 .tl2{width:44px;height:44px;border-radius:10px;background:var(--c);display:grid;place-items:center}.tl2 img{width:32px;height:32px;object-fit:contain}
 .nm{font-weight:700;font-size:17px;line-height:1.2}.nm span{font-weight:500}.sb{font-size:14px;line-height:1.35;color:var(--mute)}
 .r{text-align:right;white-space:nowrap}.big{font-size:26px}.tm .pl,.pc .pl{grid-column:2/-1;font-size:14px;line-height:1.35}
-.pc .hs{width:44px;height:44px;border-radius:50%;background:var(--line);overflow:hidden;display:block}.pc .hs img{width:44px;height:44px;object-fit:cover;object-position:top}.pc .st1{font-size:15px;font-weight:600}.bad1{color:var(--live);font-weight:650}
+.pc .hs{width:44px;height:44px;border-radius:50%;background:var(--line);overflow:hidden;display:block}.pc .hs img{width:44px;height:44px;object-fit:cover;object-position:top}.pc .hs i{display:grid;place-items:center;height:44px;font-style:normal;font-weight:650;color:var(--mute)}.pc .st1{font-size:15px;font-weight:600}.bad1{color:var(--live);font-weight:650}
 .t{background:var(--c);color:var(--i);border-radius:14px;overflow:hidden}.t>button{display:grid;grid-template-columns:1fr;gap:8px;width:100%;padding:12px 16px}
 .lv1{display:inline-flex;align-items:center;gap:7px;font-weight:750}.lv1::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor;animation:pu 1.8s ease-in-out infinite}@keyframes pu{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.lv1::before{animation:none}}
 .bug{display:grid;grid-template-columns:32px 1fr auto;gap:6px 12px;align-items:center}.bug img{width:32px;height:32px;object-fit:contain}.bug b{font-size:19px;font-weight:650}.bug .n{font-size:44px;text-align:right}.t .us{color:var(--h)}.t .rk{color:inherit}.st .ln{text-align:right;align-self:center}
@@ -87,7 +87,7 @@ input[type=radio]{width:22px;height:22px;margin:0 12px 0 0;accent-color:var(--ac
 <main><p id="stat" role="status"></p><div id="app"></div><p id="upd"></p></main>
 <dialog id="dlg" aria-label="Menu"></dialog><div id="toast" role="status" hidden></div>
 <script type="module">
-import { LG, SERVICES, loadPrefs, scoreboardPath, schedulePath, playerPath, newsPath, linePath, linesPath, parseLines, racePath, standPath, ymd, addDays, sportsDay, parse, parsePlayer, parseNews, parseLine, parseStand, playerText, inOrder, ranked, top, weight, changes, sift, FILTERS, has, keep, live, hot, teamView, idle, result, colors, veil, isHidden, spoilKey, watchOn, watchNow, roots } from './core.js?v=9';
+import { LG, SERVICES, loadPrefs, scoreboardPath, schedulePath, playerPath, newsPath, linePath, linesPath, parseLines, racePath, standPath, ymd, addDays, sportsDay, parse, parsePlayer, parseNews, parseLine, parseStand, playerText, inOrder, ranked, top, weight, changes, sift, FILTERS, has, keep, live, hot, teamView, idle, result, colors, veil, isHidden, spoilKey, watchOn, watchNow, roots, driverIn, nth, leadRace } from './core.js?v=10';
 const $ = q => document.querySelector(q), app = $('#app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const load = k => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -99,7 +99,7 @@ const more = new Set(); let filt = 'all', feed = []; try { feed = JSON.parse(loa
 const look = () => { document.documentElement.style.colorScheme = P.theme === 'auto' ? '' : P.theme; document.querySelectorAll('meta[name=theme-color]').forEach((m, i) => { m.content = (P.theme === 'auto' ? i : P.theme === 'dark') ? '#101820' : '#edf0f3'; }); };
 look();
 // data key -> { v: parsed, at: last good load, tried, bad }
-const D = new Map(); try { for (const [k, v, at] of JSON.parse(load('scores_cache2')) || []) D.set(k, { v, at, tried: 0 }); } catch { /* no cache yet */ }
+const D = new Map(); try { for (const [k, v, at] of JSON.parse(load('scores_cache3')) || []) D.set(k, { v, at, tried: 0 }); } catch { /* no cache yet */ }
 const prefs = () => { save('scores_prefs', JSON.stringify(P)); syncAlerts(); queueSend(); };
 const day = () => addDays(sportsDay(Date.now()), off), today = () => ymd(sportsDay(Date.now()));
 const tkey = t => `t|${t.lg}|${t.id}`, val = k => D.get(k)?.v;
@@ -107,7 +107,8 @@ const tkey = t => `t|${t.lg}|${t.id}`, val = k => D.get(k)?.v;
 const raw = (lg, d) => val(`b|${lg}|${d}`), hide = gs => gs?.map(g => veil(g, P));
 const board = (lg, d) => hide(raw(lg, d)), sched = t => hide(val(tkey(t)));
 const DAY = 864e5;
-const races = () => { const now = Date.now(), all = inOrder(hide(val('r')) || []), past = all.filter(g => g.state !== 'pre' && now - g.t < (g.state === 'hid' ? 8 : 2) * DAY), next = all.filter(g => g.state === 'pre' && g.t > now - DAY / 4); return [...past, ...(past.some(live) ? [] : next.slice(0, 1))]; };
+const SERIES = Object.keys(LG).filter(l => LG[l].race), drivers = () => P.players.filter(p => p.lg);
+const races = lg => { const now = Date.now(), all = inOrder(hide(val('r|' + lg)) || []), past = all.filter(g => g.state !== 'pre' && now - g.t < (g.state === 'hid' ? 8 : 2) * DAY), next = all.filter(g => g.state === 'pre' && g.t > now - DAY / 4); return [...past, ...(past.some(live) ? [] : next.slice(0, 1))]; };
 
 let relay = false;
 async function get(path) {
@@ -130,7 +131,7 @@ async function pull(key, every, fn) {
 }
 const FAST = 20e3, MIN = 60e3;
 const pullBoard = (lg, d) => { const b = raw(lg, d); return pull(`b|${lg}|${d}`, b && hot(b, Date.now()) ? FAST : d === today() ? 5 * MIN : 20 * MIN, async () => {
-  const gs = parse(await get(LG[lg].race ? racePath(d) : scoreboardPath(lg, d)), lg);
+  const gs = parse(await get(LG[lg].race ? racePath(lg, d) : scoreboardPath(lg, d)), lg);
   // A team added by search has no conference yet; its next listed game tells us (used by the rooting guide and alerts).
   for (const t of P.teams) if (t.lg === lg && LG[lg].ranked && !t.conf) { const g = gs.find(g => has(g, t)), c = g && (g.h.id === t.id ? g.h : g.a).conf; if (c) { t.conf = c; prefs(); } }
   note(raw(lg, d), gs);
@@ -143,16 +144,20 @@ function note(old, now) {
   if (add.length) { feed = [...add.map(e => ({ ...e, t: Date.now() })), ...feed].filter(e => Date.now() - e.t < DAY / 2).slice(0, 20); save('scores_feed', JSON.stringify(feed)); }
 }
 // NASCAR: load months until one has an upcoming race. While a race is on, refresh only that day.
-const pullRaces = () => { const now = Date.now(), old = val('r'), on = old && hot(old, now); return pull('r', on ? FAST : 30 * MIN, async () => {
-  if (on) { const fresh = parse(await get(racePath(today())), 'nascar'), ids = new Set(fresh.map(g => g.id)); return [...old.filter(g => !ids.has(g.id)), ...fresh]; }
+const pullRaces = lg => { const now = Date.now(), old = val('r|' + lg), on = old && hot(old, now); return pull('r|' + lg, on ? FAST : 30 * MIN, async () => {
+  if (on) { const fresh = parse(await get(racePath(lg, today())), lg), ids = new Set(fresh.map(g => g.id)); return [...old.filter(g => !ids.has(g.id)), ...fresh]; }
   const out = [], d = addDays(sportsDay(now), -8); d.setDate(1); const start = d.getMonth();
-  for (let i = 0; i < 5; i++) { const m = new Date(d.getFullYear(), start + i, 1, 12); out.push(...parse(await get(racePath(ymd(m).slice(0, 6))), 'nascar')); if (m > now - 31 * DAY && out.some(g => g.t > now)) break; }
+  for (let i = 0; i < 5; i++) { const m = new Date(d.getFullYear(), start + i, 1, 12); out.push(...parse(await get(racePath(lg, ymd(m).slice(0, 6))), lg)); if (m > now - 31 * DAY && out.some(g => g.t > now)) break; }
   return out;
 }); };
+// Who's entered, from NASCAR. Lists come out the Monday of race week, so nothing further off is worth asking about.
+const field = g => val('e|' + g.id), inField = g => Math.abs(g.t - Date.now()) < 9 * DAY;
+const pullField = g => inField(g) && pull('e|' + g.id, 30 * MIN, async () => { const r = await fetch(`/api/scores-entries?s=${LG[g.lg].race}&d=${ymd(sportsDay(g.t))}`, { signal: AbortSignal.timeout(12000) }); if (!r.ok) throw Error('http ' + r.status); return r.json(); });
+const raceDay = (lg, d = ymd(day())) => home ? races(lg) : (board(lg, d) || []).filter(g => ymd(sportsDay(g.t)) === d);
 const nflDays = () => Array.from({ length: 7 }, (_, i) => ymd(addDays(sportsDay(Date.now()), i)));
 const nfl = () => nflDays().flatMap(d => board('nfl', d) || []);
 // Every followed player in this game, with the line to show for it.
-const inGame = g => g.lg !== 'nfl' ? [] : P.players.map(p => ({ p, v: val('p|' + p.id) })).filter(x => x.v && (x.v.team === g.h.id || x.v.team === g.a.id));
+const inGame = g => g.race ? drivers().map(p => ({ p, v: driverIn(g, p, field(g)?.entries) })).filter(x => x.v) : g.lg !== 'nfl' ? [] : P.players.map(p => ({ p, v: val('p|' + p.id) })).filter(x => x.v && (x.v.team === g.h.id || x.v.team === g.a.id));
 const sub = g => inGame(g).map(({ p, v }) => { const t = playerText(g, v, val(`s|${g.id}|${p.id}|post`) ?? val(`s|${g.id}|${p.id}|in`)); return t ? `<span class="pl"><b>${esc(p.name)}</b> ${esc(t)}</span>` : ''; }).join('');
 // ESPN's schedule feed holds one season phase at a time, so regular season and postseason are separate loads.
 const pullTeam = t => pull(tkey(t), 20 * MIN, async () => {
@@ -164,10 +169,13 @@ function tick() {
   if (document.hidden) return;
   const d = ymd(day()), td = today(); if (wall && !shown().includes(wall)) pullBoard(wall, d);
   P.teams.forEach(pullTeam);
-  shown().forEach(lg => LG[lg].race && home ? pullRaces() : pullBoard(lg, d));
-  if (P.players.length) {
+  shown().forEach(lg => LG[lg].race && home ? pullRaces(lg) : pullBoard(lg, d));
+  if (drivers().length) for (const lg of SERIES) { if (!shown().includes(lg)) home ? pullRaces(lg) : pullBoard(lg, d); raceDay(lg).forEach(pullField); }
+  { const g = open[0] === 'g' && find(open.slice(1)); if (g?.race) pullField(g); }
+  if (P.players.some(p => !p.lg)) {
     if (home) nflDays().forEach(x => pullBoard('nfl', x));
     for (const p of P.players) {
+      if (p.lg) continue;
       pull('p|' + p.id, 30 * MIN, async () => parsePlayer(await get(playerPath(p))));
       const team = val('p|' + p.id)?.team, g = team && (raw('nfl', d) || []).find(g => g.state !== 'pre' && !g.off && !isHidden(g, P) && (g.h.id === team || g.a.id === team));
       if (g) pull(`s|${g.id}|${p.id}|${g.state}`, live(g) ? 30e3 : 6 * 60 * MIN, async () => parseLine(await get(linePath(g.id, team, p.id))));
@@ -223,10 +231,27 @@ const lineOf = g => {
   if (!g.odds && v === undefined && g.t < Date.now() + 7 * DAY) wantLine.set(k, g);
   return v ? `<span class="ln">${esc(v)}</span>` : '';
 };
+// Cup drivers moonlighting in the lower series this week.
+function cupIn(g) {
+  if (g.lg === 'nascar' || g.off) return ''; const f = field(g), cup = f?.entries.filter(x => x.cup) || [];
+  return '<h4>Cup regulars entered</h4>' + (cup.length ? `<div class="po">${cup.map(x => `<span>${esc(x.c)}</span><span>${esc(x.n)}</span>`).join('')}</div>` : `<p class="mute">${f?.down || D.get('e|' + g.id)?.bad ? "Couldn't load the entry list. Trying again soon." : f?.entries.length ? 'None this week.' : !inField(g) && g.state !== 'pre' ? 'Not available for this race.' : f || !inField(g) ? 'The entry list isn\'t out yet. NASCAR usually posts it the Monday of race week.' : 'Loading the entry list'}</p>`);
+}
+// One driver in one race: position once it's running, otherwise just that they're in it.
+const placed = (g, v) => v.pos ? (live(g) ? 'running ' : 'finished ') + nth(v.pos) : 'entered' + (v.car ? ', No. ' + v.car : '');
+function driverCard(p) {
+  const key = 'p' + p.id, on = open === key, all = SERIES.flatMap(lg => raceDay(lg)).map(g => ({ g, v: driverIn(g, p, field(g)?.entries) })).filter(x => x.v && !x.g.off);
+  const g0 = leadRace(all.map(x => x.g), Date.now()), v = all.find(x => x.g === g0)?.v; if (!g0 && !home) return '';
+  const g = g0 || races(p.lg).find(x => x.state === 'pre'), dn = g && dayName(g.t), hid = g?.state === 'hid', soon = all.filter(x => x.g.state === 'pre' || live(x.g) || x.g.state === 'hid');
+  const [big, small] = !g ? ['', ''] : hid ? ['Hidden', dn] : g.state === 'pre' ? [dn === 'Today' ? time(g) : dn, [dn === 'Today' ? '' : time(g), g.tv].filter(Boolean).join(', ')] : [v.pos ? nth(v.pos) : '', live(g) ? status(g) : dn];
+  const line = !g ? '' : !g0 ? (field(g)?.entries.length ? 'Not entered this week' : 'Entry list not out yet') : [v.car && 'No. ' + v.car, soon.length > 1 && soon.length + ' races this week'].filter(Boolean).join(', ');
+  const body = on ? `<div class="d">${all.length ? `<div class="sc">${inOrder(all.map(x => x.g)).map(x => { const w = all.find(y => y.g === x).v; return `<span>${dayName(x.t)}</span><span>${esc(x.name)}${w.car ? `<br><span class="mute">No. ${esc(w.car)}</span>` : ''}</span><span>${x.state === 'hid' ? 'Hidden' : w.pos ? nth(w.pos) : esc([time(x), x.tv].filter(Boolean).join(', '))}</span>`; }).join('')}</div>` : '<p class="mute">Races show here once NASCAR posts an entry list with this driver, usually the Monday of race week.</p>'}</div>` : '';
+  return `<div class="pc"><button data-a="open" data-v="${esc(key)}" aria-expanded="${on}"><span class="hs">${p.shot ? img(`https://a.espncdn.com/i/headshots/rpm/players/full/${p.id.slice(1)}.png`, 44) : `<i>${esc(p.full.split(' ').slice(0, 2).map(w => w[0]).join(''))}</i>`}</span><span><span class="nm">${esc(p.full)}</span><br><span class="sb">${g ? esc(g.name) : 'No race listed yet'}</span></span><span class="r"><span class="n big">${esc(big)}</span><br><span class="sb${g && live(g) ? ' bad1' : ''}">${esc(small)}</span></span><span class="pl"><span class="mute">${esc(line)}</span></span></button>${g0 ? watchBtn(g0, 'icon') : ''}${body}</div>`;
+}
 function raceRow(g) {
-  const k = 'g' + g.id, on = open === k, podium = g.state !== 'pre' && g.order?.length ? g.order.slice(0, 3).map((n, i) => `${i + 1}. ${esc(n)}`).join('&ensp;') : '';
+  const mine = g.off ? '' : inGame(g).map(({ p, v }) => `<b>${esc(p.name)}</b> ${placed(g, v)}`).join('. ');
+  const k = 'g' + g.id, on = open === k, podium = g.state !== 'pre' && g.order?.length ? g.order.slice(0, 3).map((n, i) => `${i + 1}. ${esc(n.name)}`).join('&ensp;') : '';
   const w = g.state === 'hid' ? `<b>${dayName(g.t)}</b>Results hidden` : g.state === 'pre' && !g.off ? `<b>${dayName(g.t)}</b>${time(g)}${g.tv ? '<br>' + esc(g.tv) : ''}` : `<b class="${live(g) ? 'lv' : ''}">${esc(status(g))}</b>${live(g) ? esc(g.tv) : dayName(g.t)}`;
-  return `<div class="g"><button data-a="open" data-v="${esc(k)}" aria-expanded="${on}"><span class="tn" style="font-size:17px;font-weight:600">${esc(g.name)}</span><span class="w">${w}</span>${podium ? `<span class="pl">${podium}</span>` : ''}</button>${watchBtn(g, 'icon')}${on ? `<div class="d">${g.state !== 'pre' && g.order?.length ? `<div class="po">${g.order.slice(0, 20).map((n, i) => `<span>${i + 1}</span><span>${esc(n)}</span>`).join('')}</div>` : ''}${g.state === 'hid' && g.tv ? `<p class="mute">${esc(g.tv)}</p>` : ''}<div class="ac">${scoreBtn(g)}</div></div>` : ''}</div>`;
+  return `<div class="g"><button data-a="open" data-v="${esc(k)}" aria-expanded="${on}"><span class="tn" style="font-size:17px;font-weight:600">${esc(g.name)}</span><span class="w">${w}</span>${podium ? `<span class="pl">${podium}</span>` : ''}${mine ? `<span class="pl">${mine}</span>` : ''}</button>${watchBtn(g, 'icon')}${on ? `<div class="d">${g.state !== 'pre' && g.order?.length ? `<div class="po">${g.order.slice(0, 20).map((n, i) => `<span>${i + 1}</span><span>${esc(n.name)}</span>`).join('')}</div>` : ''}${cupIn(g)}${g.state === 'hid' && g.tv ? `<p class="mute">${esc(g.tv)}</p>` : ''}<div class="ac">${scoreBtn(g)}</div></div>` : ''}</div>`;
 }
 function guide(t) {
   const rows = val('st|' + t.lg + '|' + (t.lg === 'nfl' ? '' : t.conf)); if (!rows || P.spoil.includes(t.lg)) return '';
@@ -303,7 +328,7 @@ function drawTeam(t) {
     ${v.next.length || !c?.v ? '' : '<p class="empty">No upcoming games listed yet. They\'ll show here once ESPN has the schedule.</p>'}${c?.v ? '' : `<p class="empty">${c?.bad ? "Couldn't load the schedule. Retrying." : 'Loading schedule'}</p>`}`;
 }
 function drawWall() {
-  let d = day(), gs = LG[wall].race ? races() : board(wall, ymd(d)) || [];
+  let d = day(), gs = LG[wall].race ? races(wall) : board(wall, ymd(d)) || [];
   if (home && !gs.length) for (let i = 1; i <= 6; i++) { const x = board(wall, ymd(addDays(day(), i))); if (x?.length) { gs = x; d = addDays(day(), i); break; } }
   gs = gs.filter(g => follow(g) || keep(g, P)); if (!LG[wall].race) gs = ranked(gs, follow);
   const s = x => `<span class="s">${img(x.logo, 22)}<span class="tn">${rk(x)}${esc(x.name)}</span><span class="n">${esc(x.score)}</span></span>`;
@@ -326,7 +351,7 @@ function draw() {
   const lives = pool.filter(live), playing = new Set([...lives, ...mineToday.map(x => x.g).filter(live)].map(g => g.id)).size;
   let h = '';
   if (liveDay) {
-    const pt = P.players.filter(p => { const id = val('p|' + p.id)?.team; return id && (board('nfl', d) || []).some(g => (g.h.id === id || g.a.id === id) && !g.off); }).length, c = mineToday.length;
+    const pt = P.players.filter(p => { const id = val('p|' + p.id)?.team; return id && (board('nfl', d) || []).some(g => (g.h.id === id || g.a.id === id) && !g.off); }).length + drivers().filter(p => SERIES.some(lg => races(lg).some(g => !g.off && dayName(g.t) === 'Today' && driverIn(g, p, field(g)?.entries)))).length, c = mineToday.length;
     const who2 = [c && `<b>${c}</b> of your teams`, pt && `<b>${pt}</b> of your players`].filter(Boolean);
     const say = [who2.length ? `${who2.join(' and ')} ${c + pt === 1 ? 'plays' : 'play'} today` : P.teams.length ? 'None of your teams play today' : '', playing ? `<b>${playing}</b> ${playing === 1 ? 'game is' : 'games are'} live` : ''].filter(Boolean);
     if (pool.length || c) h += `<p class="sum">${say.join('. ')}.</p>`;
@@ -343,8 +368,8 @@ function draw() {
   }
   if (home && kept.some(g => !up.has(g.id))) { const k = kept.filter(g => !up.has(g.id)); k.forEach(g => up.add(g.id)); h += `<section><h2>Saved games</h2>${byDay(k)}</section>`; }
   {
-    const all = home ? nfl() : board('nfl', d) || [], ps = P.players.map(p => { const id = val('p|' + p.id)?.team; return { p, g: id && all.find(g => (g.h.id === id || g.a.id === id) && !g.off) }; }).filter(x => home ? val('p|' + x.p.id) : x.g);
-    if (ps.length) h += `<section><h2>Players I follow</h2><div class="gs" style="margin-top:8px">${ps.map(x => playerCard(x.p, x.g)).join('')}</div></section>`;
+    const all = home ? nfl() : board('nfl', d) || [], ps = P.players.map(p => { const id = val('p|' + p.id)?.team; return { p, g: id && all.find(g => (g.h.id === id || g.a.id === id) && !g.off) }; }).map(x => x.p.lg ? driverCard(x.p) : (home ? val('p|' + x.p.id) : x.g) ? playerCard(x.p, x.g) : '').filter(Boolean);
+    if (ps.length) h += `<section><h2>Players I follow</h2><div class="gs" style="margin-top:8px">${ps.join('')}</div></section>`;
   }
   h += `<div class="ch" role="group" aria-label="Filter games">${FILTERS.map(([k, n]) => `<button data-a="filt" data-v="${k}" aria-pressed="${filt === k}">${n}</button>`).join('')}</div>`;
   // With a filter on, show everything that matches, including games already pinned above.
@@ -352,8 +377,8 @@ function draw() {
   const gamesN = n => `${n} ${n === 1 ? 'game' : 'games'}`;
   let any = false, wait = false;
   shown().forEach((lg, i) => {
-    const race = LG[lg].race && home, c = D.get(race ? 'r' : `b|${lg}|${d}`), n = filt !== 'all' ? 12 : i < 3 ? 5 : 3; if (!c || (!c.v && !c.bad)) wait = true;
-    const gs = pass(race ? races() : hide(c?.v) || []).filter(g => home || !g.race || ymd(sportsDay(g.t)) === d);
+    const race = LG[lg].race && home, c = D.get(race ? 'r|' + lg : `b|${lg}|${d}`), n = filt !== 'all' ? 12 : i < 3 ? 5 : 3; if (!c || (!c.v && !c.bad)) wait = true;
+    const gs = pass(race ? races(lg) : hide(c?.v) || []).filter(g => home || !g.race || ymd(sportsDay(g.t)) === d);
     let nx = null, label = '';
     if (home && LG[lg].ahead) for (let k = 1; k <= 6; k++) {
       const dd = addDays(day(), k), fg = pass(board(lg, ymd(dd)) || []);
@@ -371,7 +396,7 @@ function draw() {
   stat();
 }
 function stat() {
-  const d = ymd(day()), cs = (wall ? [wall] : shown()).map(l => D.get(LG[l].race && home ? 'r' : `b|${l}|${d}`)).filter(Boolean), good = cs.filter(c => c.at), bad = cs.filter(c => c.bad), el = $('#stat');
+  const d = ymd(day()), cs = (wall ? [wall] : shown()).map(l => D.get(LG[l].race && home ? 'r|' + l : `b|${l}|${d}`)).filter(Boolean), good = cs.filter(c => c.at), bad = cs.filter(c => c.bad), el = $('#stat');
   const at = Math.max(0, ...good.map(c => c.at)), clock = new Date(at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   el.className = bad.length ? 'bad' : '';
   const tx = bad.length ? (bad.length === cs.length ? "Can't reach ESPN" : "Some leagues didn't load") + (at ? `. Last update ${clock}` : '') + '. Retrying.' : at ? '' : 'Loading scores', ut = at ? `Updated ${clock}` : ''; if ($('#upd').textContent !== ut) $('#upd').textContent = ut;
@@ -388,10 +413,10 @@ function sheet() {
   <h3>My teams</h3>${gs(P.teams.map(t => o(`<button class="tl" data-a="team" data-v="${esc('t' + t.lg + t.id)}"><span>${esc(tn(t))}</span><small>${val(tkey(t)) && idle(viewOf(t), Date.now()) ? 'Out of season' : ''}</small></button><span class="ic" style="flex:none" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>`)).join('') || '<p class="empty">No teams yet.</p>')}<h3>Settings</h3>
   ${box('teams', 'Add or reorder teams', '', '<p class="h"><label for="ts">Find a team</label></p><input id="ts" type="search" placeholder="Team or school" autocomplete="off"><div id="tr" style="margin-bottom:12px"></div>' + gs(P.teams.map((t, i) => o(`<span>${esc(tn(t))}</span>${ar('tm', i + '|-1', !i, tn(t), 1)}${ar('tm', i + '|1', i === P.teams.length - 1, tn(t))}${rm('unf', i, tn(t))}`)).join('')) + '<p class="h">You can also tap any game and choose Follow. A team leaves the front page after three weeks without a game, and comes back when one is close.</p>')}
   ${box('svc', 'My streaming services', P.svc.length ? SERVICES.filter(x => P.svc.includes(x[0])).map(x => x[1].split(' (')[0]).join(', ') : 'Not set', '<p class="h">Pick what you have. Live games on those get a Watch button, and Watch now only picks from them.</p>' + gs(SERVICES.map(([k, n]) => o(sw('sv', k, P.svc.includes(k), n))).join('')))}
-  ${box('players', 'Players I follow', P.players.map(p => p.name).join(', '), gs(P.players.map((p, i) => o(`<span>${esc(p.name)}</span>${ar('pm', i + '|-1', !i, p.name, 1)}${ar('pm', i + '|1', i === P.players.length - 1, p.name)}${rm('unp', i, p.name)}`)).join('')) + `<p class="h"><label for="ps">Add an NFL player</label></p><input id="ps" type="search" placeholder="Player name" autocomplete="off"><div id="pr"></div>`)}
+  ${box('players', 'Players I follow', P.players.map(p => p.name).join(', '), gs(P.players.map((p, i) => o(`<span>${esc(p.name)}</span>${ar('pm', i + '|-1', !i, p.name, 1)}${ar('pm', i + '|1', i === P.players.length - 1, p.name)}${rm('unp', i, p.name)}`)).join('')) + `<p class="h"><label for="ps">Add an NFL player or NASCAR driver</label></p><input id="ps" type="search" placeholder="Player name" autocomplete="off"><div id="pr"></div>`)}
   ${box('spoil', 'Hide scores until I look', P.spoil.length ? P.spoil.length + ' on' : 'Off', '<p class="h">Scores, results, records and stats stay hidden until you tap the game and choose Show. Alerts won\'t give them away either.</p>' + gs([...P.teams.map(t => [spoilKey(t), tn(t)]), ...P.order.map(l => [l, 'All ' + LG[l].name])].map(([k, n]) => o(sw('sp', k, P.spoil.includes(k), n))).join('')))}
   ${box('leagues', 'Leagues and order', P.order.length - P.hideLg.length + ' showing', gs(P.order.map((l, i) => o(`${sw('lg', l, !P.hideLg.includes(l), LG[l].name)}${ar('lm', i + '|-1', !i, LG[l].name, 1)}${ar('lm', i + '|1', i === P.order.length - 1, LG[l].name)}`) + (LG[l].ranked && !P.hideLg.includes(l) ? `<div class="o sub">${sw('rk', l, P.rankedOnly.includes(l), 'Ranked teams only')}</div>` : '')).join('')))}
-  ${box('alerts', 'Alerts', pushOn ? 'On' : 'Off', (pushOn ? '' : '<button class="bt" data-a="push">Turn on alerts</button>') + '<p class="h" id="pm" role="status">' + esc(pushMsg) + '</p>' + gs([['start', 'My teams are starting'], ['final', 'My teams\' final scores'], ['close', 'Close games, late (ranked, NFL, my teams)'], ['upset', 'Top-15 team losing late'], ['race', 'NASCAR race starting (never results)']].map(([k, n]) => o(sw('al', k, A[k], n))).join('')) + (pushOn ? '<button class="bt" data-a="unpush">Turn off alerts</button>' : ''))}
+  ${box('alerts', 'Alerts', pushOn ? 'On' : 'Off', (pushOn ? '' : '<button class="bt" data-a="push">Turn on alerts</button>') + '<p class="h" id="pm" role="status">' + esc(pushMsg) + '</p>' + gs([['start', 'My teams are starting'], ['final', 'My teams\' final scores'], ['close', 'Close games, late (ranked, NFL, my teams)'], ['upset', 'Top-15 team losing late'], ['race', 'NASCAR races starting (never results)']].map(([k, n]) => o(sw('al', k, A[k], n))).join('')) + (pushOn ? '<button class="bt" data-a="unpush">Turn off alerts</button>' : ''))}
   ${box('look', 'Dark mode', { auto: 'Same as phone', dark: 'On', light: 'Off' }[P.theme], gs([['auto', 'Same as phone'], ['dark', 'On'], ['light', 'Off']].map(([k, n]) => o(`<label><span>${n}</span><input type="radio" name="th" data-a="theme" data-v="${k}" ${P.theme === k ? 'checked' : ''}></label>`)).join('')))}
   ${box('more', 'Betting lines and widget', P.odds ? 'Lines on' : '', gs(o(sw('odds', '', P.odds, 'Show pregame betting lines'))) + '<button class="bt" data-a="wlink">Copy widget link for KWGT</button><p class="h">Copy it again after you change teams or hidden scores.</p>')}
   ${P.hideTeams.length || P.hideGames.length ? box('hidden', 'Hidden teams and games', P.hideTeams.length + P.hideGames.length, gs(P.hideTeams.map((t, i) => o(`<span>${esc(t.name)}, ${esc(LG[t.lg]?.name)}</span>${rm('unt', i, t.name, 'Show')}`)).join('') + P.hideGames.map((g, i) => o(`<span>${esc(g.name)}</span>${rm('ung', i, g.name, 'Show')}`)).join(''))) : ''}</div>`;
@@ -404,13 +429,13 @@ let found = [];
 const lookup = async (type, q) => (await (await fetch(`https://site.web.api.espn.com/apis/common/v3/search?region=us&lang=en&limit=20&type=${type}&query=` + encodeURIComponent(q), { signal: AbortSignal.timeout(9000) })).json()).items || [];
 let findT; document.addEventListener('input', e => { const team = e.target.id === 'ts'; if (!team && e.target.id !== 'ps') return; clearTimeout(findT); findT = setTimeout(async () => {
   const q = e.target.value.trim(), el = $(team ? '#tr' : '#pr'); if (!el) return; if (q.length < 3) { el.innerHTML = ''; return; }
-  const list = rows => rows.length ? `<div class="gs" style="margin-top:8px">${rows.map(([n, a, v]) => `<div class="o"><span>${esc(n)}</span><button class="link" data-a="${a}" data-v="${esc(v)}">Follow</button></div>`).join('')}</div>` : `<p class="h">No ${team ? 'teams' : 'NFL players'} found.</p>`;
+  const list = rows => rows.length ? `<div class="gs" style="margin-top:8px">${rows.map(([n, a, v]) => `<div class="o"><span>${esc(n)}</span><button class="link" data-a="${a}" data-v="${esc(v)}">Follow</button></div>`).join('')}</div>` : `<p class="h">No ${team ? 'teams' : 'NFL players or NASCAR drivers'} found.</p>`;
   try {
     const items = await lookup(team ? 'team' : 'player', q); if (e.target.value.trim() !== q) return;
     if (team) {
       found = items.map(x => { const l = Object.values(LG).find(l => !l.race && l.path === x.sport + '/' + x.league); return l && mkTeam(l.id, { id: String(x.id), name: (l.ranked ? x.location : x.sport === 'soccer' ? x.displayName : x.name) || x.displayName, color: x.color || '', alt: x.alternateColor || '', logo: x.logos?.[0]?.href || '' }); }).filter(t => t && !P.teams.some(p => p.lg === t.lg && p.id === t.id));
       el.innerHTML = list(found.map((t, i) => [`${t.name}, ${LG[t.lg].name}`, 'addt', i]));
-    } else el.innerHTML = list(items.filter(x => x.league === 'nfl' && !P.players.some(p => p.id === x.id)).map(x => [x.displayName, 'addp', x.id + '|' + x.displayName]));
+    } else el.innerHTML = list(items.map(x => ({ x, lg: SERIES.find(l => LG[l].path === 'racing/' + x.league) })).filter(({ x, lg }) => (lg || x.league === 'nfl') && !P.players.some(p => p.id === (lg ? 'd' : '') + x.id)).map(({ x, lg }) => [x.displayName + (lg ? ', NASCAR' : ''), 'addp', [(lg ? 'd' : '') + x.id, x.displayName, lg || '', x.headshot?.href ? 1 : ''].join('|')]));
   } catch { el.innerHTML = '<p class="h">Search didn\'t load. Try again.</p>'; }
 }, 350); });
 /* ---------- Profiles ----------
@@ -521,7 +546,7 @@ document.addEventListener('click', e => {
   if (a === 'sp') { P.spoil = flip(P.spoil, v, b.checked);
     // Games that ended a while ago stay visible: hiding is for what's coming, not results already seen.
     if (b.checked) P.seen = [...new Set([...P.seen, ...[...D.values()].flatMap(c => Array.isArray(c.v) ? c.v : []).filter(x => x.done && x.t < Date.now() - DAY / 2 && isHidden(x, P)).map(x => x.id)])].slice(-150); } if (a === 'al') P.alerts[v] = b.checked; if (a === 'sv') P.svc = flip(P.svc, v, b.checked);
-  if (a === 'unp') P.players.splice(+v, 1); if (a === 'addp') { P.players.push({ id, name: tid.split(' ').slice(1).join(' ') || tid }); }
+  if (a === 'unp') P.players.splice(+v, 1); if (a === 'addp') { P.players.push({ id, name: tid.split(' ').slice(1).join(' ') || tid, ...(v.split('|')[2] && { full: tid, lg: v.split('|')[2], shot: !!v.split('|')[3] }) }); }
   if (a === 'undo') { P = loadPrefs(undo); look(); $('#toast').hidden = true; }
   if (a === 'hidel') { P.hideLg = flip(P.hideLg, v, true); toast(`${LG[v].name} hidden`, was); }
   if (a === 'hideg' && g) { P.hideGames = [...P.hideGames.filter(x => x.t > Date.now() - 7 * 864e5), { id, t: g.t, name: `${g.a.name} at ${g.h.name}` }]; open = ''; toast('Game hidden', was); }
@@ -537,7 +562,7 @@ document.addEventListener('click', e => {
   prefs(); draw(); if ($('#dlg').open && a !== 'addt') sheet(); tick();
 });
 document.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.style.visibility = 'hidden'; }, true);
-const keepCache = () => { const td = today(); save('scores_cache2', JSON.stringify([...D].filter(([k, c]) => c.v && (!k.startsWith('b|') || k.endsWith(td)) && !/^(st|n)\|/.test(k) && !(/^[os]\|/.test(k) && c.at < Date.now() - 2 * DAY)).map(([k, c]) => [k, c.v, c.at]))); };
+const keepCache = () => { const td = today(); save('scores_cache3', JSON.stringify([...D].filter(([k, c]) => c.v && (!k.startsWith('b|') || k.endsWith(td)) && !/^(st|n)\|/.test(k) && !(/^[eos]\|/.test(k) && c.at < Date.now() - 2 * DAY)).map(([k, c]) => [k, c.v, c.at]))); };
 document.addEventListener('visibilitychange', () => document.hidden ? keepCache() : (draw(), tick(), pullProfile()));
 $('#dp').addEventListener('change', e => { if (!e.target.value) return; const [y, m, dd] = e.target.value.split('-').map(Number); off = Math.round((new Date(y, m - 1, dd, 12) - sportsDay(Date.now())) / DAY); open = ''; more.clear(); scrollTo(0, 0); draw(); tick(); });
 addEventListener('popstate', () => { page = ''; open = ''; scrollTo(0, 0); draw(); });
