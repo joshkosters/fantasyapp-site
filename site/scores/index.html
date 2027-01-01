@@ -194,7 +194,7 @@ function tick() {
 
 const time = g => g.tbd ? 'TBD' : new Date(g.t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 const dayName = t => { const n = Math.round((sportsDay(t) - sportsDay(Date.now())) / 864e5); return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n === -1 ? 'Yesterday' : new Date(t).toLocaleDateString([], n > 1 && n < 7 ? { weekday: 'short' } : { month: 'short', day: 'numeric' }); };
-const img = (u, w = 26) => /^https:\/\/a\.espncdn\.com\//.test(u) ? `<img src="${esc(u.replace(/^(https:\/\/a\.espncdn\.com)\/i\/(.*)$/, `$1/combiner/i?img=/i/$2&w=${w * 3}&h=${w * 3}`))}" alt="" loading="lazy">` : '<span></span>';
+const img = (u, w = 26) => /^https:\/\/a\.espncdn\.com\//.test(u) ? `<img src="${esc(u.replace(/^(https:\/\/a\.espncdn\.com)\/i\/(.*)$/, `$1/combiner/i?img=/i/$2&h=${w * 3}`))}" alt="" loading="lazy">` : '<span></span>';
 const rk = s => s.rank ? `<span class="rk">${s.rank}</span>` : '';
 const follow = g => P.teams.some(t => has(g, t)) || inGame(g).length > 0;
 const status = g => g.off || (g.state === 'post' ? g.det || 'Final' : g.race && live(g) ? (g.lap ? 'Lap ' + g.lap : 'Live') : g.det);
