@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Loading">
+<style>
+.s{animation:s 1.6s ease-in-out infinite}.f{stroke-dasharray:158 400;animation:f 1.6s ease-in-out infinite}
+@keyframes s{0%,6%,100%{transform:rotate(-23deg)}36%{transform:rotate(6deg)}48%,76%{transform:rotate(0)}}
+@keyframes f{0%,14%,100%{stroke-dashoffset:158}44%,76%{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.s,.f{animation:none}}
+</style>
+<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1e4684"/><stop offset="1" stop-color="#10264a"/></linearGradient><linearGradient id="f" gradientUnits="userSpaceOnUse" x1="42" y1="0" x2="120" y2="0"><stop stop-color="#a9bbd6"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
+<rect width="512" height="512" rx="116" fill="url(#a)"/>
+<g transform="translate(180 356)" fill="none" stroke-width="92" stroke-linecap="round"><path class="f" d="M0 0H158" stroke="url(#f)"/><path class="s" d="M0 0L88-208" stroke="#ffc72e"/></g>
+</svg>
