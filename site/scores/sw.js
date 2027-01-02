@@ -1,5 +1,5 @@
 // Scores: offline support. Network first for the page, cache fallback.
-const C = 'scores-v23';
+const C = 'scores-v24';
 const CORE = ['/scores/', '/scores/core.js?v=11', '/scores/manifest.webmanifest', '/scores/icon-192.png?v=2', '/scores/sans.woff2', '/scores/cond.woff2'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(CORE)).catch(() => {})); });
 self.addEventListener('activate', e => e.waitUntil((async () => {
