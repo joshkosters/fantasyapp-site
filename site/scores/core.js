@@ -72,6 +72,9 @@ const side = c => {
     rec: rec?.summary || rec?.displayValue || '', win: c.winner === true, lines: (c.linescores || []).map(l => String(l.displayValue ?? l.value ?? '')),
   };
 };
+// ESPN says "2nd" in every sport; spell out what it's the 2nd of. Soccer gives only the minute, so the half comes from the period.
+const UNIT = { cfb: 'quarter', nfl: 'quarter', nba: 'quarter', wnba: 'quarter', wbb: 'quarter', mbb: 'half', nhl: 'period' };
+export const clockText = (det, lg, per) => det === 'HT' ? 'Halftime' : UNIT[lg] ? det.replace(/\b([1-4](?:st|nd|rd|th))$/, `$1 ${UNIT[lg]}`).replace(' - ', ' \u00b7 ') : LG[lg]?.path.startsWith('soccer') && /^\d+'/.test(det) && (per === 1 || per === 2) ? `${det} \u00b7 ${per === 1 ? '1st' : '2nd'} half` : det;
 // One shape for both the scoreboard feed and the team schedule feed. Returns null for anything that isn't team vs team.
 export const norm = (ev, lg) => {
   const c = ev?.competitions?.[0], cs = c?.competitors || [];
@@ -81,7 +84,7 @@ export const norm = (ev, lg) => {
   const tv = [...new Set([...(c.broadcasts || []).flatMap(b => b.names || [b.media?.shortName]), ...(c.broadcasts?.length ? [] : (c.geoBroadcasts || []).map(b => b.media?.shortName))].filter(Boolean))];
   return {
     id: String(ev.id), lg, t: Date.parse(ev.date || c.date), state: ty.state || 'pre', done: !!ty.completed, off: ty.state === 'post' && !ty.completed ? ty.description || 'Off' : /POSTPONED|CANCELED/.test(ty.name || '') ? ty.description : '',
-    tbd: ev.timeValid === false || c.timeValid === false || /TBD/.test(ty.shortDetail || ''), det: ty.shortDetail || ty.detail || '', per: st.period || 0, clock: st.displayClock || '',
+    tbd: ev.timeValid === false || c.timeValid === false || /TBD/.test(ty.shortDetail || ''), det: ty.state === 'in' ? clockText(ty.shortDetail || ty.detail || '', lg, st.period) : ty.shortDetail || ty.detail || '', per: st.period || 0, clock: st.displayClock || '',
     tv: tv.slice(0, 2).join(', '), tvs: tv, note: c.notes?.[0]?.headline || '', venue: [c.venue?.fullName, c.venue?.address?.city].filter(Boolean).join(', '), neutral: !!c.neutralSite,
     odds: ty.state === 'pre' ? lineText(o) : '',
     sit: s.downDistanceText || s.shortDownDistanceText || '', poss: String(s.possession || ''), red: !!s.isRedZone, last: s.lastPlay?.text || '',
@@ -301,7 +304,7 @@ export const roots = (rows, games, t, now) => {
 /* ---------- Alerts ---------- (worked out on the server in functions/api/scores-push.js) */
 const vs = g => `${g.a.rank ? g.a.rank + ' ' : ''}${g.a.name} at ${g.h.rank ? g.h.rank + ' ' : ''}${g.h.name}`, sc = g => `${g.a.name} ${g.a.score}, ${g.h.name} ${g.h.score}`;
 export const alertsFor = (raw, p, now) => {
-  const out = [], on = p.alerts, add = (g, k, title, body) => out.push({ id: `${g.id}:${k}`, title, body: [body, g.tv && 'On ' + g.tv].filter(Boolean).join('. ') });
+  const out = [], on = p.alerts, add = (g, k, title, body) => out.push({ id: `${g.id}:${k}`, title, body: [!g.race && LG[g.lg].name, body, g.tv && 'On ' + g.tv].filter(Boolean).join('. ') });
   for (const r of raw) {
     const mine = p.teams.some(t => has(r, t)); if (r.off || (!mine && (p.hideLg.includes(r.lg) || (!r.race && !keep(r, p))))) continue;
     const soon = !r.tbd && r.t - now < 11 * 60e3 && now - r.t < 6 * 60e3;

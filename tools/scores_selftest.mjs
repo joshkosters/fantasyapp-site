@@ -1,6 +1,6 @@
 // node tools/scores_selftest.mjs
 import assert from 'node:assert/strict';
-import { norm, teamView, result, top, keep, loadPrefs, sportsDay, ymd, colors, contrast, DEFAULTS, parsePlayer, hot, close, scoreboardPath, schedulePath, playerPath, linesPath, parseLines, parseNews, changes, sift, ranked, LEAGUES , veil, idle, isHidden, playerText, parseLine, canWatch, watchOn, watchNow, roots, alertsFor, normRace, linePath, racePath, standPath, newsPath, LG, sameDriver, driverIn, nth, leadRace } from '../site/scores/core.js';
+import { norm, teamView, result, top, keep, loadPrefs, sportsDay, ymd, colors, contrast, DEFAULTS, parsePlayer, hot, close, scoreboardPath, schedulePath, playerPath, linesPath, parseLines, parseNews, changes, sift, ranked, LEAGUES , veil, idle, isHidden, playerText, parseLine, canWatch, watchOn, watchNow, roots, alertsFor, normRace, linePath, racePath, standPath, newsPath, LG, clockText, sameDriver, driverIn, nth, leadRace } from '../site/scores/core.js';
 import { raceOn, regulars, entries } from '../functions/api/scores-entries.js';
 import { okEndpoint, cleanPrefs, leaguesFor, nextLook, settle } from '../functions/api/scores-push.js';
 import { face, pick } from '../functions/api/scores-widget.js';
@@ -124,4 +124,7 @@ for (const [a, b] of [['Austin J Hill', 'Austin Hill'], ['Kyle Busch', 'Kurt Bus
 assert.equal(regulars([]).size, 0); assert.deepEqual([1, 2, 3, 4, 11, 12, 13, 21, 22, 30].map(nth), ['1st', '2nd', '3rd', '4th', '11th', '12th', '13th', '21st', '22nd', '30th']);
 assert.equal(raceOn([{ race_id: 1, race_date: '2027-02-19T00:00:00' }, { race_id: 2, race_date: '2027-02-20T17:00:00' }], '20270220').race_id, 2); assert.equal(raceOn([{ race_id: 2, race_date: '2027-02-20T17:00:00' }], '20270301'), undefined);
 { const r = (id, h, state) => ({ id, t: now + h * H, state }); assert.equal(leadRace([r('a', -30, 'hid'), r('b', 20, 'pre'), r('c', 5, 'pre')], now).id, 'c'); assert.equal(leadRace([r('a', -2, 'hid'), r('c', 5, 'pre')], now).id, 'a'); assert.equal(leadRace([r('a', -30, 'post')], now).id, 'a'); }
+// "2nd" alone could be a quarter, half or period
+for (const [d, lg, per, out] of [['3:45 - 2nd', 'mbb', 2, '3:45 · 2nd half'], ['3:45 - 2nd', 'nba', 2, '3:45 · 2nd quarter'], ['3:45 - 4th', 'cfb', 4, '3:45 · 4th quarter'], ['3:45 - 2nd', 'nhl', 2, '3:45 · 2nd period'], ['End of 1st', 'nhl', 1, 'End of 1st period'], ["65'", 'epl', 2, "65' · 2nd half"], ["45'+2'", 'mls', 1, "45'+2' · 1st half"], ['HT', 'epl', 1, 'Halftime'], ['Halftime', 'cfb', 2, 'Halftime'], ['1:10 - OT', 'nfl', 5, '1:10 · OT'], ['Top 5th', 'mlb', 5, 'Top 5th']]) assert.equal(clockText(d, lg, per), out);
+assert.ok(alertsFor([T('post', { win: '8' })], ap, now)[0].body.startsWith('NFL'), 'alerts name the sport');
 console.log('scores ok');
