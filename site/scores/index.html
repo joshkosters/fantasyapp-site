@@ -293,9 +293,11 @@ function card(t, only) {
   if (!g) return `<div class="tm" ${sty}><button disabled>${tile}<span>${nm}<br><span class="sb">${!c || (!c.v && !c.bad) ? 'Loading schedule' : c.bad ? "Couldn't load schedule" : 'No games listed'}</span></span></button></div>`;
   const r = result(g, t), body = on ? detail(g, guide(t) + plan(v, t, g), `<button class="ol" data-a="team" data-v="${esc(key)}">All scores and schedule</button>`) : '', btn = `data-a="open" data-v="${esc(key)}" aria-expanded="${on}"`;
   if (live(g)) return `<div class="t" ${sty}><button ${btn}><span class="st"><span class="lg">${esc(LG[t.lg].name)}</span><span class="net">${esc(g.tv)}</span></span>${onLine(g)}${bug(g, s => s.id === t.id ? t.logo : s.logo, t.id)}${sub(g)}${foot(g)}</button>${watchBtn(g)}${body}</div>`;
+  // Team schedules leave records out. Scoreboards have them: all week for the NFL, game day for everyone else.
+  const wk = g.state === 'pre' && t.lg === 'nfl' && nfl().find(x => x.id === g.id), rec = g.state === 'pre' && (r.them.rec || (wk && [wk.h, wk.a].find(x => x.id === r.them.id)?.rec));
   const dn = dayName(g.t), near = dn === 'Today' || dn === 'Tomorrow', none = g.state === 'post' && !v.next.length && Date.now() - g.t > 18 * 3600e3;
   const [big, small] = g.off ? [g.off, dn] : g.state === 'hid' ? ['Hidden', `${dn}, ${time(g)}`] : g.state === 'pre' ? [near ? time(g) : dn, [near ? dn : time(g), g.tv].filter(Boolean).join(', ')] : [`${r.wl} ${r.score}`, `${g.det || 'Final'}, ${dn.toLowerCase().replace(/^[a-z]{3} /, m => m[0].toUpperCase() + m.slice(1))}`];
-  return `<div class="tm" ${sty}><button ${btn}>${tile}<span>${nm}<br><span class="sb">${r.us.rank ? `No. ${r.us.rank}, ` : ''}${r.at} ${r.them.rank ? r.them.rank + ' ' : ''}${esc(r.them.name)}${g.state === 'pre' && r.them.rec ? ` (${esc(r.them.rec)})` : ''}${none ? '. No upcoming game listed' : ''}</span></span><span class="r"><span class="n big">${esc(big)}</span><br><span class="sb">${esc(small)}</span>${lineOf(g)}</span>${sub(g)}</button>${watchBtn(g)}${body}</div>`;
+  return `<div class="tm" ${sty}><button ${btn}>${tile}<span>${nm}<br><span class="sb">${r.us.rank ? `No. ${r.us.rank}, ` : ''}${r.at} ${r.them.rank ? r.them.rank + ' ' : ''}${esc(r.them.name)}${rec ? ` (${esc(rec)})` : ''}${none ? '. No upcoming game listed' : ''}</span></span><span class="r"><span class="n big">${esc(big)}</span><br><span class="sb">${esc(small)}</span>${lineOf(g)}</span>${sub(g)}</button>${watchBtn(g)}${body}</div>`;
 }
 // The player leads; the matchup supports.
 function playerCard(p, g) {
