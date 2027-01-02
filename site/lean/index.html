@@ -21,7 +21,7 @@ h1{font-size:36px}h2{font-size:27px}h3{font-size:21px}p{margin:0}
 .mute{color:var(--mute)}.sm{font-size:14px}.err{color:light-dark(#b1341c,#ff9b85);font-weight:600}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .card{background:var(--card);border-radius:22px;padding:18px}
-.k-cal{background:var(--navy);color:#fff}.k-car{background:var(--brick);color:#fff}.k-lif{background:var(--maize);color:var(--dark)}.k-res{background:var(--card)}
+.k-cal{background:var(--navy);color:#fff}.k-car{background:var(--brick);color:#fff}.k-lif{background:var(--maize);color:var(--dark)}.k-res{background:var(--card)}.k-str{background:var(--water)}.k-str .btn.glass{background:light-dark(#ffffffa6,#ffffff2b)}
 .hd{padding:calc(22px + env(safe-area-inset-top)) 0 14px}
 .av{width:46px;height:46px;border-radius:50%;background:var(--card);display:grid;place-items:center;color:var(--mute)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:14px;background:var(--accent);color:var(--onaccent);font-weight:700;text-align:center;white-space:nowrap}
@@ -88,7 +88,7 @@ button:active{opacity:.7}button:disabled{cursor:default}
 .up{margin-top:12px;background:light-dark(#fff3cd,#3b3416);border-radius:14px;padding:10px 12px;font-size:15px;font-weight:600}
 .lv{display:flex;gap:8px;margin-top:12px}.lv{align-items:center}
 .rest{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:588px;margin:auto;z-index:6;background:var(--maize);color:var(--dark);border-radius:18px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 24px -8px #0008}.rest[hidden]{display:none}.rest .num{font-size:34px;flex:1}.rest button{background:#10233f1f;padding:0 16px;font-weight:700}
-.segs{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px;margin:10px 0 2px}.segs i{display:block}.e-w{background:light-dark(#b9c6d6,#46607f)}.e-e{background:light-dark(#3f7fc4,#5f9fe0)}.e-h{background:var(--brick)}.e-i{background:var(--maize)}
+.segs{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px;margin:10px 0 2px}.segs i{display:block}:where(.segs i){background:light-dark(#3f7fc4,#5f9fe0)}.segs .e-b{background:var(--brick)}.segs .e-r{background:light-dark(#b9c6d6,#46607f)}.e-w{background:light-dark(#b9c6d6,#46607f)}.e-e{background:light-dark(#3f7fc4,#5f9fe0)}.e-h{background:var(--brick)}.e-i{background:var(--maize)}
 .steps{margin:0;padding-left:22px;display:grid;gap:10px}
 /* nav, sheet, overlay */
 nav{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);z-index:5;padding-bottom:env(safe-area-inset-bottom)}nav .w{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:6px 8px}
@@ -117,7 +117,7 @@ video{width:100%;border-radius:18px;background:#000;aspect-ratio:4/3;object-fit:
 <div id="rest" class="rest" hidden></div><div id="sheet" class="sheet" hidden></div><div id="run" hidden></div><div id="gate" hidden></div><p id="st" role="status"></p>
 <!-- down here so the loading mark paints while these download -->
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
-<script src="core.js?v=7"></script>
+<script src="core.js?v=8"></script>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app');
@@ -128,8 +128,8 @@ const SLOTS={b:'Breakfast',l:'Lunch',d:'Dinner',s:'Snacks'},DL=['Monday','Tuesda
 const fmt=(d,o={month:'short',day:'numeric'})=>d.toLocaleDateString('en-US',o),R=v=>Math.round(num(v)),C=v=>R(v).toLocaleString('en-US'),r1=v=>Math.round(v*10)/10;
 
 /* ---------- state: S.d[date] = {t, food:[{n,c,p,b,f,m}], water, wt, type, sets:{ex:{v,w,r}}, done, min, miles, ses} ---------- */
-const BLANK={t:0,goal:{cal:2100,p:150,water:100,steps:8000,lo:170,hi:175,start:185,ht:'',age:'',mb:7,mm:14},beer:{from:'2026-12-28',to:'2027-06-28'},wk:{},plan:[...PLAN],lv:{},list:{},foods:{},meals:{},fav:{},d:{}};
-const fill=s=>({...BLANK,...s,goal:{...BLANK.goal,...s?.goal}});
+const BLANK={t:0,goal:{cal:2100,p:150,water:100,steps:8000,lo:170,hi:175,start:185,ht:'',age:'',mb:7,mm:14,bed:'22:30'},step:{cardio:0,box:0,stretch:0},beer:{from:'2026-12-28',to:'2027-06-28'},wk:{},plan:[...PLAN],lv:{},list:{},foods:{},meals:{},fav:{},d:{}};
+const fill=s=>({...BLANK,...s,goal:{...BLANK.goal,...s?.goal},step:{...BLANK.step,...s?.step}});
 let S=fill({});try{S=fill(JSON.parse(localStorage.getItem('lean')||'{}'))}catch{}
 const today=()=>dateKey(new Date());
 let view='today',sel=today(),sheet=null,rf='all',tipSkip=0,rv='all',pw=null,pm='week',pk=today(),pd=null;
@@ -142,7 +142,7 @@ const when=k=>k==today()?'Today':k==dateKey(addDays(new Date(),-1))?'Yesterday':
 const low=k=>when(k).replace(/^(Today|Yesterday)$/,x=>x.toLowerCase());
 
 /* ---------- screens ---------- */
-const SHORT={push:'Push',legs:'Legs',pull:'Pull',full:'Circuit',cardio:'Cardio',lift:'Lift',rest:'Rest'};
+const SHORT={push:'Push',legs:'Legs',pull:'Pull',full:'Circuit',cardio:'Cardio',lift:'Lift',rest:'Rest',abs:'Abs',wlegs:'Legs',box:'Box',stretch:'Stretch'};
 function strip(){
   const m=monday(parseKey(sel));
   return `<div class="strip"><button data-a="week" data-n="-7" aria-label="Previous week">‹</button>${DL.map((l,i)=>{const k=dateKey(addDays(m,i)),t=TYPES[typeOf(k)],dn=day(k).done;
@@ -160,6 +160,12 @@ function weightCard(){
     ch=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block;margin-top:12px" role="img" aria-label="Weight from ${ys[0]} to ${ys.at(-1)} pounds, goal ${g.lo} to ${g.hi}"><rect x="0" width="${W}" y="${y(g.hi)}" height="${y(g.lo)-y(g.hi)}" rx="6" fill="#ffc72e" opacity=".38"/><text x="8" y="${(y(g.hi)+y(g.lo))/2+4}" font-size="12" font-weight="600" fill="currentColor">Goal ${g.lo}–${g.hi}</text><polyline points="${pts.map(p=>x(p[0]).toFixed(1)+','+y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${x(pts.at(-1)[0])}" cy="${y(ys.at(-1))}" r="5" fill="var(--accent)"/></svg><div class="row mute sm"><span>${fmt(new Date(pts[0][0]))}</span><span>${fmt(new Date(pts.at(-1)[0]))}</span></div>`}
   const msg=avg==null?`Starting around ${g.start} lb, aiming for ${g.lo}–${g.hi}. Weigh in a few mornings a week.`:avg<g.lo?`${r1(avg)} lb average is below your range. Raise your calorie target in Settings.`:avg<=g.hi?`${r1(avg)} lb average. You're in your range. Add about 400 calories a day to hold here.`:`${r1(avg)} lb average over 7 days, ${r1(avg-g.hi)} lb to your range.`;
   return `<section class="card"><h3>Weight</h3><p class="mute sm" style="margin-top:4px">${msg}</p>${ch}<form class="wts" data-form="wt"><input name="wt" type="number" inputmode="decimal" step="0.1" min="80" max="500" required value="${esc(day().wt)}" placeholder="Weight, lb" aria-label="Weight in pounds"><button class="btn soft">Save</button></form></section>`}
+const HAB={caf:()=>'No caffeine after 2 pm',eat:b=>`Done eating by ${hoursBefore(b,3)}`,scr:b=>`Screens off by ${hoursBefore(b,1)}`};
+function sleepCard(){
+  const d=day(),st=STAGES[S.ramp?.s||0],b=S.goal.bed||'22:30';
+  return `<section class="card"><div class="row"><h3>Sleep</h3><label class="row sm" style="gap:10px"><span class="mute">Last night</span><select data-sleep style="width:104px"><option value="">Hours</option>${Array.from({length:15},(_,i)=>4+i/2).map(h=>`<option value="${h}"${d.sleep==h?' selected':''}>${h} h</option>`).join('')}</select></label></div>
+<p class="mute sm" style="margin:6px 0 4px">${d.sleep?d.sleep>=st.sleep?`At your ${st.sleep}-hour goal.`:`${st.sleep-d.sleep} h under your ${st.sleep}-hour goal.`:`Goal: ${st.sleep} hours.`} In bed by ${hoursBefore(b,0)}.</p>
+${st.hab.map(h=>`<div class="li"><label><input type="checkbox" data-hab="${h}"${d.hab?.[h]?' checked':''}><span>${HAB[h](b)}</span></label></div>`).join('')}</section>`}
 function beerCard(){
   const b=beerStatus(S,today());if(!b)return '';const d=day(),inR=sel>=S.beer.from&&sel<S.beer.to&&sel<=today(),logged=beerDay(d)&&!d.beer,sl=b.slips?`${b.slips} day${b.slips==1?'':'s'} with beer`:'';
   return `<section class="card"><div class="row"><h3>No beer</h3><span class="mute sm">${b.over?'Finished':`until ${fmt(parseKey(S.beer.to))}`}</span></div>
@@ -169,16 +175,19 @@ ${inR?logged?`<p class="sm" style="margin-top:8px">Beer logged ${low(sel)}. Your
 const watchLine=d=>(d.hw||[]).map(w=>`${esc(w.n)}, ${w.min} min${w.miles?`, ${w.miles} mi`:''}`).join('; ');
 const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' hr ago':fmt(new Date(t))};
 function watchCard(){const d=day();return `<section class="card"><div class="row"><h3>Steps</h3><div><span class="num" style="font-size:30px">${d.steps?C(d.steps):'–'}</span> of ${C(S.goal.steps)}</div></div><div style="margin:10px 0 6px">${bar(num(d.steps),S.goal.steps)}</div>${d.hw?.length?`<p class="sm">From your watch: ${watchLine(d)}</p>`:''}<div class="row"><span class="mute sm">${S.hl.at?`Watch synced ${ago(S.hl.at)}`:'Not synced yet'}</span><button class="link sm" data-a="hsync">Sync now</button></div></section>`}
-function setsDone(){const t=TYPES[typeOf()];return(t.ex||[]).reduce((a,[e,n])=>a+Math.min(n,(day().sets?.[e]?.r||[]).filter(Boolean).length),0)}
+// the stage trims sets, but never hides ones already logged
+const exOf=(ty,d=day())=>(TYPES[ty].ex||[]).map(([e,n,...r])=>[e,Math.max(stageSets(S,n),(d.sets?.[e]?.r||[]).length),...r]);
+function setsDone(){return exOf(typeOf()).reduce((a,[e,n])=>a+Math.min(n,(day().sets?.[e]?.r||[]).filter(Boolean).length),0)}
 function vToday(){
   const t=TYPES[typeOf()],d=day(),g=S.goal,w=num(d.water),m=monday(parseKey(sel)),ks=DL.map((_,i)=>dateKey(addDays(m,i))),fed=ks.filter(k=>day(k).food?.length),av=i=>fed.length?R(fed.reduce((a,k)=>a+eaten(k)[i],0)/fed.length):0;
-  const tot=(t.ex||[]).reduce((a,e)=>a+e[1],0),sd=setsDone();
+  const tot=exOf(typeOf()).reduce((a,e)=>a+e[1],0),sd=setsDone();
   return `${strip()}<div class="stack" style="margin-top:12px">${fuelCard(1)}
 ${sel==today()?`<div class="tip"><p>${tipFor(new Date(),t.k,tipSkip)}</p><button class="link sm" data-a="tip" aria-label="Show another tip">Next tip</button></div>`:''}
 <section class="card waterc">${w?`<div class="lvl" style="height:${Math.min(100,w/g.water*100)}%"></div>`:''}<div class="row"><h3>Water</h3><div><span class="num" style="font-size:30px">${w}</span> of ${g.water} oz</div></div><div class="wb"><button data-a="water" data-n="-8" aria-label="Remove 8 ounces">−8</button><button data-a="water" data-n="8">+8 oz</button><button data-a="water" data-n="16">+16 oz</button><button data-a="water" data-n="24">+24 oz</button></div></section>
-<section class="card"><div class="row"><div><h3>${t.n}</h3><p class="mute sm" style="margin-top:4px">${d.done?'Done':t.ex?(sd?`${sd} of ${tot} sets done`:`${t.sub}, ${t.ex.length} exercises`):t.sub}</p></div>${t.k=='res'?'':`<button class="btn soft" data-a="go" data-v="train">${d.done?'View':sd?'Continue':'Start'}</button>`}</div></section>
-${beerCard()}
+<section class="card"><div class="row"><div><h3>${t.n}</h3><p class="mute sm" style="margin-top:4px">${d.done?'Done':t.ex?(sd?`${sd} of ${tot} sets done`:`${t.sub}, ${t.ex.length} exercises`):t.sub}</p></div>${typeOf()=='rest'?'':`<button class="btn soft" data-a="go" data-v="train">${d.done?'View':sd?'Continue':'Start'}</button>`}</div></section>
 ${S.hl?watchCard():''}
+${sleepCard()}
+${beerCard()}
 ${weightCard()}</div>`}
 
 // saved meals: S.meals[id] = {n, m: slot, sv: servings it makes, items:[{n,c,p,b,f}]}
@@ -193,22 +202,31 @@ function vFood(){
   return `${strip()}<div class="stack" style="margin-top:12px">${fuelCard()}${Object.entries(SLOTS).map(([s,l])=>{const it=fd.filter(e=>e.m==s);
   return`<section class="card"><div class="row"><h3>${l}</h3><div class="row">${it.length?`<span class="mute sm">${C(sumM(it.map(entryMacros))[0])} cal</span>`:''}<button class="link" data-a="log" data-m="${s}" aria-label="Add to ${l}">Add</button></div></div>${it.map(e=>`<div class="li"><div class="t">${esc(e.n)}<small>${C(e.c)} cal, ${R(e.p)} g protein</small></div><button class="x" data-a="unlog" data-i="${e.i}" aria-label="Remove ${esc(e.n)}">×</button></div>`).join('')}${it.length?`<button class="link sm" data-a="savemeal" data-m="${s}">Save as a meal</button>`:quickRow(s)}</section>`}).join('')}</div>`}
 
+function restNudge(ty){const n=trainedInRow(S,sel);return sel==today()&&n>=3&&!day().done&&!['rest','stretch'].includes(ty)?`<section class="card"><h3>You've trained ${n} days in a row</h3><p class="mute sm" style="margin:4px 0 12px">A rest or stretch day now usually makes the next session better.</p><button class="btn soft" data-a="restnow">Make today a stretch day</button></section>`:''}
+function stageCard(){
+  if(!S.ramp)return '';const s=S.ramp.s,st=STAGES[s],x=stageStatus(S,today()),nx=STAGES[s+1];
+  const note=!x.started?`Week 1 starts ${fmt(parseKey(S.ramp.from),{weekday:'long',month:'short',day:'numeric'})}.`:x.last?`Week ${x.week}. Stay here as long as it suits you.`:x.ready?`${x.done} sessions done. You're ready for the next stage.`:x.timeUp?`${x.done} of ${x.need} sessions done. Keep going here until you reach ${x.need}.`:`Week ${x.week} of 4. ${x.done} of ${x.need} sessions needed to move up.`;
+  return `<section class="card"><div class="row"><h3>Stage ${s+1} of ${STAGES.length}: ${st.n}</h3></div><p class="mute sm" style="margin:4px 0 10px">${st.d}</p>${x.last?'':bar(x.done,x.need)}<p class="sm" style="margin-top:8px">${note}</p>${x.ready&&nx?`<button class="btn block" style="margin-top:12px" data-a="stage" data-n="${s+1}">Move to stage ${s+2}: ${nx.n}</button>`:''}
+<details><summary class="sm">See all stages</summary>${STAGES.map((y,i)=>`<div class="li"><div class="t" style="padding:10px 0">${i+1}. ${y.n}<small>${y.d}</small><small>${y.plan.map(p=>SHORT[p]).join(', ')}</small></div>${i==s?'<span class="mute sm">Now</span>':`<button class="link sm" data-a="stage" data-n="${i}">Switch</button>`}</div>`).join('')}</details></section>`}
 function vTrain(){
   const ty=typeOf(),t=TYPES[ty],d=day();
   let body='';
   const how=t.ex?`<p class="sm mute" style="padding:0 4px">Warm up for 5 minutes, and stop if something hurts.${Object.values(S.d).some(x=>x.sets)?'':' Tap a circle after each set. Got fewer reps? Tap again to lower it.'}</p>`:'';
-  if(t.ex)body=t.ex.map(([e,n,lo,hi,rs])=>{const x=EX[e],s=d.sets?.[e],v=s?.r?.some(Boolean)?s.v:verOf(e),last=lastSets(S.d,e,v,sel),sec=x.u=='sec',u=sec?' sec':'',up=readyToProgress(last,n,hi),w=s?.w??last?.w??'';
+  const exs=exOf(ty).map(([e,n,lo,hi,rs])=>{const x=EX[e],s=d.sets?.[e],v=s?.r?.some(Boolean)?s.v:verOf(e),last=lastSets(S.d,e,v,sel),sec=x.u=='sec',u=sec?' sec':'',up=readyToProgress(last,n,hi),w=s?.w??last?.w??'';
     return`<section class="ex"><div class="row" style="align-items:flex-start"><h3>${x.v[v]}</h3><span class="mute sm" style="white-space:nowrap">${n} × ${lo}–${hi}${u}</span></div><p class="mute sm cue">${x.cue}</p>
 ${last?`<p class="sm" style="margin-top:6px"><b>Last time:</b> ${last.w?last.w+' lb, ':''}${last.r.filter(Boolean).join(', ')}${u}</p>`:''}
 ${up?`<div class="up">${x.lb?`You hit ${hi} on every set. Add 5 lb.`:x.v[v+1]?`You hit ${hi}${u} on every set. Move up to ${x.v[v+1].toLowerCase()}.`:`You hit ${hi}${u} on every set. Slow each rep down to make it harder.`}</div>`:''}
 <div class="sets">${Array.from({length:n},(_,i)=>{const r=s?.r?.[i];return`<button class="set${r?' on':''}" data-a="set" data-e="${e}" data-i="${i}" data-hi="${hi}" data-rs="${rs}" data-n="${n}" aria-label="Set ${i+1}, ${r?r+(sec?' seconds':' reps')+', tap to lower':'not done, target '+hi}">${r||hi}</button>`}).join('')}</div>
 <div class="lv">${x.lb?`<input type="number" inputmode="decimal" min="0" step="any" data-w="${e}" value="${esc(w)}" placeholder="Weight, lb" aria-label="Weight for ${esc(x.v[v])}" style="max-width:130px"><button class="link sm" data-a="lv" data-e="${e}" data-n="swap">Swap exercise</button>`:`${v?`<button class="link sm" data-a="lv" data-e="${e}" data-n="-1">Easier version</button>`:''}${x.v[v+1]?`<button class="link sm" data-a="lv" data-e="${e}" data-n="1">Harder version</button>`:''}`}</div></section>`}).join('');
-  else if(t.k=='car')body=CARDIO.map(c=>`<section class="ex"><div class="row"><div><h3>${c.n}</h3><p class="mute sm">${c.d}, ${c.s.reduce((a,x)=>a+x[1],0)} min</p></div><button class="btn soft" data-a="run" data-id="${c.id}">Start</button></div><div class="segs">${c.s.map(([e,m])=>`<i class="e-${e}" style="flex:${m}"></i>`).join('')}</div></section>`).join('')+
-    `<section class="card"><h3 style="margin-bottom:10px">Log it</h3><div class="g2"><label class="f">Minutes<input type="number" inputmode="decimal" min="0" step="any" data-d="min" value="${esc(d.min)}"></label><label class="f">Miles<input type="number" inputmode="decimal" min="0" step="any" data-d="miles" value="${esc(d.miles)}"></label></div>${d.ses?`<p class="mute sm" style="margin-top:8px">${esc(d.ses)}</p>`:''}</section>`;
-  return `${strip()}<div class="stack" style="margin-top:12px"><section class="card k-${t.k}"><div class="row"><div><h1>${t.n}</h1><p style="margin-top:4px">${t.sub}</p></div>${t.k=='res'?'':`<button class="btn glass" data-a="done" aria-pressed="${!!d.done}">${d.done?'✓ Done':'Finish'}</button>`}</div>${d.ses&&t.k!='car'?`<p class="sm" style="margin-top:10px">Also did: ${esc(d.ses)}</p>`:''}${d.hw?.length?`<p class="sm" style="margin-top:10px">From your watch: ${watchLine(d)}</p>`:''}</section>${how}${body}
+  const ses=(c,id,extra='')=>`<section class="ex"><div class="row"><div><h3>${c.n}</h3><p class="mute sm">${c.d}, ${R(c.s.reduce((a,x)=>a+x[1],0))} min total</p></div><button class="btn ${extra?'':'soft'}" data-a="run" data-id="${id}">Start</button></div><div class="segs">${c.s.map(([e,m])=>`<i class="e-${e}" style="flex:${m}"></i>`).join('')}</div>${extra}</section>`,lad=LADDER[ty],si=Math.min(S.step[ty]||0,(lad?.length||1)-1);
+  if(lad)body=ses(lad[si],`${ty}:${si}`,`<p class="mute sm" style="margin-top:8px">Step ${si+1} of ${lad.length}. ${si<lad.length-1?'Finish it and the next step unlocks.':'This is the top step. Repeat it or go by feel.'}</p><div class="lv">${si?`<button class="link sm" data-a="step" data-ty="${ty}" data-n="-1">Easier step</button>`:''}${si<lad.length-1?`<button class="link sm" data-a="step" data-ty="${ty}" data-n="1">Harder step</button>`:''}</div>`);
+  if(ty=='cardio')body+=`<h3 style="padding:8px 4px 0">Or swap in</h3>`+CARDIO.map(c=>ses(c,c.id)).join('');
+  body+=exs;
+  if(t.k=='car')body+=`<section class="card"><h3 style="margin-bottom:10px">Log it</h3><div class="g2"><label class="f">Minutes<input type="number" inputmode="decimal" min="0" step="any" data-d="min" value="${esc(d.min)}"></label><label class="f">Miles<input type="number" inputmode="decimal" min="0" step="any" data-d="miles" value="${esc(d.miles)}"></label></div>${d.ses?`<p class="mute sm" style="margin-top:8px">${esc(d.ses)}</p>`:''}</section>`;
+  return `${strip()}<div class="stack" style="margin-top:12px"><section class="card k-${t.k}"><div class="row"><div><h1>${t.n}</h1><p style="margin-top:4px">${t.sub}</p></div>${ty=='rest'?'':`<button class="btn glass" data-a="done" aria-pressed="${!!d.done}">${d.done?'✓ Done':'Finish'}</button>`}</div>${d.ses&&t.k!='car'?`<p class="sm" style="margin-top:10px">Also did: ${esc(d.ses)}</p>`:''}${d.hw?.length?`<p class="sm" style="margin-top:10px">From your watch: ${watchLine(d)}</p>`:''}</section>${restNudge(ty)}${how}${body}${stageCard()}
 <label class="f">Workout for ${low(sel)}<select data-type>${Object.entries(TYPES).map(([k,x])=>`<option value="${k}"${k==ty?' selected':''}>${x.n}</option>`).join('')}</select></label></div>`}
 
-const RT={all:'All',b:'Breakfast',m:'Lunch and dinner',s:'Snacks',q:'25 min or less',batch:'Meal prep',fav:'Favorites'};
+const RT={all:'All',b:'Breakfast',m:'Lunch and dinner',s:'Snacks',q:'25 min or less',heart:'Heart-healthy',batch:'Meal prep',fav:'Favorites'};
 const wkName=k=>k==dateKey(monday(new Date()))?'this week':k==dateKey(addDays(monday(new Date()),7))?'next week':'week of '+fmt(parseKey(k));
 // meals planned for right now: this week, plus the coming one on a weekend
 const onMenu=()=>{const seen={};for(const k of new Set([dateKey(monday(new Date())),planMonday(new Date())]))for(const x of planRows(S,k))if(x.left)seen[x.r.id]={...x,left:x.left+(seen[x.r.id]?.left||0)};return Object.values(seen)};
@@ -221,7 +239,7 @@ ${rows.length?`<section class="card">${rows.map(x=>{const m=recipeMacros(x.r);re
 function vRecipes(){
   const np=planRows(S,planMonday(new Date())).length,sw=`<div class="seg" role="group" aria-label="Recipes view">${[['all','All recipes'],['plan',`Meal plan${np?` (${np})`:''}`]].map(([k,l])=>`<button data-a="rv" data-k="${k}" aria-pressed="${rv==k}">${l}</button>`).join('')}</div>`;
   if(rv=='plan')return `<div class="stack">${sw}${vPlan()}</div>`;
-  const l=RECIPES.filter(r=>rf=='all'||r.t==rf||(rf=='q'&&r.min<=25)||(rf=='batch'&&r.batch)||(rf=='fav'&&S.fav[r.id]));
+  const l=RECIPES.filter(r=>rf=='all'||r.t==rf||(rf=='q'&&r.min<=25)||(rf=='batch'&&r.batch)||(rf=='heart'&&heartOk(r))||(rf=='fav'&&S.fav[r.id]));
   return `<div class="stack">${sw}<div class="chips">${Object.entries(RT).map(([k,n])=>`<button data-a="rf" data-k="${k}" aria-pressed="${rf==k}">${n}</button>`).join('')}</div>${l.length?'<section class="card recs"><div class="row mute sm"><span>Per serving</span><span>Protein</span></div>':''}${l.map(r=>{const m=recipeMacros(r);return`<button class="rec" data-a="recipe" data-id="${r.id}"><b>${S.fav[r.id]?'★ ':''}${r.n}</b><span class="num">${m[1]}g</span><small>${m[0]} cal, ${r.min} min, serves ${r.sv}</small></button>`}).join('')+(l.length?'</section>':'')||'<p class="card mute">No favorites yet. Open a recipe and tap the star.</p>'}</div>`}
 
 function vList(){
@@ -238,7 +256,8 @@ function vSettings(){
 <section class="card stack"><div><h3>Work out my calories</h3><p class="mute sm" style="margin-top:4px">Add your height and age for an estimate that loses about 1 lb a week. It's a starting point: if your 7-day average hasn't moved in 3 weeks, drop 100 to 150.</p></div><div class="g2">${F('ht','Height, inches','placeholder="70"')}${F('age','Age')}</div><button class="btn soft" data-a="calc">Set my targets</button></section>
 <section class="card stack"><div><h3>Weight</h3><p class="mute sm" style="margin-top:4px">Your goal is a range, so normal day-to-day swings still count.</p></div>${F('start','Starting weight, lb')}<div class="g2">${F('lo','Goal, lowest lb')}${F('hi','Goal, highest lb')}</div></section>
 <section class="card stack"><div><h3>No beer</h3><p class="mute sm" style="margin-top:4px">Clear either date to hide it from Today.</p></div><div class="g2"><label class="f">Start<input type="date" data-beer="from" value="${esc(S.beer.from)}"></label><label class="f">Finish<input type="date" data-beer="to" value="${esc(S.beer.to)}"></label></div></section>
-<section class="card stack"><h3>Weekly plan</h3>${DL.map((l,i)=>`<label class="f side">${l}<select data-plan="${i}">${Object.entries(TYPES).map(([k,x])=>`<option value="${k}"${S.plan[i]==k?' selected':''}>${x.n}</option>`).join('')}</select></label>`).join('')}</section>
+<section class="card stack"><h3>Bedtime</h3><label class="f">In bed by<input type="time" data-bed value="${esc(S.goal.bed)}"></label></section>
+<section class="card stack"><div><h3>Weekly plan</h3><p class="mute sm" style="margin-top:4px">Set by your stage on the Train tab. Change any day to suit your week.</p></div>${DL.map((l,i)=>`<label class="f side">${l}<select data-plan="${i}">${Object.entries(TYPES).map(([k,x])=>`<option value="${k}"${S.plan[i]==k?' selected':''}>${x.n}</option>`).join('')}</select></label>`).join('')}</section>
 <section class="card stack"><h3>Google Health</h3><p class="mute sm">Bring in workouts, steps and weight from your Pixel Watch and the Google Health app. Lean reads the last 14 days each time you tap Sync and saves workout names, minutes and miles, daily steps and weight with the rest of your log. Google's health permission also covers things like heart rate, but Lean doesn't read them. Lean can't change anything in Google Health. <a href="/privacy/" target="_blank" rel="noopener">Privacy</a></p>${S.hl?'<div class="g2"><button class="btn soft" data-a="hsync">Sync now</button><button class="btn soft" data-a="hoff">Disconnect</button></div><p class="mute sm">Disconnecting also removes everything Sync added.</p>':'<button class="btn" data-a="hsync">Connect Google Health</button>'}</section>
 <section class="card"><h3>Account</h3><p class="mute sm" style="margin:6px 0 12px">${me?`Signed in as ${esc(me)}. Everything syncs to any device you sign in on.`:'Not signed in. Your log is only on this device.'}</p>${me?'<button class="btn soft" data-a="signout">Sign out</button>':''}</section>
 <p class="mute sm" style="padding:0 4px">Food values are close estimates based on common nutrition data. Brands vary, so scan the barcode when you want exact numbers.</p></div>`}
@@ -368,17 +387,20 @@ const left=()=>G.paused?G.left:Math.max(0,(G.end-Date.now())/1000);
 const cue=()=>{const[e,m]=G.c.s[G.i];speak(`${EFF[e][0]}, ${mins(m)}`);try{navigator.vibrate?.(300)}catch{}};
 const total=s=>s.reduce((a,x)=>a+x[1],0)*60;
 const gone=()=>G.skip?G.spent:G.spent+G.c.s[G.i][1]*60-left();
-function startRun(id){endRest();const c=CARDIO.find(x=>x.id==id);G={c,i:0,spent:0,end:Date.now()+c.s[0][1]*6e4};awake(true);runEl.hidden=false;cue();step();clearInterval(tick);tick=setInterval(step,250);runEl.querySelector('button')?.focus()}
+function startRun(id){endRest();const c=session(id);G={c,i:0,spent:0,end:Date.now()+c.s[0][1]*6e4};awake(true);runEl.hidden=false;cue();step();clearInterval(tick);tick=setInterval(step,250);runEl.querySelector('button')?.focus()}
 function next(){G.spent=gone();G.i++;if(G.i>=G.c.s.length){G.i--;G.skip=1;endRun(true);return false}G.end=Date.now()+G.c.s[G.i][1]*6e4;G.paused=false;cue();return true}
 function step(){if(!G)return;if(!G.paused&&left()<=0&&!next())return;
-  const s=G.c.s,[e]=s[G.i],nx=s[G.i+1],sig=G.i+'|'+!!G.paused;runEl.className=e=='h'?'h':'';
+  const s=G.c.s,[e]=s[G.i],nx=s[G.i+1],sig=G.i+'|'+!!G.paused;runEl.className=e=='h'||e=='b'?'h':'';
   if(G.sig!=sig){G.sig=sig;const fi=runEl.contains(document.activeElement)&&document.activeElement.dataset.r;
     runEl.innerHTML=`<p>${G.c.n}, part ${G.i+1} of ${s.length}</p><h1 style="font-size:52px">${EFF[e][0]}</h1><p>${EFF[e][1]}</p><div class="num clock" id="ck"></div><div class="bar" style="background:#ffffff40"><i id="pb" style="background:#fff"></i></div><p>${nx?`Next: ${EFF[nx[0]][0].toLowerCase()}, ${mins(nx[1])}`:'Last part'}</p><div class="row" style="margin-top:28px"><button class="btn glass" data-r="end">End</button><button class="btn glass" data-r="skip">Skip</button><button class="btn maize" data-r="pause">${G.paused?'Resume':'Pause'}</button></div>`;
     if(fi)runEl.querySelector(`[data-r=${fi}]`).focus()}
   $('#ck').textContent=mmss(Math.ceil(left()));$('#pb').style.width=Math.min(100,gone()/total(s)*100)+'%'}
-function endRun(fin){const m=Math.round(gone()/60),n=G.c.n;clearInterval(tick);G=null;awake(false);runEl.hidden=true;runEl.innerHTML='';if(fin)speak('Workout complete. Nice work.');
-  if(m){sel=today();const d=day(),own=typeOf()=='cardio'||!(d.done||setsDone()); // a finished lift or push day keeps its label
-    put({min:num(d.min)+m,minH:0,ses:[d.ses,`${n}, ${m} min`].filter(Boolean).join('; '),...(own?{type:'cardio',...(fin?{done:true}:{})}:{})})}else render()}
+function endRun(fin){const c=G.c,m=Math.round(gone()/60),n=c.ty=='box'?'Boxing, '+c.n:c.n;
+  // move up a step only after really doing this one, not skipping through it
+  const up=fin&&c.i===S.step[c.ty]&&c.i<LADDER[c.ty].length-1&&gone()>=total(c.s)*.8;clearInterval(tick);G=null;awake(false);runEl.hidden=true;runEl.innerHTML='';if(fin)speak('Workout complete. Nice work.');
+  if(m){sel=today();const d=day(),ty=typeOf(),str=c.ty=='stretch',own=ty==c.ty||(str?ty=='rest':!(d.done||setsDone())); // a bonus session never relabels a day that has its own work
+    if(up)S.step[c.ty]++;
+    put({...(str?{}:{min:num(d.min)+m,minH:0}),ses:[d.ses,`${n}, ${m} min`].filter(Boolean).join('; '),...(own?{type:c.ty,...(fin&&!TYPES[c.ty].ex?{done:true}:{})}:{})});if(up)say('Nice. Next step unlocked')}else render()}
 runEl.addEventListener('click',ev=>{const r=ev.target.closest('[data-r]')?.dataset.r;if(!r||!G)return;
   if(r=='pause'){if(G.paused){G.end=Date.now()+G.left*1000;G.paused=false}else{G.left=left();G.paused=true}}
   if(r=='skip'&&!next())return;if(r=='end')return endRun(false);step()});
@@ -452,6 +474,9 @@ const A={
   lv:b=>{const{e,n}=b.dataset,x=EX[e],s=day().sets?.[e],v=s?.r?.some(Boolean)?s.v:verOf(e),nv=n=='swap'?(v+1)%x.v.length:Math.min(x.v.length-1,Math.max(0,v+ +n));S.lv[e]=nv;
     if(s)put({sets:{...day().sets,[e]:{v:nv,r:s.r||[]}}});else{save();render()}},
   done:()=>{const dn=!day().done;put({done:dn});if(dn){endRest();say('Workout done')}},
+  step:b=>{const{ty,n}=b.dataset;S.step[ty]=Math.min(LADDER[ty].length-1,Math.max(0,S.step[ty]+ +n));save();render()},
+  stage:b=>{const i=+b.dataset.n;if(i!=S.ramp.s+1&&!b.dataset.sure||i==S.ramp.s+1&&!stageStatus(S,today()).ready&&!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap to confirm';return}applyStage(S,i,today(),Date.now());save();render();scrollTo(0,0);say(`Stage ${i+1}: ${STAGES[i].n}`)},
+  restnow:()=>{put({type:'stretch'});scrollTo(0,0)},
   run:b=>startRun(b.dataset.id),'rest+':()=>{restEnd+=3e4},rest0:endRest,
   calc:()=>{const g=S.goal,ht=num(g.ht),age=num(g.age);if(ht<48||ht>90||age<18||age>100)return say('Add your height in inches and your age first');
     g.cal=calorieTarget(weightAvg(S.d,today())||g.start,ht,age);g.p=Math.round(g.hi*.85/5)*5;save();render();say(`Set to ${C(g.cal)} calories and ${g.p} g protein`)},
@@ -473,7 +498,10 @@ document.addEventListener('change',ev=>{const x=ev.target,ds=x.dataset;
   else if(ds.w){const d=day(),e=ds.w,o=d.sets?.[e];put({sets:{...d.sets,[e]:{v:o?.v??verOf(e),r:o?.r||[],w:Math.max(0,num(x.value))}}})}
   else if('type'in ds)put({type:x.value,done:false});
   else if(ds.beer){S.beer={...S.beer,[ds.beer]:x.value};save();if(S.beer.from&&S.beer.to&&S.beer.to<=S.beer.from)say('The finish needs to be after the start')}
-  else if(ds.plan){S.plan[ds.plan]=x.value;save();render()}
+  else if('sleep'in ds)put({sleep:num(x.value)||''});
+  else if(ds.hab)put({hab:{...day().hab,[ds.hab]:x.checked?1:0}});
+  else if('bed'in ds){if(x.value){S.goal.bed=x.value;save()}}
+  else if(ds.plan){freezePast(S,today(),Date.now());S.plan[ds.plan]=x.value;save();render()}
   else if(ds.g){const v=Math.max(0,num(x.value));if(!v&&!['ht','age','mb','mm'].includes(ds.g))return render();S.goal[ds.g]=v||(ds.g[0]=='m'?0:'');if(S.goal.lo>S.goal.hi){S.goal[ds.g=='lo'?'hi':'lo']=v;render();say('Goal range adjusted to match')}save();if(ds.g[0]=='m')render()}
   else if(ds.got){const i=S.list[ds.got];if(x.checked)i.got=1;else delete i.got;save();render()}});
 document.addEventListener('submit',ev=>{const f=ev.target.dataset.form;if(!f)return;ev.preventDefault();const v=Object.fromEntries(new FormData(ev.target));
@@ -519,6 +547,7 @@ function connect(){
     unsub=ref.onSnapshot(sn=>{if(!sn.exists&&sn.metadata.fromCache)return; // offline and nothing cached: not proof the log is empty
       const r=sn.exists?fill(sn.data()):null;synced=true;bootDone();
       if(r&&hasNewer(r,S)){S=fill(mergeState(S,r));keep();if(!G&&!document.activeElement?.matches('input,select'))render()}
+      if(!S.ramp){applyStage(S,0,today(),Date.now());save();if(!G&&!document.activeElement?.matches('input,select'))render()} // waits for the synced copy, so an old phone can't overwrite a newer plan
       if(!r||hasNewer(S,r)){clearTimeout(tm);tm=setTimeout(pub,1200)}
     },e=>{bootDone();say(e?.code=='permission-denied'?'No access to the synced log':"Couldn't sync, saved on this device")})})}
 

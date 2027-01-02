@@ -63,6 +63,7 @@ const FOODS = {
   bread: ['Whole wheat bread', 'Bakery', 247, 13, 41, 3.4, { slice: 38 }],
   naan: ['Naan flatbread', 'Bakery', 290, 9.6, 50, 5.7, { each: 90 }],
   // pantry
+  brice: ['Brown rice, dry', 'Pantry', 367, 7.5, 76, 3.2, { cup: 185 }],
   rice: ['Jasmine rice, dry', 'Pantry', 360, 7, 79, 0.7, { cup: 185 }],
   pasta: ['Protein pasta, dry', 'Pantry', 357, 17.9, 67, 3, { oz: 28.35, box: 411 }],
   blackbean: ['Black beans, 15 oz can', 'Pantry', 91, 6, 16.6, 0.3, { can: 255, cup: 172 }],
@@ -155,6 +156,10 @@ const RECIPES = [
   { id: 'burritos', n: 'Freezer breakfast burritos', t: 'b', sv: 6, min: 35, batch: 1, ing: [['chxsaus', 5, 'link'], ['egg', 8, 'each'], ['eggwhite', 1, 'cup'], ['pepper', 2, 'each'], ['onion', 1, 'each'], ['cheddar', .75, 'cup'], ['tortlow', 6, 'each'], ['oil', 1, 'tsp']], st: ['Brown the sliced sausage in the oil, then add the diced pepper and onion and cook until soft, 6 minutes.', 'Pour in the beaten eggs and whites and scramble until just set. Let it cool 10 minutes so the burritos do not go soggy.', 'Divide between the tortillas with the cheddar and roll up tight.', 'Wrap in foil and freeze up to 2 months. Unwrap and microwave 2 to 3 minutes, turning once.'] },
   { id: 'yogbowl', n: 'Loaded protein yogurt bowl', t: 'b', sv: 1, min: 5, ing: [['yogurt', 1, 'cup'], ['whey', .5, 'scoop'], ['berries', .75, 'cup'], ['granola', 3, 'tbsp'], ['honey', 1, 'tsp']], st: ['Stir the protein powder into the yogurt until smooth.', 'Top with the berries, granola and honey.'] },
 
+  { id: 'oats', n: 'Overnight protein oats', t: 'b', sv: 1, min: 5, ing: [['oats', .5, 'cup'], ['whey', 1, 'scoop'], ['yogurt', .5, 'cup'], ['almondmilk', .5, 'cup'], ['berries', .5, 'cup'], ['almonds', .5, 'oz']], st: ['Stir the oats, protein powder, yogurt and almond milk together in a jar.', 'Chill overnight, or at least 4 hours.', 'Top with the berries and chopped almonds.'] },
+  { id: 'avotoast', n: 'Tuna avocado toast', t: 'm', sv: 1, min: 10, ing: [['bread', 2, 'slice'], ['tuna', 1, 'can'], ['avocado', .5, 'each'], ['tomato', .5, 'cup'], ['lemon', .5, 'each'], ['redpep', .25, 'tsp']], st: ['Toast the bread and mash the avocado onto it with half the lemon.', 'Mix the drained tuna with the rest of the lemon and pile it on.', 'Top with the halved tomatoes and pepper flakes.'] },
+  { id: 'grainbowl', n: 'Chicken, avocado and brown rice bowls', t: 'm', sv: 4, min: 45, batch: 1, ing: [['chxbreast', 1.5, 'lb'], ['brice', .75, 'cup'], ['blackbean', 1, 'can'], ['avocado', 1, 'each'], ['tomato', 1, 'cup'], ['cucumber', 1, 'each'], ['lemon', 1, 'each'], ['oil', 1, 'tbsp'], ['cumin', 2, 'tsp'], ['saltpep', 1, 'pinch']], st: ['Cook the brown rice, about 40 minutes.', 'Rub the chicken with the cumin, salt and pepper. Sear in the oil 6 minutes a side, to 165°F. Rest, then slice.', 'Warm the drained beans.', 'Divide the rice, beans, chicken, cucumber and tomatoes between 4 bowls. Add the avocado and lemon when you eat.'] },
+
   { id: 'fajitas', n: 'Sheet-pan chicken fajitas', t: 'm', sv: 4, min: 30, ing: [['chxbreast', 1.5, 'lb'], ['pepper', 3, 'each'], ['onion', 1, 'each'], ['tortlow', 8, 'each'], ['yogurt', .5, 'cup'], ['salsa', .5, 'cup'], ['lime', 1, 'each'], ['oil', 1.5, 'tbsp'], ['chilip', 1, 'tbsp'], ['cumin', 2, 'tsp'], ['garlicp', 1, 'tsp']], st: ['Heat the oven to 425°F.', 'Toss the sliced chicken, peppers and onion with the oil and spices on a sheet pan.', 'Roast 18 to 20 minutes, until the chicken hits 165°F.', 'Squeeze lime over the pan and serve in the tortillas, two each, with salsa and Greek yogurt in place of sour cream.'] },
   { id: 'tacoskillet', n: 'Turkey taco skillet', t: 'm', sv: 4, min: 25, ing: [['turkey', 1.25, 'lb'], ['blackbean', 1, 'can'], ['dicedtom', 1, 'can'], ['frozcorn', 1, 'cup'], ['zucchini', 1, 'each'], ['cheddar', .75, 'cup'], ['taco', 2, 'tbsp']], st: ['Brown the turkey with the taco seasoning, 7 minutes (165°F).', 'Add the diced zucchini and cook 3 minutes.', 'Stir in the drained beans, tomatoes and corn. Simmer 8 minutes until thick.', 'Top with the cheddar and cover until it melts.'] },
   { id: 'burgerbowl', n: 'Big burger bowls', t: 'm', sv: 4, min: 30, ing: [['beef', 1.5, 'lb'], ['potato', 1.25, 'lb'], ['romaine', 8, 'cup'], ['tomato', 1.5, 'cup'], ['pickle', 4, 'spear'], ['cheddar', .5, 'cup'], ['yogurt', .5, 'cup'], ['dijon', 1, 'tbsp'], ['oil', 1, 'tbsp'], ['paprika', 1, 'tsp'], ['saltpep', 1, 'pinch']], st: ['Heat the oven to 425°F. Toss the halved potatoes with the oil and paprika and roast 25 minutes.', 'Brown the beef with salt and pepper, 7 minutes (160°F), and drain.', 'Stir the yogurt and mustard with a splash of pickle brine for the burger sauce.', 'Build bowls: romaine, potatoes, beef, tomatoes, chopped pickles, cheddar and sauce.'] },
@@ -198,6 +203,9 @@ const EX = {
   hang: { v: ['Dead hang', 'Active hang', 'Tucked L-hang'], s: 0, u: 'sec', cue: 'Great for grip and shoulders. Step down before you slip.' },
   climber: { v: ['Mountain climber', 'Cross-body mountain climber'], s: 0, u: 'sec', cue: 'Hips low, quick steady feet.' },
   burpee: { v: ['Squat thrust', 'Burpee', 'Burpee with push-up'], s: 0, cue: 'Pick a pace you can hold for every round.' },
+  deadbug: { v: ['Dead bug (each side)', 'Straight-leg dead bug (each side)'], s: 0, cue: 'Press your lower back into the floor the whole time.' },
+  sideplank: { v: ['Side plank on knees (each side)', 'Side plank (each side)', 'Star side plank (each side)'], s: 0, u: 'sec', cue: 'Hips high, elbow right under your shoulder.' },
+  bicycle: { v: ['Heel taps (each side)', 'Bicycle crunch (each side)'], s: 0, cue: 'Slow and controlled. Do not pull on your neck.' },
   wsquat: { lb: 1, v: ['Goblet squat', 'Barbell back squat', 'Leg press'], s: 0, cue: 'Sit down between your hips. Leave 2 reps in the tank.' },
   bench: { lb: 1, v: ['Dumbbell bench press', 'Barbell bench press', 'Machine chest press'], s: 0, cue: 'Shoulder blades pinned, lower under control. Use safeties or a spotter with a barbell.' },
   rdl: { lb: 1, v: ['Dumbbell Romanian deadlift', 'Barbell Romanian deadlift'], s: 0, cue: 'Push your hips back with a flat back until your hamstrings stretch.' },
@@ -212,19 +220,43 @@ const TYPES = {
   pull: { n: 'Pull', k: 'cal', sub: 'Back, biceps, grip', ex: [['pull', 4, 4, 8, 120], ['row', 4, 8, 12, 90], ['superman', 3, 10, 15, 45], ['hang', 3, 20, 45, 60]] },
   full: { n: 'Full-body circuit', k: 'cal', sub: 'One set of each, then repeat for 4 rounds', ex: [['push', 4, 8, 12, 20], ['squat', 4, 10, 15, 20], ['row', 4, 8, 12, 20], ['climber', 4, 20, 40, 20], ['burpee', 4, 6, 10, 75]] },
   cardio: { n: 'Cardio', k: 'car', sub: 'Pick a session, follow the timer' },
+  abs: { n: 'Abs', k: 'cal', sub: 'Core strength that protects your back', ex: [['deadbug', 3, 8, 12, 45], ['legraise', 3, 8, 12, 45], ['sideplank', 3, 20, 40, 45], ['bicycle', 3, 12, 20, 45]] },
+  wlegs: { n: 'Legs with weights', k: 'lif', sub: 'Your lifting day', ex: [['wsquat', 3, 8, 10, 120], ['rdl', 3, 8, 10, 120], ['lunge', 3, 8, 12, 60], ['calf', 3, 12, 20, 45], ['carry', 3, 30, 45, 60]] },
+  box: { n: 'Boxing and abs', k: 'car', sub: 'Shadowboxing rounds, then a short core finisher', ex: [['deadbug', 2, 8, 12, 45], ['legraise', 2, 8, 12, 45], ['sideplank', 2, 20, 40, 45]] },
+  stretch: { n: 'Stretch', k: 'str', sub: 'Hips, hamstrings and lower back. Counts as recovery' },
   lift: { n: 'Lifting', k: 'lif', sub: 'Full body with weights', ex: [['wsquat', 3, 8, 10, 120], ['bench', 3, 8, 10, 120], ['rdl', 3, 8, 10, 120], ['wrow', 3, 10, 12, 90], ['ohp', 3, 8, 10, 90], ['carry', 3, 30, 45, 60]] },
-  rest: { n: 'Rest day', k: 'res', sub: 'Recover, stretch, take a walk' },
+  rest: { n: 'Rest day', k: 'res', sub: 'Recover. An easy walk is fine' },
 };
-const PLAN = ['push', 'legs', 'pull', 'cardio', 'lift', 'full', 'rest']; // Monday first
-const EFF = { w: ['Walk', 'Brisk walk, recover your breath'], e: ['Easy', 'You could hold a conversation'], h: ['Push', 'Hard, about 8 out of 10'], i: ['Incline walk', 'Treadmill at 8 to 12% incline, about 3 mph'] };
+// the ramp: four stages of about 4 weeks. Never more than 3 training days in a row (stretch days are recovery). plan = Monday first
+const STAGES = [
+  { n: 'Build the habit', d: '3 short strength days, 1 run-walk, 1 stretch. One set fewer per exercise.', plan: ['push', 'stretch', 'legs', 'rest', 'pull', 'cardio', 'rest'], less: 1, sleep: 7, hab: ['caf'] },
+  { n: 'Add a core day', d: 'Full sets, plus an abs day.', plan: ['push', 'legs', 'stretch', 'pull', 'abs', 'cardio', 'rest'], sleep: 7.5, hab: ['caf', 'eat'] },
+  { n: 'Add weights and boxing', d: 'Leg day moves to weights, and boxing rounds join the abs day.', plan: ['push', 'wlegs', 'stretch', 'pull', 'box', 'cardio', 'rest'], sleep: 8, hab: ['caf', 'eat', 'scr'] },
+  { n: 'Full routine', d: 'The same week with a second stretch on Sunday, while your runs build toward 10K.', plan: ['push', 'wlegs', 'stretch', 'pull', 'box', 'cardio', 'stretch'], sleep: 8, hab: ['caf', 'eat', 'scr'] },
+];
+const PLAN = STAGES[0].plan;
+const EFF = { w: ['Walk', 'Brisk walk, recover your breath'], e: ['Easy', 'You could hold a conversation'], h: ['Push', 'Hard, about 8 out of 10'], i: ['Incline walk', 'Treadmill at 8 to 12% incline, about 3 mph'],
+  b: ['Round', 'Shadowbox: jab, cross, keep your feet moving and your hands up'], r: ['Rest', 'Shake your arms out and breathe'],
+  s1: ['Cat-cow', 'On hands and knees, slowly arch and round your back'], s2: ['Child\'s pose', 'Hips to heels, arms long, breathe into your lower back'],
+  s3: ['Hip flexor, left', 'Left knee down, tuck your hips and lean forward gently'], s4: ['Hip flexor, right', 'Right knee down, tuck your hips and lean forward gently'],
+  s5: ['Hamstring, left', 'Left leg long, hinge at the hips with a flat back'], s6: ['Hamstring, right', 'Right leg long, hinge at the hips with a flat back'],
+  s7: ['Figure four, left', 'On your back, left ankle on right knee, pull the leg in'], s8: ['Figure four, right', 'On your back, right ankle on left knee, pull the leg in'],
+  s9: ['Quad, left', 'Hold your left foot behind you, knees together'], s10: ['Quad, right', 'Hold your right foot behind you, knees together'],
+  s11: ['Spinal twist, left', 'On your back, let your knees fall to the left'], s12: ['Spinal twist, right', 'On your back, let your knees fall to the right'] };
 const times = (x, ...p) => Array.from({ length: x }, () => p).flat();
 const CARDIO = [
-  { id: 'runwalk', n: 'Run-walk', d: 'Best place to start', s: [['w', 5], ...times(6, ['e', 1.5], ['w', 2]), ['w', 4]] },
   { id: 'incline', n: 'Incline walk', d: 'Easy on the joints', s: [['w', 3], ['i', 30], ['w', 2]] },
-  { id: 'easy', n: 'Easy run', d: 'Steady and relaxed', s: [['w', 5], ['e', 25], ['w', 5]] },
   { id: 'intervals', n: 'Speed intervals', d: 'Once easy runs feel comfortable', s: [['w', 5], ['e', 3], ...times(8, ['h', 1], ['w', 1.5]), ['w', 5]] },
-  { id: 'long', n: 'Long easy run', d: 'Builds your engine', s: [['w', 5], ['e', 40], ['w', 5]] },
 ];
+// ladders: finish a session and the next one unlocks, so each grows at his pace, not the calendar's
+const runStep = ([r, w, x]) => ({ n: w ? `Run ${r}, walk ${w}` : `Run ${r} minutes`, d: w ? `${x} rounds` : r >= 65 ? 'About 10K' : r >= 30 && r < 35 ? 'About 5K' : 'Easy pace, no stops', s: [['w', 5], ...(w ? times(x, ['e', r], ['w', w]) : [['e', r]]), ['w', 3]] });
+const POSES = ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10', 's11', 's12'];
+const LADDER = {
+  cardio: [[1, 2, 7], [1.5, 2, 6], [2, 1.5, 6], [3, 1.5, 5], [4, 1.5, 4], [5, 1, 4], [7, 1, 3], [8, 1, 3], [12, 1, 2], [25], [28], [31], [35], [39], [43], [47], [52], [57], [62], [67]].map(runStep),
+  box: [[4, 2], [5, 2], [6, 2], [6, 2.5], [6, 3], [8, 3]].map(([x, m]) => ({ n: `${x} rounds of ${m} min`, d: 'No gear needed. Gloves and a bag are optional', s: [['w', 3], ...times(x, ['b', m], ['r', 1]).slice(0, -1), ['w', 2]] })),
+  stretch: [1, 1.5, 2, 2.5].map(m => ({ n: `${12 * m}-minute stretch`, d: `12 stretches, ${m === 1 ? '1 minute' : m + ' minutes'} each`, s: POSES.map(p => [p, m]) })),
+};
+const session = id => { const [ty, i] = id.split(':'); return i ? { ...LADDER[ty][i], ty, i: +i } : { ...CARDIO.find(x => x.id === id), ty: 'cardio' }; };
 
 /* ---------- logic ---------- */
 const num = v => +v || 0;
@@ -293,7 +325,7 @@ const hasNewer = (mine, theirs) => num(mine.t) > num(theirs.t) || Object.entries
 
 /* ---------- Google Health (read only) ---------- */
 // one watch workout -> {id, date, n, min, miles, cardio}; null if the shape is not what we expect
-const HL_CARDIO = /RUN|WALK|TREADMILL|HIK|BIK|CYCL|SPIN|ELLIPTICAL|ROW|SWIM|STAIR|HIIT|CARDIO|INTERVAL/;
+const HL_CARDIO = /RUN|WALK|TREADMILL|HIK|BIK|CYCL|SPIN|ELLIPTICAL|ROW|SWIM|STAIR|HIIT|CARDIO|INTERVAL|BOX|MARTIAL/;
 function healthWorkout(pt) {
   const e = pt.exercise, iv = e?.interval, d = iv?.civilStartTime?.date;
   if (!pt.name || !iv?.startTime || !iv.endTime) return null;
@@ -317,7 +349,7 @@ function applyHealth(S, { workouts = [], steps = {}, weights = {} }, now) {
       const car = ws.filter(w => w.cardio), tot = f => Math.round(car.reduce((a, w) => a + w[f], 0) * 100) / 100;
       if (kind === 'car' && car.length) { if (!old.min || old.minH) { d.min = tot('min'); d.minH = 1; } if (tot('miles') && (!old.miles || old.milesH)) { d.miles = tot('miles'); d.milesH = 1; } }
       // only a workout we have not seen can tick the day, so un-ticking it by hand sticks; a walk does not count as lifting or calisthenics
-      if (!old.done && kind !== 'res' && unseen.some(w => w.cardio === (kind === 'car'))) d.done = true;
+      if (!old.done && ['cal', 'lif', 'car'].includes(kind) && unseen.some(w => w.cardio === (kind === 'car'))) d.done = true;
     }
     if (JSON.stringify(d) !== JSON.stringify(old)) { S.d[k] = { ...d, t: now }; n++; }
   }
@@ -335,12 +367,13 @@ function removeHealth(S, now) {
 /* ---------- tips: the pool depends on the time of day and the kind of workout day ---------- */
 const TIPS = {
   meal: ['Drink a glass of water before you eat. It can help you feel full sooner.', 'Eat the protein and vegetables first, then the carbs.', 'Slow down. Fullness takes about 20 minutes to catch up with your fork.', 'Fill half your plate with vegetables. It adds a lot of food for few calories.', 'Aim for a palm or two of protein with this meal, about 35 to 50 g.', 'Eating out? Check the menu before you go and pick your meal while you are not hungry.', 'Ask for sauce and dressing on the side. They can add 100 to 300 calories.'],
-  am: ['Weigh in after the bathroom and before breakfast, so the numbers compare fairly.', 'Start with protein. A breakfast with 30 g or more helps hold off snacking later.', 'Have a glass of water before your coffee.', 'Pick tonight\'s dinner now. Deciding while you are full is easier than deciding while you are hungry.', 'One high weigh-in is usually salt, carbs or water. Trust the 7-day average.'],
-  pm: ['Aim for 7 or more hours of sleep. Being short on sleep makes you hungrier the next day.', 'Want a snack? Go for protein first, like Greek yogurt or string cheese.', 'Log tomorrow\'s breakfast idea now, or pull something out of the freezer.', 'Went over today? One day will not undo your week. Eat normally tomorrow and carry on.', 'Drinks count too. A couple of beers can add 300 calories.'],
+  am: ['Weigh in after the bathroom and before breakfast, so the numbers compare fairly.', 'Start with protein. A breakfast with 30 g or more helps hold off snacking later.', 'Have a glass of water before your coffee.', 'Pick tonight\'s dinner now. Deciding while you are full is easier than deciding while you are hungry.', 'Coffee is fine now. Make your last one before 2 pm so it is out of the way by bedtime.', 'Oats, nuts, avocado and whole grains are good for your heart. Recipes has a Heart-healthy filter.', 'One high weigh-in is usually salt, carbs or water. Trust the 7-day average.'],
+  pm: ['Aim for 7 or more hours of sleep. Being short on sleep makes you hungrier the next day.', 'Want a snack? Go for protein first, like Greek yogurt or string cheese.', 'Log tomorrow\'s breakfast idea now, or pull something out of the freezer.', 'Went over today? One day will not undo your week. Eat normally tomorrow and carry on.', 'Want something in your hand at a party? Non-alcoholic beer or soda water with lime works.', 'Kitchen closed. Finishing food a few hours before bed can help you sleep.', 'Put the phone down an hour before bed and read something instead.', 'Same bedtime tonight as last night. A steady schedule makes falling asleep easier.'],
   cal: ['Slow reps count for more. Take about 3 seconds on the way down.', 'Stop each set with 1 or 2 good reps left. Clean reps beat grinding.', 'If you hit the top number on every set, move up to the harder version next time.', 'Lifting and calisthenics help you keep muscle while you lose fat, so protect these days.', 'Short on time? Do the first two exercises. A short workout beats a skipped one.'],
   lif: ['Do a couple of lighter warm-up sets before your first working weight.', 'Add 5 lb once you hit the top reps on every set.', 'Rest a full 2 minutes on the big lifts. You will lift more on the next set.', 'Write down your weights. Beating last time is what builds muscle.'],
   car: ['Easy cardio should let you talk in full sentences. If you cannot, slow down.', 'Drink an extra 12 to 24 oz today, more if you sweat a lot.', 'No need to eat back the calories your watch says you burned. It often guesses high.', 'New to running? Repeat the run-walk until it feels easy, then move up.'],
-  res: ['Rest days are when you recover and get stronger. A walk is plenty.', 'Good day to cook a batch. Recipes has a Meal prep filter.', 'Keep protein up on rest days too. Your muscles are still rebuilding.', 'Hunger can feel different on rest days. Stick with your usual meals.'],
+  str: ['Ease into each stretch and breathe out. It should pull, never pinch.', 'Regular stretching helps your knees and lower back feel better. Short and often beats rare and long.', 'Stretch after a warm shower or a short walk. Warm muscles give more.', 'Put on a show and stretch on the floor. It still counts.'],
+  res: ['Rest days are when you recover and get stronger. A walk is plenty.', 'Feeling flat or cranky for a few days? That is often a sign you need more rest, not more work.', 'Good day to cook a batch. Recipes has a Meal prep filter.', 'Keep protein up on rest days too. Your muscles are still rebuilding.', 'Hunger can feel different on rest days. Stick with your usual meals.'],
 };
 const tipPool = (hour, kind) => hour < 10 ? TIPS.am : (hour >= 11 && hour < 13) || (hour >= 17 && hour < 19) ? TIPS.meal : hour >= 20 ? TIPS.pm : TIPS[kind];
 // a new one each day; skip steps through the rest of the pool
@@ -394,3 +427,38 @@ function progress(S, keys, today) {
   const wk = days.filter(d => d.done || (d.past && d.live && !d.rest));
   return { days, cal: sum('cal', v => calHit(v, g.cal), d => d.cal > 0, false), p: sum('p', v => v >= g.p, d => d.cal > 0, true), water: sum('water', v => v >= g.water, d => d.live, true), steps: sum('steps', v => v >= g.steps, d => d.steps > 0, true), work: { hits: wk.filter(d => d.done).length, of: wk.length } };
 }
+
+/* ---------- the ramp and recovery ---------- */
+// past days keep the workout they were planned with when the weekly plan changes. Today keeps its own once started
+function freezePast(S, today, now) {
+  const start = Object.keys(S.d).filter(k => S.d[k].food?.length || S.d[k].water || S.d[k].sets || S.d[k].done).sort()[0];
+  if (start) for (let k = start; k <= today; k = dateKey(addDays(parseKey(k), 1))) {
+    const d = S.d[k] || {};
+    if (!d.type && (k < today || d.done || d.sets || d.min)) S.d[k] = { ...d, type: S.plan[wdi(parseKey(k))], t: now };
+  }
+}
+function applyStage(S, i, today, now) {
+  freezePast(S, today, now);
+  S.plan = [...STAGES[i].plan]; S.ramp = { s: i, from: planMonday(parseKey(today)) };
+}
+// ready after 4 weeks with at least 70% of the sessions done
+function stageStatus(S, today) {
+  const days = Math.round((parseKey(today) - parseKey(S.ramp.from)) / 864e5), per = S.plan.filter(t => t !== 'rest').length;
+  const done = Object.entries(S.d).filter(([k, d]) => k >= S.ramp.from && k <= today && d.done && (d.type || S.plan[wdi(parseKey(k))]) !== 'rest').length, need = Math.round(per * 4 * .7);
+  return { week: Math.floor(days / 7) + 1, started: days >= 0, done, need, last: S.ramp.s >= STAGES.length - 1, timeUp: days >= 28, ready: days >= 28 && done >= need };
+}
+const stageSets = (S, n) => S.ramp && STAGES[S.ramp.s].less ? Math.max(2, n - 1) : n;
+// training days finished in a row right before this one; stretch and rest break the run
+function trainedInRow(S, key) {
+  let n = 0;
+  for (let k = dateKey(addDays(parseKey(key), -1)); S.d[k]?.done && !['rest', 'stretch'].includes(S.d[k].type || S.plan[wdi(parseKey(k))]); k = dateKey(addDays(parseKey(k), -1))) n++;
+  return n;
+}
+// "22:30" and 3 -> "7:30 pm"
+function hoursBefore(bed, h) {
+  const [H, M] = bed.split(':').map(Number), t = (H * 60 + M - h * 60 + 1440) % 1440, hh = Math.floor(t / 60);
+  return (hh % 12 || 12) + (t % 60 ? ':' + String(t % 60).padStart(2, '0') : '') + (hh < 12 ? ' am' : ' pm');
+}
+// heart-healthy: no red or processed meat, and only a little cheese
+const NOT_HEART = ['beef', 'sirloin', 'flank', 'pork', 'ham', 'jerky', 'chxsaus', 'delituk'], CHEESE = ['cheddar', 'mozz', 'feta', 'parm', 'stringch'];
+const heartOk = r => !r.ing.some(([k]) => NOT_HEART.includes(k)) && r.ing.reduce((a, [k, q, u]) => a + (CHEESE.includes(k) ? q * FOODS[k][6][u] : 0), 0) / r.sv <= 15;
